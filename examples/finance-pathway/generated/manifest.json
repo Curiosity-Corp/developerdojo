@@ -1,6 +1,6 @@
 {
   "script": "tools/finance_pathway.py",
-  "python": "3.12",
+  "python": "3.15",
   "inputs": {
     "inputs/ecfr-12-cfr-1026-22.xml": "ed61b93aa82d23aa6f02600936871b1e00432b34507fdd9c681fbbbaf2db0d7e"
   },

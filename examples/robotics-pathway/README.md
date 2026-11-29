@@ -16,7 +16,7 @@ application.
 | `inputs/ur-description-LICENSE.txt` | That repository's licence, byte for byte, served with the file as the licence asks | BSD-3-Clause |
 | `scenario/configurations.csv` | Five joint configurations of the arm, in radians. Written by the Dojo | MIT, Developer Dojo |
 | `scenario/targets.csv` | Three target poses and the initial guesses the solver starts from. Written by the Dojo | MIT, Developer Dojo |
-| `tools/robotics_pathway.py` | The script: reference checks, the model inspection, forward kinematics by three methods, inverse kinematics and the Randori cards. Python 3.12 standard library only | MIT, Developer Dojo |
+| `tools/robotics_pathway.py` | The script: reference checks, the model inspection, forward kinematics by three methods, inverse kinematics and the Randori cards. Python 3.15 standard library only | MIT, Developer Dojo |
 | `tools/fetch_input.py` | Downloads the two input files at the pinned commit for a maintainer and prints their SHA-256. CI never runs it | MIT, Developer Dojo |
 | `generated/reference-checks.json` | Every value printed in the code library's worked examples, the script's value for each, and the checks against the DH table | MIT, Developer Dojo |
 | `generated/inspection.json` | What the description file holds: units, conventions, joint origins, how they map to the DH table, screw axes and home pose (ROB-001) | MIT, Developer Dojo |
@@ -69,9 +69,9 @@ application.
 
 ## Rerun the checks
 
-Python 3.12 (the CI image is `python:3.12-slim`); nothing to install:
+Python 3.15 (the CI image is `python:3.15-slim`); nothing to install:
 
-    python3.12 -I tools/robotics_pathway.py . my-output
+    python3.15 -I tools/robotics_pathway.py . my-output
     diff -r my-output generated
 
 Run it from this folder. The script removes and recreates the output folder you name, so give it a new one. It
