@@ -4,3 +4,4 @@ public/examples/media-pathway/inputs/*.wav binary
 public/examples/education-pathway/inputs/** -text
 public/examples/health-pathway/inputs/** -text
 public/examples/robotics-pathway/inputs/** -text
+public/examples/biotechnology-pathway/inputs/** -text
