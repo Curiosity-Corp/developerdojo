@@ -58,7 +58,7 @@ const sources = {
       <li><a href={`${GEN}/poses.csv`} download>The poses</a> (CSV), <a href={`${GEN}/poses.json`}>the same with the agreement of the three methods</a> and <a href={`${GEN}/ik.json`}>the joint solutions</a> (JSON).</li>
       <li><a href={`${GEN}/inspection.json`}>The model inspection</a> and <a href={`${GEN}/reference-checks.json`}>the reference checks</a> (JSON).</li>
       <li><a href={`${GEN}/summary.md`}>The result summary</a> (Markdown) and every result under <a href={`${GEN}/manifest.json`}>the manifest</a>, with the method and the input hashes.</li>
-      <li><a href={`${EX}/tools/robotics_pathway.py`}>The pathway script</a> (Python 3.12, standard library only, MIT), so you can rerun every number yourself.</li>
+      <li><a href={`${EX}/tools/robotics_pathway.py`}>The pathway script</a> (Python {manifest.python}, standard library only, MIT), so you can rerun every number yourself.</li>
       <li><a href={`${EX}/README.md`}>README</a>: sources, terms, how to rerun the checks, and what they do not cover.</li>
     </ul>
   </div></section>
@@ -136,7 +136,7 @@ const sources = {
   <section class="section" aria-labelledby="tools-title"><div class="container narrow">
     <p class="eyebrow">04 / The tools and sources</p>
     <h2 id="tools-title">No packages, open sources</h2>
-    <p>Six joints need only small matrices, so the script uses only the Python 3.12 standard library and runs offline with nothing to install. The Armory lists the stack recipe <a href="/armory/registry#recipe-python-standard-library">Python standard library</a>.</p>
+    <p>Six joints need only small matrices, so the script uses only the Python {manifest.python} standard library and runs offline with nothing to install. The Armory lists the stack recipe <a href="/armory/registry#recipe-python-standard-library">Python standard library</a>.</p>
     <ul class="links">
       <li><a href={sources.description}>Universal Robots ROS 2 Description</a>: the UR5 kinematics file, pinned to a commit, BSD-3-Clause.</li>
       <li>Universal Robots, <a href={sources.dh}>DH parameters for calculations of kinematics and dynamics</a>, read on 27 November 2026: the UR5 table, cited for its numbers.</li>

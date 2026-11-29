@@ -10,7 +10,7 @@ the published copy, so these results are not typed by hand.
 | File | What it is | Terms |
 | --- | --- | --- |
 | `inputs/lithogra-data-rows.dat` | The 450 data rows of `LITHOGRA.DAT`, the data file of the handbook's lithography case study, byte for byte | NIST public information (see below) |
-| `tools/manufacturing_pathway.py` | The script: reference checks against the handbook, the record inspection, control limits, variance components and the Randori cards. Python 3.12 standard library only | MIT, Developer Dojo |
+| `tools/manufacturing_pathway.py` | The script: reference checks against the handbook, the record inspection, control limits, variance components and the Randori cards. Python 3.15 standard library only | MIT, Developer Dojo |
 | `tools/fetch_input.py` | Downloads `LITHOGRA.DAT` for a maintainer, writes its data rows and prints both SHA-256 values. CI never runs it | MIT, Developer Dojo |
 | `generated/reference-checks.json` | The values the handbook publishes and the script's values | MIT, Developer Dojo |
 | `generated/inspection.json` | The record's structure, its numerical summary and the mean of each site (MFG-001) | MIT, Developer Dojo |
@@ -62,9 +62,9 @@ the published copy, so these results are not typed by hand.
 
 ## Rerun the checks
 
-Python 3.12 (the CI image is `python:3.12-slim`); nothing to install:
+Python 3.15 (the CI image is `python:3.15-slim`); nothing to install:
 
-    python3.12 -I tools/manufacturing_pathway.py . my-output
+    python3.15 -I tools/manufacturing_pathway.py . my-output
     diff -r my-output generated
 
 Run it from this folder. The script removes and recreates the output folder you name, so give it a new one. It

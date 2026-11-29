@@ -8,5 +8,39 @@
     "schedule": [
       "on monday"
     ]
-  }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The pathway records name the Python their CI job ran on (generated/manifest.json, the BIM summary) and the READMEs and kata recipes tell learners the same version. CI diffs the generated files against a fresh run, so they must move in the same MR as the python:<minor>-slim job images; the \"Python\" group below puts them together.",
+      "managerFilePatterns": [
+        "/^public/examples/[^/]+-pathway/generated/manifest\\.json$/",
+        "/^public/examples/[^/]+-pathway/generated/summary\\.md$/",
+        "/^public/examples/[^/]+-pathway/README\\.md$/",
+        "/^src/content/kata-recipes/[^/]+\\.yaml$/"
+      ],
+      "matchStrings": [
+        "\"python\": \"(?<currentValue>\\d+\\.\\d+)\"",
+        "Python (?<currentValue>\\d+\\.\\d+)\\b",
+        "python:(?<currentValue>\\d+\\.\\d+)-slim",
+        "python(?<currentValue>\\d+\\.\\d+) ",
+        "name: Python[^\\n]*\\n[ \\t]*version: \"(?<currentValue>\\d+\\.\\d+)\""
+      ],
+      "depNameTemplate": "python",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "One MR moves the pathway job images and every record and instruction that names their Python version, so the CI diff of the generated files passes on the bump.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchDepNames": [
+        "python"
+      ],
+      "groupName": "Python"
+    }
+  ]
 }

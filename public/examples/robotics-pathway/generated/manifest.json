@@ -1,6 +1,6 @@
 {
   "script": "tools/robotics_pathway.py",
-  "python": "3.12",
+  "python": "3.15",
   "inputs": {
     "inputs/ur-description-LICENSE.txt": "143077f9f6a8de5a99f78c2c2472801fb53cf240277ef661642f079b9acdfff8",
     "inputs/ur5-default-kinematics.yaml": "4559bd027c93ce7c0e2a343d6f71f742fe4a67ea9d7ef67535189f4efbe9c3ac",

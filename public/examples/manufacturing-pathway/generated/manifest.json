@@ -1,6 +1,6 @@
 {
   "script": "tools/manufacturing_pathway.py",
-  "python": "3.12",
+  "python": "3.15",
   "inputs": {
     "inputs/lithogra-data-rows.dat": "d7c27b047ed06606dbd3aaf8deead0a094a1a628cebf2ee2f002f7ed7e7c2204"
   },

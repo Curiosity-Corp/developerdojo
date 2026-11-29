@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { ciPython } from './ci-python';
 
 // The media pathway (#93). tools/media_pathway.py computes everything under generated/, and the CI job
 // media_pathway recomputes it and fails on any difference. These tests pin what the page and recipes claim.
@@ -30,7 +31,7 @@ describe('media pathway files', () => {
 
   it('lists every generated file in the manifest', () => {
     const manifest = json<{ outputs: string[]; python: string }>('manifest.json');
-    expect(manifest.python).toBe('3.12');
+    expect(manifest.python).toBe(ciPython('media_pathway'));
     expect(manifest.outputs).toEqual(['inspection.json', 'loudness-series.csv', 'loudness.json', 'manifest.json', 'normalisation.json', 'randori/cards.json', 'reference-checks.json', 'summary.md']);
     for (const output of manifest.outputs) expect(() => readFileSync(join(GEN, output)), output).not.toThrow();
   });

@@ -73,7 +73,7 @@ stack:
   components:
     - part: runtime
       name: Python, standard library only
-      version: "3.12"
+      version: "3.15"
       permissions: Reads the files you give it and writes only the output folder you name
       cost: Free
     - part: tool
@@ -112,7 +112,7 @@ agents:
       reviewGate: A claim stays only if it cites a column, a row or the documentation.
 setup:
   steps:
-    - Install Python 3.12 or later. Nothing else is needed.
+    - Install Python 3.15 or later. Nothing else is needed.
     - Download the record and the pathway script from /katas/science-pathway into a new, empty folder. Work on copies; keep the original.
   auth: None. Nothing here needs an account.
   smokeTest:

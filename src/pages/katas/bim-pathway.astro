@@ -267,7 +267,7 @@ const sources = {
           <tr><th scope="row">IfcOpenShell</th><td>{manifest.tools.ifcopenshell}</td><td>LGPL-3.0-or-later</td><td><a href={sources.pypiIfcopenshell}>PyPI</a>, <a href={sources.validate}>validation</a>, <a href={sources.geometry}>geometry</a></td></tr>
           <tr><th scope="row">IfcTester</th><td>{manifest.tools.ifctester}</td><td>LGPL-3.0-or-later</td><td><a href={sources.pypiIfctester}>PyPI</a>, <a href={sources.ifctester}>documentation</a></td></tr>
           <tr><th scope="row">bcf-client</th><td>{manifest.tools['bcf-client']}</td><td>LGPL-3.0-or-later</td><td><a href={sources.pypiBcf}>PyPI</a></td></tr>
-          <tr><th scope="row">Python</th><td>{manifest.tools.python}</td><td>PSF</td><td>CI image python:3.12-slim</td></tr>
+          <tr><th scope="row">Python</th><td>{manifest.tools.python}</td><td>PSF</td><td>CI image python:{manifest.tools.python}-slim</td></tr>
           <tr><th scope="row">Wavefront OBJ</th><td>Plain-text mesh</td><td>Open format</td><td><a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000507.shtml">Library of Congress format description</a></td></tr>
           <tr><th scope="row">IDS (buildingSMART)</th><td>1.0</td><td>Open standard</td><td><a href={sources.ids}>repository</a>, <a href={sources.idsXsd}>schema</a></td></tr>
           <tr><th scope="row">BCF-XML (buildingSMART)</th><td>3.0, and 2.1 for card F</td><td>Open standard; 3.0 schemas CC BY-ND 4.0</td><td><a href={sources.bcf}>repository</a></td></tr>
