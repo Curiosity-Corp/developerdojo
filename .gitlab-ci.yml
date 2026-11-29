@@ -102,7 +102,7 @@ build:
 # public/examples/bim-pathway/generated, so the results on /katas/bim-pathway are what CI computed.
 bim_pathway:
   stage: validate
-  image: python:3.12-slim
+  image: python:3.15-slim
   needs: []
   rules:
     - !reference [.skip-in-production-e2e, rules]
