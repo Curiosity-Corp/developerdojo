@@ -55,7 +55,7 @@ const handbook = {
       <li><a href={`${GEN}/subgroups.csv`} download>The 90 wafer subgroups</a> (CSV) and <a href={`${GEN}/control-limits.json`}>the control limits</a> (JSON).</li>
       <li><a href={`${GEN}/inspection.json`}>The record inspection</a> and <a href={`${GEN}/variation.json`}>the variance components</a> (JSON).</li>
       <li><a href={`${GEN}/summary.md`}>The result summary</a> (Markdown) and every result under <a href={`${GEN}/manifest.json`}>the manifest</a>, with the method and the input hash.</li>
-      <li><a href={`${EX}/tools/manufacturing_pathway.py`}>The pathway script</a> (Python 3.12, standard library only, MIT), so you can rerun every number yourself.</li>
+      <li><a href={`${EX}/tools/manufacturing_pathway.py`}>The pathway script</a> (Python {manifest.python}, standard library only, MIT), so you can rerun every number yourself.</li>
       <li><a href={`${EX}/README.md`}>README</a>: sources, terms, how to rerun the checks, and what they do not cover.</li>
     </ul>
   </div></section>
@@ -134,7 +134,7 @@ const handbook = {
   <section class="section" aria-labelledby="tools-title"><div class="container narrow">
     <p class="eyebrow">04 / The tools and sources</p>
     <h2 id="tools-title">No packages, public sources</h2>
-    <p>The script uses only the Python 3.12 standard library, so it runs offline with nothing to install. A spreadsheet works for checking one subgroup by hand. The Armory lists the stack recipe <a href="/armory/registry#recipe-python-standard-library">Python standard library</a>.</p>
+    <p>The script uses only the Python {manifest.python} standard library, so it runs offline with nothing to install. A spreadsheet works for checking one subgroup by hand. The Armory lists the stack recipe <a href="/armory/registry#recipe-python-standard-library">Python standard library</a>.</p>
     <ul class="links">
       <li><a href={handbook.home}>NIST/SEMATECH e-Handbook of Statistical Methods</a>, web edition last updated 27 April 2022 (DOI 10.18434/M32189).</li>
       <li>Section <a href={handbook.capability}>6.1.6, process capability</a>: the indices, the capability example and the table of rejects.</li>

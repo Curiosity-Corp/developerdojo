@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { ciPython } from './ci-python';
 
 // The finance pathway (#93). tools/finance_pathway.py computes everything under generated/, and the CI job
 // finance_pathway recomputes it and fails on any difference. These tests pin what the page and recipes claim.
@@ -27,7 +28,7 @@ describe('finance pathway files', () => {
 
   it('lists every generated file in the manifest', () => {
     const manifest = json<{ outputs: string[]; python: string }>('manifest.json');
-    expect(manifest.python).toBe('3.12');
+    expect(manifest.python).toBe(ciPython('finance_pathway'));
     expect(manifest.outputs).toEqual(['apr.json', 'disclosure.json', 'manifest.json', 'randori/cards.json', 'reference-checks.json', 'schedule.csv', 'summary.md', 'tolerance.json']);
     for (const output of manifest.outputs) expect(() => readFileSync(join(GEN, output)), output).not.toThrow();
   });

@@ -102,7 +102,7 @@ build:
 # public/examples/bim-pathway/generated, so the results on /katas/bim-pathway are what CI computed.
 bim_pathway:
   stage: validate
-  image: python:3.12-slim
+  image: python:3.15-slim
   needs: []
   rules:
     - !reference [.skip-in-production-e2e, rules]
@@ -152,7 +152,7 @@ ux_pathway:
 
 agriculture_pathway:
   stage: validate
-  image: python:3.12-slim
+  image: python:3.15-slim
   needs: []
   rules:
     - !reference [.skip-in-production-e2e, rules]
@@ -171,7 +171,7 @@ agriculture_pathway:
 # examples (Annex H.2, H.3) do not reproduce, then reruns the record checks; any difference from generated/ fails.
 science_pathway:
   stage: validate
-  image: python:3.12-slim
+  image: python:3.15-slim
   needs: []
   rules:
     - !reference [.skip-in-production-e2e, rules]
@@ -191,7 +191,7 @@ science_pathway:
 # Appendix J's worked examples do not reproduce, then reruns the schedule, tolerance and Randori; any difference fails.
 finance_pathway:
   stage: validate
-  image: python:3.12-slim
+  image: python:3.15-slim
   needs: []
   rules:
     - !reference [.skip-in-production-e2e, rules]
@@ -209,7 +209,7 @@ finance_pathway:
 
 manufacturing_pathway:
   stage: validate
-  image: python:3.12-slim
+  image: python:3.15-slim
   needs: []
   rules:
     - !reference [.skip-in-production-e2e, rules]
@@ -227,7 +227,7 @@ manufacturing_pathway:
 
 media_pathway:
   stage: validate
-  image: python:3.12-slim
+  image: python:3.15-slim
   needs: []
   rules:
     - !reference [.skip-in-production-e2e, rules]
@@ -245,7 +245,7 @@ media_pathway:
 
 education_pathway:
   stage: validate
-  image: python:3.12-slim
+  image: python:3.15-slim
   needs: []
   rules:
     - !reference [.skip-in-production-e2e, rules]
@@ -266,7 +266,7 @@ education_pathway:
 # the published files.
 health_pathway:
   stage: validate
-  image: python:3.12-slim
+  image: python:3.15-slim
   needs: []
   rules:
     - !reference [.skip-in-production-e2e, rules]
@@ -287,7 +287,7 @@ health_pathway:
 # and Randori cards, and fails if any output differs from the published files.
 robotics_pathway:
   stage: validate
-  image: python:3.12-slim
+  image: python:3.15-slim
   needs: []
   rules:
     - !reference [.skip-in-production-e2e, rules]

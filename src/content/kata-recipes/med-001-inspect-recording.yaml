@@ -76,7 +76,7 @@ stack:
   components:
     - part: runtime
       name: Python, standard library only
-      version: "3.12"
+      version: "3.15"
       permissions: Reads the files you give it and writes only the output folder you name
       cost: Free
     - part: tool
@@ -115,7 +115,7 @@ agents:
       reviewGate: A value stays only if it matches the CI output at the precision shown.
 setup:
   steps:
-    - Install Python 3.12 or later; nothing else is needed.
+    - Install Python 3.15 or later; nothing else is needed.
     - Download the recording and the script from /katas/media-pathway into one folder, keeping the inputs/ and tools/ folders.
     - Listen to the recording once at a comfortable level before you measure it.
   auth: None. Nothing here needs an account.

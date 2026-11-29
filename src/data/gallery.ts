@@ -1,4 +1,5 @@
 import { kataDimensions } from './kata-catalog';
+import { pathwayPython } from './pathway-python';
 import type { GalleryEntryInput } from '../lib/gallery';
 
 /**
@@ -176,7 +177,7 @@ export const galleryEntries: GalleryEntryInput[] = [
     },
     provenance: {
       creator: 'Developer Dojo maintainers (edit, requirements and checks); buildingSMART International (source model)',
-      madeWith: 'IfcOpenShell 0.9.0.post1 and IfcTester 0.9.0 on Python 3.12, run by the pathway script published next to the model.',
+      madeWith: `IfcOpenShell 0.9.0.post1 and IfcTester 0.9.0 on Python ${pathwayPython.bim}, run by the pathway script published next to the model.`,
       source: 'The buildingSMART "wall with opening and window" IFC4 sample, pinned to one commit of its certification datasets.',
       rights: 'The edited model is an adaptation of © buildingSMART International under CC BY 4.0. The requirements, script and results are Dojo material under the MIT licence.',
       rightsHref: '/examples/bim-pathway/LICENSE-buildingSMART.txt',
@@ -276,7 +277,7 @@ export const galleryEntries: GalleryEntryInput[] = [
     },
     provenance: {
       creator: 'Developer Dojo maintainers (script and results); US National Weather Service via NOAA NCEI (weather record)',
-      madeWith: 'A Python 3.12 script with no packages, published next to the results, using the equations of FAO Irrigation and Drainage Paper 56.',
+      madeWith: `A Python ${pathwayPython.agriculture} script with no packages, published next to the results, using the equations of FAO Irrigation and Drainage Paper 56.`,
       source: 'The 2023 GHCN-Daily record of the Fresno Yosemite International station (USW00093193), as NOAA’s data service returned it.',
       rights: 'The weather record is a US federal government work, not under copyright in the US. The script and results are Dojo material under the MIT licence.',
       rightsHref: '/examples/agriculture-pathway/README.md',
@@ -310,7 +311,7 @@ export const galleryEntries: GalleryEntryInput[] = [
     },
     provenance: {
       creator: 'Developer Dojo maintainers (script and results); NASA Goddard Institute for Space Studies (temperature record)',
-      madeWith: 'A Python 3.12 script with no packages, published next to the results, using the methods of the GUM (JCGM 100:2008).',
+      madeWith: `A Python ${pathwayPython.science} script with no packages, published next to the results, using the methods of the GUM (JCGM 100:2008).`,
       source: 'The GISTEMP v4 global land-ocean table, as NASA served it on the date retrieved.',
       rights: 'The temperature record is NASA material, generally not under copyright in the US. The script and results are Dojo material under the MIT licence.',
       rightsHref: '/examples/science-pathway/README.md',
@@ -344,7 +345,7 @@ export const galleryEntries: GalleryEntryInput[] = [
     },
     provenance: {
       creator: 'Developer Dojo maintainers (script and results); Consumer Financial Protection Bureau (Regulation Z, its method and worked examples)',
-      madeWith: 'A Python 3.12 script with no packages, published next to the results, using the actuarial method of Regulation Z, Appendix J.',
+      madeWith: `A Python ${pathwayPython.finance} script with no packages, published next to the results, using the actuarial method of Regulation Z, Appendix J.`,
       source: 'Regulation Z (12 CFR part 1026): the worked examples of Appendix J, and the text of 1026.22 as the eCFR served it for 2026-11-23.',
       rights: 'The regulation is a US government work, not under copyright in the US. The script and results are Dojo material under the MIT licence.',
       rightsHref: '/examples/finance-pathway/README.md',
@@ -378,7 +379,7 @@ export const galleryEntries: GalleryEntryInput[] = [
     },
     provenance: {
       creator: 'Developer Dojo maintainers (script and results); NIST/SEMATECH e-Handbook of Statistical Methods (method, case study and data)',
-      madeWith: 'A Python 3.12 script with no packages, published next to the results, using the methods of the handbook’s chapter 6.',
+      madeWith: `A Python ${pathwayPython.manufacturing} script with no packages, published next to the results, using the methods of the handbook’s chapter 6.`,
       source: 'NIST/SEMATECH e-Handbook of Statistical Methods, chapter 6, and the 450 data rows of its file LITHOGRA.DAT, read on 2026-11-25.',
       rights: 'The handbook and its data are NIST public information, copied with credit. The script and results are Dojo material under the MIT licence.',
       rightsHref: '/examples/manufacturing-pathway/README.md',
@@ -412,7 +413,7 @@ export const galleryEntries: GalleryEntryInput[] = [
     },
     provenance: {
       creator: 'Developer Dojo maintainers (script and results); NASA Kennedy Space Center (recording); ITU and EBU (method and test signals)',
-      madeWith: 'A Python 3.12 script with no packages, published next to the results, written from ITU-R BS.1770-5 and EBU Tech 3341.',
+      madeWith: `A Python ${pathwayPython.media} script with no packages, published next to the results, written from ITU-R BS.1770-5 and EBU Tech 3341.`,
       source: 'NASA’s Artemis II launch recording from Pad Camera Site 4, and Recommendation ITU-R BS.1770-5, EBU Tech 3341 and EBU R 128, read on 2026-11-25.',
       rights: 'The recording is a US government work in the public domain. The ITU and EBU documents are cited and linked, not copied. The script and results are Dojo material under the MIT licence.',
       rightsHref: '/examples/media-pathway/README.md',
@@ -446,7 +447,7 @@ export const galleryEntries: GalleryEntryInput[] = [
     },
     provenance: {
       creator: 'Developer Dojo maintainers (script and results); Wikibooks contributors (textbook page); W3C (WCAG 2.2, ACT rules and test cases); IANA (language subtag registry)',
-      madeWith: 'A Python 3.12 script with no packages, published next to the results, written from the W3C ACT rule definitions.',
+      madeWith: `A Python ${pathwayPython.education} script with no packages, published next to the results, written from the W3C ACT rule definitions.`,
       source: 'The Wikibooks page High School Mathematics Extensions/Matrices (revision 266672), WCAG 2.2, the W3C ACT Rules and their test cases, and the IANA Language Subtag Registry, read on 2026-11-25.',
       rights: 'The page is CC BY-SA 4.0 (Wikibooks contributors), served unchanged. The ACT test cases are under the W3C Software and Document License. The script and results are Dojo material under the MIT licence.',
       rightsHref: '/examples/education-pathway/README.md',
@@ -480,7 +481,7 @@ export const galleryEntries: GalleryEntryInput[] = [
     },
     provenance: {
       creator: 'Developer Dojo maintainers (fictional children, script and results); CDC National Center for Health Statistics (data files, method and categories)',
-      madeWith: 'A Python 3.12 script with no packages, published next to the results, using the methods on CDC’s growth chart pages.',
+      madeWith: `A Python ${pathwayPython.health} script with no packages, published next to the results, using the methods on CDC’s growth chart pages.`,
       source: 'CDC’s BMI-for-age data files of the 2000 and 2022 Extended growth charts, its Extended BMI-for-age data files page and its Child and teen BMI categories page, read on 2026-11-26.',
       rights: 'CDC’s files and pages are US government works in the public domain; no CDC logo is used. The fictional children, script and results are Dojo material under the MIT licence.',
       rightsHref: '/examples/health-pathway/README.md',
@@ -515,7 +516,7 @@ export const galleryEntries: GalleryEntryInput[] = [
     },
     provenance: {
       creator: 'Developer Dojo maintainers (configurations, targets, script and results); the Universal Robots ROS 2 Description maintainers (UR5 kinematics file)',
-      madeWith: 'A Python 3.12 script with no packages, published next to the results, using the product of exponentials and Newton-Raphson as the Modern Robotics code library documents them.',
+      madeWith: `A Python ${pathwayPython.robotics} script with no packages, published next to the results, using the product of exponentials and Newton-Raphson as the Modern Robotics code library documents them.`,
       source: 'The UR5 kinematics file of the Universal Robots ROS 2 Description, pinned to a commit; Universal Robots’ DH parameters page; the Modern Robotics code library’s worked examples; REP 103 for units and conventions; read on 2026-11-27.',
       rights: 'The UR5 kinematics file is BSD-3-Clause and is served unchanged with its licence; the DH table and the library’s examples are cited, not copied. The configurations, targets, script and results are Dojo material under the MIT licence.',
       rightsHref: '/examples/robotics-pathway/README.md',

@@ -1,4 +1,5 @@
 import { checkSectorPacks, sectorPackSchema, type SectorPack, type SectorPackInput } from '../lib/sector-pack';
+import { pathwayPython } from './pathway-python';
 
 /**
  * Sector packs (#93): one record per sector pathway. docs/sector-packs.md is the guide and the checklist for adding
@@ -260,7 +261,7 @@ export const sectorPackInputs: SectorPackInput[] = [
       'The weather record is the file NOAA’s data service returned for the query on this page, unchanged (SHA-256 {recordSha}…, checked by the site’s tests).',
       { text: 'The script reproduces {referenceChecks} published values from FAO’s own worked examples (FAO-56 Examples 8 and 18, and the effective-rainfall answers in FAO Training Manual 3) and refuses to write any result if one differs.', evidence: '/examples/agriculture-pathway/generated/reference-checks.json' },
       { text: 'The record has {days} days, {missing} missing temperature or rain values and {qualityFlags} quality flags, as the inspection counts them.', evidence: '/examples/agriculture-pathway/generated/inspection.json' },
-      { text: 'On every pipeline, CI reruns the script with Python 3.12 and fails if any output differs from the files on this page.', evidence: '/examples/agriculture-pathway/generated/summary.md' },
+      { text: `On every pipeline, CI reruns the script with Python ${pathwayPython.agriculture} and fails if any output differs from the files on this page.`, evidence: '/examples/agriculture-pathway/generated/summary.md' },
     ],
     notVerified: [
       'Measured evapotranspiration. Humidity, radiation and wind are estimated from temperature as FAO-56 describes for missing data; no station that measures them was compared.',
@@ -330,7 +331,7 @@ export const sectorPackInputs: SectorPackInput[] = [
       'The temperature record is the file NASA served on the date retrieved, unchanged (SHA-256 {recordSha}…, checked by the site’s tests).',
       { text: 'The script reproduces {referenceChecks} published values from the GUM’s worked examples (Annex H.2, Tables H.2 to H.5, and Annex H.3, Table H.6) and refuses to write any result if one differs.', evidence: '/examples/science-pathway/generated/reference-checks.json' },
       { text: 'The record has {years} years and {missingCells} unavailable cells, each read as unavailable and never as zero; in {sameAtTwoDecimals} of {yearsCompared} complete years the published annual mean equals the mean of its months at two decimals.', evidence: '/examples/science-pathway/generated/inspection.json' },
-      { text: 'On every pipeline, CI reruns the script with Python 3.12 and fails if any output differs from the files on this page.', evidence: '/examples/science-pathway/generated/summary.md' },
+      { text: `On every pipeline, CI reruns the script with Python ${pathwayPython.science} and fails if any output differs from the files on this page.`, evidence: '/examples/science-pathway/generated/summary.md' },
     ],
     notVerified: [
       'The uncertainty of the record itself. GISS evaluates it separately; this pathway neither reproduces nor checks it.',
@@ -401,7 +402,7 @@ export const sectorPackInputs: SectorPackInput[] = [
       'The regulation text is the file the eCFR served for 2026-11-23, unchanged (SHA-256 {regulationSha}…, checked by the site’s tests), and the script reads the tolerances from it.',
       { text: 'The script reproduces {referenceChecks} published values from Appendix J’s worked examples (the iteration of paragraph (b)(9), and the unit-periods and annual percentage rates of the examples in (c)(1) and (c)(3)) and refuses to write any result if one differs.', evidence: '/examples/finance-pathway/generated/reference-checks.json' },
       { text: 'Ignoring the odd days before the first payment moves the annual percentage rate beyond the 1/8-point tolerance in {outsideTolerance} of {examples} examples.', evidence: '/examples/finance-pathway/generated/tolerance.json' },
-      { text: 'On every pipeline, CI reruns the script with Python 3.12 and fails if any output differs from the files on this page.', evidence: '/examples/finance-pathway/generated/summary.md' },
+      { text: `On every pipeline, CI reruns the script with Python ${pathwayPython.finance} and fails if any output differs from the files on this page.`, evidence: '/examples/finance-pathway/generated/summary.md' },
     ],
     notVerified: [
       'Any real loan, fee or disclosure. The examples are the regulation’s own, with dates in 1978; nothing here says that a real disclosure or calculation tool meets Regulation Z.',
@@ -473,7 +474,7 @@ export const sectorPackInputs: SectorPackInput[] = [
       'The process record is the 450 data rows of the handbook’s file, unchanged (SHA-256 {dataSha}…, checked by the site’s tests).',
       { text: 'The script reproduces {referenceChecks} values the handbook publishes (the case study’s summary, analysis of variance and variance components, the X-bar and R factor table rebuilt from the range distribution, c4, the individuals chart example, and the capability example and rejects table) and refuses to write any result if one differs. Two printed values are one unit off in their last digit, and the checks say why.', evidence: '/examples/manufacturing-pathway/generated/reference-checks.json' },
       { text: 'With the wafer as subgroup, {outsideWafer} of 90 wafer means fall outside the X-bar and s limits: the cassette-to-cassette variation, {cassetteShare} % of the total, is not in those limits.', evidence: '/examples/manufacturing-pathway/generated/variation.json' },
-      { text: 'On every pipeline, CI reruns the script with Python 3.12 and fails if any output differs from the files on this page.', evidence: '/examples/manufacturing-pathway/generated/summary.md' },
+      { text: `On every pipeline, CI reruns the script with Python ${pathwayPython.manufacturing} and fails if any output differs from the files on this page.`, evidence: '/examples/manufacturing-pathway/generated/summary.md' },
     ],
     notVerified: [
       'Any real process, part or quality system. The record is the handbook’s case study; nothing here says that a real process is in control or capable, or that a chart meets ISO 7870-2 or any other standard.',
@@ -544,7 +545,7 @@ export const sectorPackInputs: SectorPackInput[] = [
       'The recording is NASA’s file, unchanged (SHA-256 {audioSha}…, checked by the site’s tests).',
       { text: 'Before it measures the recording, the script synthesizes the EBU Tech 3341 test signals defined by their tones and gives {referenceChecks} published test responses within their published tolerances (loudness cases 1 to 6, 9, 10, 12 and 13; true-peak cases 15 to 19), and refuses to write any result if one falls outside.', evidence: '/examples/media-pathway/generated/reference-checks.json' },
       { text: 'The recording measures {integrated} LUFS integrated with a true peak of {truePeak} dBTP; a gain of {gain} dB brings it to {remeasured} LUFS, remeasured, with its true peak at {truePeakAfter} dBTP.', evidence: '/examples/media-pathway/generated/normalisation.json' },
-      { text: 'On every pipeline, CI reruns the script with Python 3.12 and fails if any output differs from the files on this page.', evidence: '/examples/media-pathway/generated/summary.md' },
+      { text: `On every pipeline, CI reruns the script with Python ${pathwayPython.media} and fails if any output differs from the files on this page.`, evidence: '/examples/media-pathway/generated/summary.md' },
     ],
     notVerified: [
       'Any real programme or delivery. The recording is NASA’s; nothing here says that a programme, a meter or a delivery meets EBU R 128, a broadcaster’s specification or a platform’s target.',
@@ -629,7 +630,7 @@ export const sectorPackInputs: SectorPackInput[] = [
       'The page is the one Wikibooks served, unchanged (SHA-256 {pageSha}…, checked by the site’s tests).',
       { text: 'Before it checks the page, the script runs its four rules on each of the W3C’s published test cases for them and gives all {referenceChecks} their published outcome (2779a5, b5c3f8, bf051a and b4f0c3), and refuses to write any result if one differs.', evidence: '/examples/education-pathway/generated/reference-checks.json' },
       { text: 'On the page, rule 2779a5 is {title}, b5c3f8 {lang}, bf051a {langValid} and b4f0c3 {viewport}; by the rules’ outcome mapping, WCAG 2.2 criteria 1.4.4, 2.4.2 and 3.1.1 all need further testing and none is shown not satisfied.', evidence: '/examples/education-pathway/generated/report.json' },
-      { text: 'On every pipeline, CI reruns the script with Python 3.12 and fails if any output differs from the files on this page.', evidence: '/examples/education-pathway/generated/summary.md' },
+      { text: `On every pipeline, CI reruns the script with Python ${pathwayPython.education} and fails if any output differs from the files on this page.`, evidence: '/examples/education-pathway/generated/summary.md' },
     ],
     notVerified: [
       'Any conformance or legal compliance. Nothing here says that the page, a course or a site conforms to WCAG 2.2 or 2.1, or meets 28 CFR 35.200 or any other law.',
@@ -707,7 +708,7 @@ export const sectorPackInputs: SectorPackInput[] = [
       'The two tables are CDC’s files, unchanged (SHA-256 {tableSha}… and {extendedSha}…, checked by the site’s tests).',
       { text: 'The script reproduces all {referenceChecks} values CDC prints in its five worked examples, recomputes {tableValues} printed percentiles and z-scores of the 2022 table within one unit of the last digit, and refuses to write any result if a worked example differs.', evidence: '/examples/health-pathway/generated/reference-checks.json' },
       { text: 'Of the six fictional children, child E scores at the {extendedPercentile}th percentile by the extended method, {lmsPercentile} by the LMS formula, whose z-score can never pass {zCeiling} for that row; child F, under 2, gets no percentile.', evidence: '/examples/health-pathway/generated/scores.json' },
-      { text: 'On every pipeline, CI reruns the script with Python 3.12 and fails if any output differs from the files on this page.', evidence: '/examples/health-pathway/generated/summary.md' },
+      { text: `On every pipeline, CI reruns the script with Python ${pathwayPython.health} and fails if any output differs from the files on this page.`, evidence: '/examples/health-pathway/generated/summary.md' },
     ],
     notVerified: [
       'Any real child, patient or programme. The children are fictional; nothing here is a screening, a clinical assessment, a diagnosis or medical advice, and BMI is a screening measure, not a diagnosis.',
@@ -786,7 +787,7 @@ export const sectorPackInputs: SectorPackInput[] = [
       'The UR5 file and its licence are the Universal Robots ROS 2 Description’s files, unchanged (SHA-256 {modelSha}…, checked by the site’s tests).',
       { text: 'The script reproduces all {referenceChecks} values printed in the worked examples of {functions} functions of the Modern Robotics code library, and {dhEqual} of 6 DH lengths of the file equal Universal Robots’ table; it writes no result if one differs.', evidence: '/examples/robotics-pathway/generated/reference-checks.json' },
       { text: 'At {configurations} joint configurations the joint chain, the DH table and the product of exponentials agree within {agreement} m, and every joint solution the solver finds puts the arm on its target when checked by the joint chain; the target {beyondDistance} m from the shoulder gets no solution.', evidence: '/examples/robotics-pathway/generated/ik.json' },
-      { text: 'On every pipeline, CI reruns the script with Python 3.12 and fails if any output differs from the files on this page.', evidence: '/examples/robotics-pathway/generated/summary.md' },
+      { text: `On every pipeline, CI reruns the script with Python ${pathwayPython.robotics} and fails if any output differs from the files on this page.`, evidence: '/examples/robotics-pathway/generated/summary.md' },
     ],
     notVerified: [
       'Any real robot, cell or application. Nothing here is a risk assessment, a safety function or a check against a robot safety standard; ISO 10218-1 and ISO 10218-2 are named, not read or checked.',

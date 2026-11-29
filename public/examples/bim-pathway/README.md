@@ -48,9 +48,9 @@ against the ids it pins, so a changed copy stops it.
 
 ## Rerun the checks
 
-Python 3.12 on Linux x86-64 (the CI image is `python:3.12-slim`):
+Python 3.15 on Linux x86-64 (the CI image is `python:3.15-slim`):
 
-    python3.12 -m venv .venv
+    python3.15 -m venv .venv
     .venv/bin/pip install --require-hashes -r tools/requirements.txt
     .venv/bin/python -I tools/bim_pathway.py . my-output
     diff -r my-output generated

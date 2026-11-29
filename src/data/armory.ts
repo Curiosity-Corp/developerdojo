@@ -1,4 +1,5 @@
 import type { ArmoryEntryInput, ArmoryStackRecipeInput } from '../lib/armory';
+import { pathwayPython, standardLibraryPython } from './pathway-python';
 
 /**
  * Armory registry records (#88). Schema and listing rules: src/lib/armory.ts. Editing guide:
@@ -364,11 +365,11 @@ export const armoryEntries: ArmoryEntryInput[] = [
     ],
     version: { value: '0.9.0.post1', checkedOn: CHECKED, how: 'PyPI JSON API; the library reported the same version in the smoke test.' },
     license: 'LGPL-3.0-or-later (PyPI licence expression). The sample model is CC BY 4.0.',
-    platforms: 'Python wheels for Linux, macOS and Windows. Tested on Linux with Python 3.12.',
+    platforms: `Python wheels for Linux, macOS and Windows. Tested on Linux with Python ${pathwayPython.bim}.`,
     cost: 'Free.',
     auth: 'None.',
     compatibility: [
-      { harness: 'Python 3.12 script, run by hand or by an agent that runs commands', platform: 'Linux', evidence: 'smoke-test' },
+      { harness: `Python ${pathwayPython.bim} script, run by hand or by an agent that runs commands`, platform: 'Linux', evidence: 'smoke-test' },
       { harness: 'Python 3 on macOS and Windows', platform: 'macOS, Windows', evidence: 'documented' },
     ],
     permissions: {
@@ -419,11 +420,11 @@ export const armoryEntries: ArmoryEntryInput[] = [
     ],
     version: { value: '0.9.0', checkedOn: BIM_CHECKED, how: 'PyPI JSON API (wheel uploaded 2026-09-29); ifctester.__version__ reported 0.9.0 in the smoke test.' },
     license: 'LGPL-3.0-or-later (PyPI classifier). The sample model is CC BY 4.0; the practice IDS is Dojo material under MIT.',
-    platforms: 'Pure Python wheel; needs IfcOpenShell, which has wheels for Linux, macOS and Windows. Tested on Linux with Python 3.12.',
+    platforms: `Pure Python wheel; needs IfcOpenShell, which has wheels for Linux, macOS and Windows. Tested on Linux with Python ${pathwayPython.bim}.`,
     cost: 'Free.',
     auth: 'None.',
     compatibility: [
-      { harness: 'Python 3.12 script, run by hand, by CI or by an agent that runs commands', platform: 'Linux', evidence: 'smoke-test' },
+      { harness: `Python ${pathwayPython.bim} script, run by hand, by CI or by an agent that runs commands`, platform: 'Linux', evidence: 'smoke-test' },
     ],
     permissions: {
       read: 'Reads the IDS file and the IFC model you pass it.',
@@ -978,16 +979,16 @@ export const armoryStackRecipes: ArmoryStackRecipeInput[] = [
     components: [
       { entryId: 'ifcopenshell', role: 'Reads and edits the IFC model, validates it against the schema and builds its geometry' },
       { entryId: 'ifctester', role: 'Checks the model against the requirements in an IDS file' },
-      { learnerChoice: 'Python 3.12 in a virtual environment', kind: 'cli', role: 'Runs the pinned libraries and the pathway script' },
+      { learnerChoice: `Python ${pathwayPython.bim} in a virtual environment`, kind: 'cli', role: 'Runs the pinned libraries and the pathway script' },
       { learnerChoice: 'A text editor that shows XML', kind: 'application', role: 'Reads and edits the IDS file' },
     ],
   },
   {
     id: 'python-standard-library',
     title: 'Python and its standard library',
-    summary: 'The stack of the agriculture, science, finance, manufacturing, media, education, health and robotics pathways: one Python script that needs no packages, so it runs offline on any machine with Python 3.12 or later, and a spreadsheet to look at the CSV results.',
+    summary: `The stack of the agriculture, science, finance, manufacturing, media, education, health and robotics pathways: one Python script that needs no packages, so it runs offline on any machine with Python ${standardLibraryPython} or later, and a spreadsheet to look at the CSV results.`,
     components: [
-      { learnerChoice: 'Python 3.12 or later, with no extra packages', kind: 'cli', role: 'Runs the pathway script: reads the input record, reproduces the published worked examples and computes every result' },
+      { learnerChoice: `Python ${standardLibraryPython} or later, with no extra packages`, kind: 'cli', role: 'Runs the pathway script: reads the input record, reproduces the published worked examples and computes every result' },
       { learnerChoice: 'Any spreadsheet app or a text editor', kind: 'application', role: 'Opens the input record and the CSV and JSON results so you can check a row yourself' },
     ],
   },

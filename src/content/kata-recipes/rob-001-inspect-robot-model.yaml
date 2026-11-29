@@ -92,7 +92,7 @@ stack:
   components:
     - part: runtime
       name: Python, standard library only
-      version: "3.12"
+      version: "3.15"
       permissions: Reads the files you give it and writes only the output folder you name
       cost: Free
     - part: tool
@@ -132,7 +132,7 @@ agents:
 setup:
   steps:
     - Make a folder and copy /examples/robotics-pathway/ into it, keeping inputs/, scenario/ and tools/.
-    - Install Python 3.12 or later; nothing else.
+    - Install Python 3.15 or later; nothing else.
     - Open REP 103 and the UR5 DH table beside the file.
   auth: None. Nothing here needs an account.
   smokeTest:

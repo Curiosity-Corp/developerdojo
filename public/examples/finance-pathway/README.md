@@ -10,7 +10,7 @@ results are not typed by hand.
 | File | What it is | Terms |
 | --- | --- | --- |
 | `inputs/ecfr-12-cfr-1026-22.xml` | 12 CFR 1026.22 (Regulation Z, determination of the annual percentage rate), exactly as the eCFR served it for 2026-11-23 | US government work (see below) |
-| `tools/finance_pathway.py` | The script: reference checks against Appendix J, unit-periods from dates, the annual percentage rate, the schedule, the tolerance and the Randori cards. Python 3.12 standard library only | MIT, Developer Dojo |
+| `tools/finance_pathway.py` | The script: reference checks against Appendix J, unit-periods from dates, the annual percentage rate, the schedule, the tolerance and the Randori cards. Python 3.15 standard library only | MIT, Developer Dojo |
 | `tools/fetch_input.py` | Downloads 12 CFR 1026.22 for a maintainer, for a date given, and prints its SHA-256. CI never runs it | MIT, Developer Dojo |
 | `generated/reference-checks.json` | The values Appendix J publishes in its worked examples and the script's values | MIT, Developer Dojo |
 | `generated/apr.json` | Each example's terms, its unit-periods worked out from its dates, and its annual percentage rate | MIT, Developer Dojo |
@@ -63,9 +63,9 @@ results are not typed by hand.
 
 ## Rerun the checks
 
-Python 3.12 (the CI image is `python:3.12-slim`); nothing to install:
+Python 3.15 (the CI image is `python:3.15-slim`); nothing to install:
 
-    python3.12 -I tools/finance_pathway.py . my-output
+    python3.15 -I tools/finance_pathway.py . my-output
     diff -r my-output generated
 
 Run it from this folder. The script removes and recreates the output folder you name, so give it a new one. It

@@ -10,7 +10,7 @@ results are not typed by hand.
 | File | What it is | Terms |
 | --- | --- | --- |
 | `inputs/artemis-ii-launch-pad-camera-site-4.wav` | NASA's Artemis II launch recording from Pad Camera Site 4, byte for byte | US government work, public domain (see below) |
-| `tools/media_pathway.py` | The script: the loudness meter, its checks against the EBU Tech 3341 test signals, the recording inspection, loudness and true peak, the R 128 normalisation and the Randori cards. Python 3.12 standard library only | MIT, Developer Dojo |
+| `tools/media_pathway.py` | The script: the loudness meter, its checks against the EBU Tech 3341 test signals, the recording inspection, loudness and true peak, the R 128 normalisation and the Randori cards. Python 3.15 standard library only | MIT, Developer Dojo |
 | `tools/fetch_input.py` | Downloads the recording for a maintainer, checks the SHA-1 Commons publishes and prints the SHA-256. CI never runs it | MIT, Developer Dojo |
 | `generated/reference-checks.json` | Each Tech 3341 test signal, the published reading with its tolerance and the script's reading | MIT, Developer Dojo |
 | `generated/inspection.json` | The WAV header, and each channel's sample peak, RMS level, DC offset and full-scale samples (MED-001) | MIT, Developer Dojo |
@@ -64,9 +64,9 @@ results are not typed by hand.
 
 ## Rerun the checks
 
-Python 3.12 (the CI image is `python:3.12-slim`); nothing to install:
+Python 3.15 (the CI image is `python:3.15-slim`); nothing to install:
 
-    python3.12 -I tools/media_pathway.py . my-output
+    python3.15 -I tools/media_pathway.py . my-output
     diff -r my-output generated
 
 Run it from this folder; it takes under a minute on a laptop. The script removes and recreates the output folder

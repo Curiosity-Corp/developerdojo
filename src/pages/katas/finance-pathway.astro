@@ -52,7 +52,7 @@ const sources = {
       <li><a href={`${GEN}/schedule.csv`} download>The payment schedule</a> (CSV) and <a href={`${GEN}/disclosure.json`}>its disclosure figures</a> (JSON).</li>
       <li><a href={`${GEN}/apr.json`}>The annual percentage rates</a> (JSON) and <a href={`${GEN}/tolerance.json`}>the tolerance check</a> (JSON).</li>
       <li><a href={`${GEN}/summary.md`}>The result summary</a> (Markdown) and every result under <a href={`${GEN}/manifest.json`}>the manifest</a>, with the method and the input hash.</li>
-      <li><a href={`${EX}/tools/finance_pathway.py`}>The pathway script</a> (Python 3.12, standard library only, MIT), so you can rerun every number yourself.</li>
+      <li><a href={`${EX}/tools/finance_pathway.py`}>The pathway script</a> (Python {manifest.python}, standard library only, MIT), so you can rerun every number yourself.</li>
       <li><a href={`${EX}/README.md`}>README</a>: sources, terms, how to rerun the checks, and what they do not cover.</li>
     </ul>
   </div></section>
@@ -142,7 +142,7 @@ const sources = {
   <section class="section" aria-labelledby="tools-title"><div class="container narrow">
     <p class="eyebrow">04 / The tools and sources</p>
     <h2 id="tools-title">No packages, public sources</h2>
-    <p>The script uses only the Python 3.12 standard library, so it runs offline with nothing to install. A spreadsheet works for checking one row of the schedule by hand. The Armory lists the stack recipe <a href="/armory/registry#recipe-python-standard-library">Python standard library</a>.</p>
+    <p>The script uses only the Python {manifest.python} standard library, so it runs offline with nothing to install. A spreadsheet works for checking one row of the schedule by hand. The Armory lists the stack recipe <a href="/armory/registry#recipe-python-standard-library">Python standard library</a>.</p>
     <ul class="links">
       <li><a href={sources.appendixJ}>Regulation Z, Appendix J</a>: the general equation (b)(8), counting unit-periods between dates (b)(5), the iteration (b)(9) and the worked examples in (c)(1) and (c)(3).</li>
       <li><a href={sources.section22}>12 CFR 1026.22</a>: what the annual percentage rate is and the tolerances in (a)(2) and (a)(3).</li>
