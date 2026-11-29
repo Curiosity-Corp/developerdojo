@@ -1,0 +1,4969 @@
+{
+  "standards": {
+    "footprint": {
+      "length_mm": 127.76,
+      "width_mm": 85.48,
+      "toleranceNearCorners_mm": 0.25,
+      "toleranceAlongSide_mm": 0.5
+    },
+    "wellPositions": {
+      "96": {
+        "clause": "4.1",
+        "rows": 8,
+        "columns": 12,
+        "firstColumn_mm": 14.38,
+        "firstRow_mm": 11.24,
+        "pitch_mm": 9.0,
+        "truePositionZone_mm": 0.7
+      },
+      "384": {
+        "clause": "4.2",
+        "rows": 16,
+        "columns": 24,
+        "firstColumn_mm": 12.13,
+        "firstRow_mm": 8.99,
+        "pitch_mm": 4.5,
+        "truePositionZone_mm": 0.7
+      },
+      "1536": {
+        "clause": "4.3",
+        "rows": 32,
+        "columns": 48,
+        "firstColumn_mm": 11.005,
+        "firstRow_mm": 7.865,
+        "pitch_mm": 2.25,
+        "truePositionZone_mm": 0.5
+      }
+    }
+  },
+  "plates": [
+    {
+      "file": "inputs/corning-96-wellplate-360ul-flat.json",
+      "sha256": "9cf28f1375e2ca15d4185ef55d96d9b96d5041a385e00fa4bfc8ec0820146797",
+      "displayName": "Corning 96 Well Plate 360 µL Flat",
+      "loadName": "corning_96_wellplate_360ul_flat",
+      "schemaVersion": 2,
+      "definitionVersion": 5,
+      "format": "96 wells",
+      "layout": "8 rows by 12 columns; 'ordering' lists the columns from 1, each from row A down",
+      "units": "Millimetres for every length and position, microlitres for volume (metadata.displayVolumeUnits).",
+      "frame": "Well x, y and z are the centre of the well bottom, measured from the front-left-bottom corner of the plate: x to the right, y towards the back, z up. Row A is at the back, so a well's distance from the top edge of the plate is yDimension minus y.",
+      "footprint": [
+        {
+          "dimension": "length",
+          "definitionEntry": "dimensions.xDimension",
+          "definition_mm": "127.76",
+          "standard_mm": "127.76",
+          "deviation_mm": "0.00",
+          "tolerance_mm": "0.25",
+          "withinTolerance": true
+        },
+        {
+          "dimension": "width",
+          "definitionEntry": "dimensions.yDimension",
+          "definition_mm": "85.47",
+          "standard_mm": "85.48",
+          "deviation_mm": "-0.01",
+          "tolerance_mm": "0.25",
+          "withinTolerance": true
+        }
+      ],
+      "wellPositions": {
+        "standard": "ANSI/SLAS 4-2004 (R2012), clause 4.1",
+        "firstColumn_mm": "14.380",
+        "firstRow_mm": "11.240",
+        "pitch_mm": "9.00",
+        "truePositionZone_mm": "0.70",
+        "wells": 96,
+        "withinZone": 96,
+        "largestDeviation_mm": "0.014",
+        "largestDeviationWell": "A1",
+        "a1": {
+          "x_mm": "14.370",
+          "y_mm": "74.240",
+          "fromTopEdge_mm": "11.230"
+        }
+      },
+      "well": {
+        "shape": "circular",
+        "bottomShape": "flat",
+        "depth_mm": "10.668",
+        "bottomZ_mm": "3.552",
+        "totalLiquidVolume_uL": "360",
+        "section": {
+          "shape": "conical",
+          "bottom_mm": "6.350",
+          "top_mm": "6.858",
+          "measure": "diameter"
+        }
+      },
+      "notInTheFile": "The plate's material, the liquid class, how far a tip may go into the well, a minimum working volume, and any tolerance: the definition holds one nominal value for each length.",
+      "positions": [
+        {
+          "well": "A1",
+          "x_mm": "14.370",
+          "y_mm": "74.240",
+          "fromTopEdge_mm": "11.230",
+          "standardFromLeft_mm": "14.380",
+          "standardFromTop_mm": "11.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "B1",
+          "x_mm": "14.370",
+          "y_mm": "65.240",
+          "fromTopEdge_mm": "20.230",
+          "standardFromLeft_mm": "14.380",
+          "standardFromTop_mm": "20.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "C1",
+          "x_mm": "14.370",
+          "y_mm": "56.240",
+          "fromTopEdge_mm": "29.230",
+          "standardFromLeft_mm": "14.380",
+          "standardFromTop_mm": "29.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "D1",
+          "x_mm": "14.370",
+          "y_mm": "47.240",
+          "fromTopEdge_mm": "38.230",
+          "standardFromLeft_mm": "14.380",
+          "standardFromTop_mm": "38.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "E1",
+          "x_mm": "14.370",
+          "y_mm": "38.240",
+          "fromTopEdge_mm": "47.230",
+          "standardFromLeft_mm": "14.380",
+          "standardFromTop_mm": "47.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "F1",
+          "x_mm": "14.370",
+          "y_mm": "29.240",
+          "fromTopEdge_mm": "56.230",
+          "standardFromLeft_mm": "14.380",
+          "standardFromTop_mm": "56.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "G1",
+          "x_mm": "14.370",
+          "y_mm": "20.240",
+          "fromTopEdge_mm": "65.230",
+          "standardFromLeft_mm": "14.380",
+          "standardFromTop_mm": "65.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "H1",
+          "x_mm": "14.370",
+          "y_mm": "11.240",
+          "fromTopEdge_mm": "74.230",
+          "standardFromLeft_mm": "14.380",
+          "standardFromTop_mm": "74.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "A2",
+          "x_mm": "23.370",
+          "y_mm": "74.240",
+          "fromTopEdge_mm": "11.230",
+          "standardFromLeft_mm": "23.380",
+          "standardFromTop_mm": "11.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "B2",
+          "x_mm": "23.370",
+          "y_mm": "65.240",
+          "fromTopEdge_mm": "20.230",
+          "standardFromLeft_mm": "23.380",
+          "standardFromTop_mm": "20.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "C2",
+          "x_mm": "23.370",
+          "y_mm": "56.240",
+          "fromTopEdge_mm": "29.230",
+          "standardFromLeft_mm": "23.380",
+          "standardFromTop_mm": "29.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "D2",
+          "x_mm": "23.370",
+          "y_mm": "47.240",
+          "fromTopEdge_mm": "38.230",
+          "standardFromLeft_mm": "23.380",
+          "standardFromTop_mm": "38.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "E2",
+          "x_mm": "23.370",
+          "y_mm": "38.240",
+          "fromTopEdge_mm": "47.230",
+          "standardFromLeft_mm": "23.380",
+          "standardFromTop_mm": "47.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "F2",
+          "x_mm": "23.370",
+          "y_mm": "29.240",
+          "fromTopEdge_mm": "56.230",
+          "standardFromLeft_mm": "23.380",
+          "standardFromTop_mm": "56.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "G2",
+          "x_mm": "23.370",
+          "y_mm": "20.240",
+          "fromTopEdge_mm": "65.230",
+          "standardFromLeft_mm": "23.380",
+          "standardFromTop_mm": "65.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "H2",
+          "x_mm": "23.370",
+          "y_mm": "11.240",
+          "fromTopEdge_mm": "74.230",
+          "standardFromLeft_mm": "23.380",
+          "standardFromTop_mm": "74.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "A3",
+          "x_mm": "32.370",
+          "y_mm": "74.240",
+          "fromTopEdge_mm": "11.230",
+          "standardFromLeft_mm": "32.380",
+          "standardFromTop_mm": "11.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "B3",
+          "x_mm": "32.370",
+          "y_mm": "65.240",
+          "fromTopEdge_mm": "20.230",
+          "standardFromLeft_mm": "32.380",
+          "standardFromTop_mm": "20.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "C3",
+          "x_mm": "32.370",
+          "y_mm": "56.240",
+          "fromTopEdge_mm": "29.230",
+          "standardFromLeft_mm": "32.380",
+          "standardFromTop_mm": "29.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "D3",
+          "x_mm": "32.370",
+          "y_mm": "47.240",
+          "fromTopEdge_mm": "38.230",
+          "standardFromLeft_mm": "32.380",
+          "standardFromTop_mm": "38.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "E3",
+          "x_mm": "32.370",
+          "y_mm": "38.240",
+          "fromTopEdge_mm": "47.230",
+          "standardFromLeft_mm": "32.380",
+          "standardFromTop_mm": "47.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "F3",
+          "x_mm": "32.370",
+          "y_mm": "29.240",
+          "fromTopEdge_mm": "56.230",
+          "standardFromLeft_mm": "32.380",
+          "standardFromTop_mm": "56.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "G3",
+          "x_mm": "32.370",
+          "y_mm": "20.240",
+          "fromTopEdge_mm": "65.230",
+          "standardFromLeft_mm": "32.380",
+          "standardFromTop_mm": "65.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "H3",
+          "x_mm": "32.370",
+          "y_mm": "11.240",
+          "fromTopEdge_mm": "74.230",
+          "standardFromLeft_mm": "32.380",
+          "standardFromTop_mm": "74.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "A4",
+          "x_mm": "41.370",
+          "y_mm": "74.240",
+          "fromTopEdge_mm": "11.230",
+          "standardFromLeft_mm": "41.380",
+          "standardFromTop_mm": "11.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "B4",
+          "x_mm": "41.370",
+          "y_mm": "65.240",
+          "fromTopEdge_mm": "20.230",
+          "standardFromLeft_mm": "41.380",
+          "standardFromTop_mm": "20.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "C4",
+          "x_mm": "41.370",
+          "y_mm": "56.240",
+          "fromTopEdge_mm": "29.230",
+          "standardFromLeft_mm": "41.380",
+          "standardFromTop_mm": "29.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "D4",
+          "x_mm": "41.370",
+          "y_mm": "47.240",
+          "fromTopEdge_mm": "38.230",
+          "standardFromLeft_mm": "41.380",
+          "standardFromTop_mm": "38.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "E4",
+          "x_mm": "41.370",
+          "y_mm": "38.240",
+          "fromTopEdge_mm": "47.230",
+          "standardFromLeft_mm": "41.380",
+          "standardFromTop_mm": "47.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "F4",
+          "x_mm": "41.370",
+          "y_mm": "29.240",
+          "fromTopEdge_mm": "56.230",
+          "standardFromLeft_mm": "41.380",
+          "standardFromTop_mm": "56.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "G4",
+          "x_mm": "41.370",
+          "y_mm": "20.240",
+          "fromTopEdge_mm": "65.230",
+          "standardFromLeft_mm": "41.380",
+          "standardFromTop_mm": "65.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "H4",
+          "x_mm": "41.370",
+          "y_mm": "11.240",
+          "fromTopEdge_mm": "74.230",
+          "standardFromLeft_mm": "41.380",
+          "standardFromTop_mm": "74.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "A5",
+          "x_mm": "50.370",
+          "y_mm": "74.240",
+          "fromTopEdge_mm": "11.230",
+          "standardFromLeft_mm": "50.380",
+          "standardFromTop_mm": "11.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "B5",
+          "x_mm": "50.370",
+          "y_mm": "65.240",
+          "fromTopEdge_mm": "20.230",
+          "standardFromLeft_mm": "50.380",
+          "standardFromTop_mm": "20.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "C5",
+          "x_mm": "50.370",
+          "y_mm": "56.240",
+          "fromTopEdge_mm": "29.230",
+          "standardFromLeft_mm": "50.380",
+          "standardFromTop_mm": "29.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "D5",
+          "x_mm": "50.370",
+          "y_mm": "47.240",
+          "fromTopEdge_mm": "38.230",
+          "standardFromLeft_mm": "50.380",
+          "standardFromTop_mm": "38.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "E5",
+          "x_mm": "50.370",
+          "y_mm": "38.240",
+          "fromTopEdge_mm": "47.230",
+          "standardFromLeft_mm": "50.380",
+          "standardFromTop_mm": "47.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "F5",
+          "x_mm": "50.370",
+          "y_mm": "29.240",
+          "fromTopEdge_mm": "56.230",
+          "standardFromLeft_mm": "50.380",
+          "standardFromTop_mm": "56.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "G5",
+          "x_mm": "50.370",
+          "y_mm": "20.240",
+          "fromTopEdge_mm": "65.230",
+          "standardFromLeft_mm": "50.380",
+          "standardFromTop_mm": "65.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "H5",
+          "x_mm": "50.370",
+          "y_mm": "11.240",
+          "fromTopEdge_mm": "74.230",
+          "standardFromLeft_mm": "50.380",
+          "standardFromTop_mm": "74.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "A6",
+          "x_mm": "59.370",
+          "y_mm": "74.240",
+          "fromTopEdge_mm": "11.230",
+          "standardFromLeft_mm": "59.380",
+          "standardFromTop_mm": "11.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "B6",
+          "x_mm": "59.370",
+          "y_mm": "65.240",
+          "fromTopEdge_mm": "20.230",
+          "standardFromLeft_mm": "59.380",
+          "standardFromTop_mm": "20.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "C6",
+          "x_mm": "59.370",
+          "y_mm": "56.240",
+          "fromTopEdge_mm": "29.230",
+          "standardFromLeft_mm": "59.380",
+          "standardFromTop_mm": "29.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "D6",
+          "x_mm": "59.370",
+          "y_mm": "47.240",
+          "fromTopEdge_mm": "38.230",
+          "standardFromLeft_mm": "59.380",
+          "standardFromTop_mm": "38.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "E6",
+          "x_mm": "59.370",
+          "y_mm": "38.240",
+          "fromTopEdge_mm": "47.230",
+          "standardFromLeft_mm": "59.380",
+          "standardFromTop_mm": "47.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "F6",
+          "x_mm": "59.370",
+          "y_mm": "29.240",
+          "fromTopEdge_mm": "56.230",
+          "standardFromLeft_mm": "59.380",
+          "standardFromTop_mm": "56.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "G6",
+          "x_mm": "59.370",
+          "y_mm": "20.240",
+          "fromTopEdge_mm": "65.230",
+          "standardFromLeft_mm": "59.380",
+          "standardFromTop_mm": "65.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "H6",
+          "x_mm": "59.370",
+          "y_mm": "11.240",
+          "fromTopEdge_mm": "74.230",
+          "standardFromLeft_mm": "59.380",
+          "standardFromTop_mm": "74.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "A7",
+          "x_mm": "68.370",
+          "y_mm": "74.240",
+          "fromTopEdge_mm": "11.230",
+          "standardFromLeft_mm": "68.380",
+          "standardFromTop_mm": "11.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "B7",
+          "x_mm": "68.370",
+          "y_mm": "65.240",
+          "fromTopEdge_mm": "20.230",
+          "standardFromLeft_mm": "68.380",
+          "standardFromTop_mm": "20.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "C7",
+          "x_mm": "68.370",
+          "y_mm": "56.240",
+          "fromTopEdge_mm": "29.230",
+          "standardFromLeft_mm": "68.380",
+          "standardFromTop_mm": "29.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "D7",
+          "x_mm": "68.370",
+          "y_mm": "47.240",
+          "fromTopEdge_mm": "38.230",
+          "standardFromLeft_mm": "68.380",
+          "standardFromTop_mm": "38.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "E7",
+          "x_mm": "68.370",
+          "y_mm": "38.240",
+          "fromTopEdge_mm": "47.230",
+          "standardFromLeft_mm": "68.380",
+          "standardFromTop_mm": "47.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "F7",
+          "x_mm": "68.370",
+          "y_mm": "29.240",
+          "fromTopEdge_mm": "56.230",
+          "standardFromLeft_mm": "68.380",
+          "standardFromTop_mm": "56.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "G7",
+          "x_mm": "68.370",
+          "y_mm": "20.240",
+          "fromTopEdge_mm": "65.230",
+          "standardFromLeft_mm": "68.380",
+          "standardFromTop_mm": "65.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "H7",
+          "x_mm": "68.370",
+          "y_mm": "11.240",
+          "fromTopEdge_mm": "74.230",
+          "standardFromLeft_mm": "68.380",
+          "standardFromTop_mm": "74.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "A8",
+          "x_mm": "77.370",
+          "y_mm": "74.240",
+          "fromTopEdge_mm": "11.230",
+          "standardFromLeft_mm": "77.380",
+          "standardFromTop_mm": "11.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "B8",
+          "x_mm": "77.370",
+          "y_mm": "65.240",
+          "fromTopEdge_mm": "20.230",
+          "standardFromLeft_mm": "77.380",
+          "standardFromTop_mm": "20.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "C8",
+          "x_mm": "77.370",
+          "y_mm": "56.240",
+          "fromTopEdge_mm": "29.230",
+          "standardFromLeft_mm": "77.380",
+          "standardFromTop_mm": "29.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "D8",
+          "x_mm": "77.370",
+          "y_mm": "47.240",
+          "fromTopEdge_mm": "38.230",
+          "standardFromLeft_mm": "77.380",
+          "standardFromTop_mm": "38.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "E8",
+          "x_mm": "77.370",
+          "y_mm": "38.240",
+          "fromTopEdge_mm": "47.230",
+          "standardFromLeft_mm": "77.380",
+          "standardFromTop_mm": "47.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "F8",
+          "x_mm": "77.370",
+          "y_mm": "29.240",
+          "fromTopEdge_mm": "56.230",
+          "standardFromLeft_mm": "77.380",
+          "standardFromTop_mm": "56.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "G8",
+          "x_mm": "77.370",
+          "y_mm": "20.240",
+          "fromTopEdge_mm": "65.230",
+          "standardFromLeft_mm": "77.380",
+          "standardFromTop_mm": "65.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "H8",
+          "x_mm": "77.370",
+          "y_mm": "11.240",
+          "fromTopEdge_mm": "74.230",
+          "standardFromLeft_mm": "77.380",
+          "standardFromTop_mm": "74.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "A9",
+          "x_mm": "86.370",
+          "y_mm": "74.240",
+          "fromTopEdge_mm": "11.230",
+          "standardFromLeft_mm": "86.380",
+          "standardFromTop_mm": "11.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "B9",
+          "x_mm": "86.370",
+          "y_mm": "65.240",
+          "fromTopEdge_mm": "20.230",
+          "standardFromLeft_mm": "86.380",
+          "standardFromTop_mm": "20.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "C9",
+          "x_mm": "86.370",
+          "y_mm": "56.240",
+          "fromTopEdge_mm": "29.230",
+          "standardFromLeft_mm": "86.380",
+          "standardFromTop_mm": "29.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "D9",
+          "x_mm": "86.370",
+          "y_mm": "47.240",
+          "fromTopEdge_mm": "38.230",
+          "standardFromLeft_mm": "86.380",
+          "standardFromTop_mm": "38.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "E9",
+          "x_mm": "86.370",
+          "y_mm": "38.240",
+          "fromTopEdge_mm": "47.230",
+          "standardFromLeft_mm": "86.380",
+          "standardFromTop_mm": "47.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "F9",
+          "x_mm": "86.370",
+          "y_mm": "29.240",
+          "fromTopEdge_mm": "56.230",
+          "standardFromLeft_mm": "86.380",
+          "standardFromTop_mm": "56.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "G9",
+          "x_mm": "86.370",
+          "y_mm": "20.240",
+          "fromTopEdge_mm": "65.230",
+          "standardFromLeft_mm": "86.380",
+          "standardFromTop_mm": "65.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "H9",
+          "x_mm": "86.370",
+          "y_mm": "11.240",
+          "fromTopEdge_mm": "74.230",
+          "standardFromLeft_mm": "86.380",
+          "standardFromTop_mm": "74.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "A10",
+          "x_mm": "95.370",
+          "y_mm": "74.240",
+          "fromTopEdge_mm": "11.230",
+          "standardFromLeft_mm": "95.380",
+          "standardFromTop_mm": "11.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "B10",
+          "x_mm": "95.370",
+          "y_mm": "65.240",
+          "fromTopEdge_mm": "20.230",
+          "standardFromLeft_mm": "95.380",
+          "standardFromTop_mm": "20.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "C10",
+          "x_mm": "95.370",
+          "y_mm": "56.240",
+          "fromTopEdge_mm": "29.230",
+          "standardFromLeft_mm": "95.380",
+          "standardFromTop_mm": "29.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "D10",
+          "x_mm": "95.370",
+          "y_mm": "47.240",
+          "fromTopEdge_mm": "38.230",
+          "standardFromLeft_mm": "95.380",
+          "standardFromTop_mm": "38.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "E10",
+          "x_mm": "95.370",
+          "y_mm": "38.240",
+          "fromTopEdge_mm": "47.230",
+          "standardFromLeft_mm": "95.380",
+          "standardFromTop_mm": "47.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "F10",
+          "x_mm": "95.370",
+          "y_mm": "29.240",
+          "fromTopEdge_mm": "56.230",
+          "standardFromLeft_mm": "95.380",
+          "standardFromTop_mm": "56.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "G10",
+          "x_mm": "95.370",
+          "y_mm": "20.240",
+          "fromTopEdge_mm": "65.230",
+          "standardFromLeft_mm": "95.380",
+          "standardFromTop_mm": "65.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "H10",
+          "x_mm": "95.370",
+          "y_mm": "11.240",
+          "fromTopEdge_mm": "74.230",
+          "standardFromLeft_mm": "95.380",
+          "standardFromTop_mm": "74.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "A11",
+          "x_mm": "104.370",
+          "y_mm": "74.240",
+          "fromTopEdge_mm": "11.230",
+          "standardFromLeft_mm": "104.380",
+          "standardFromTop_mm": "11.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "B11",
+          "x_mm": "104.370",
+          "y_mm": "65.240",
+          "fromTopEdge_mm": "20.230",
+          "standardFromLeft_mm": "104.380",
+          "standardFromTop_mm": "20.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "C11",
+          "x_mm": "104.370",
+          "y_mm": "56.240",
+          "fromTopEdge_mm": "29.230",
+          "standardFromLeft_mm": "104.380",
+          "standardFromTop_mm": "29.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "D11",
+          "x_mm": "104.370",
+          "y_mm": "47.240",
+          "fromTopEdge_mm": "38.230",
+          "standardFromLeft_mm": "104.380",
+          "standardFromTop_mm": "38.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "E11",
+          "x_mm": "104.370",
+          "y_mm": "38.240",
+          "fromTopEdge_mm": "47.230",
+          "standardFromLeft_mm": "104.380",
+          "standardFromTop_mm": "47.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "F11",
+          "x_mm": "104.370",
+          "y_mm": "29.240",
+          "fromTopEdge_mm": "56.230",
+          "standardFromLeft_mm": "104.380",
+          "standardFromTop_mm": "56.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "G11",
+          "x_mm": "104.370",
+          "y_mm": "20.240",
+          "fromTopEdge_mm": "65.230",
+          "standardFromLeft_mm": "104.380",
+          "standardFromTop_mm": "65.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "H11",
+          "x_mm": "104.370",
+          "y_mm": "11.240",
+          "fromTopEdge_mm": "74.230",
+          "standardFromLeft_mm": "104.380",
+          "standardFromTop_mm": "74.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "A12",
+          "x_mm": "113.370",
+          "y_mm": "74.240",
+          "fromTopEdge_mm": "11.230",
+          "standardFromLeft_mm": "113.380",
+          "standardFromTop_mm": "11.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "B12",
+          "x_mm": "113.370",
+          "y_mm": "65.240",
+          "fromTopEdge_mm": "20.230",
+          "standardFromLeft_mm": "113.380",
+          "standardFromTop_mm": "20.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "C12",
+          "x_mm": "113.370",
+          "y_mm": "56.240",
+          "fromTopEdge_mm": "29.230",
+          "standardFromLeft_mm": "113.380",
+          "standardFromTop_mm": "29.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "D12",
+          "x_mm": "113.370",
+          "y_mm": "47.240",
+          "fromTopEdge_mm": "38.230",
+          "standardFromLeft_mm": "113.380",
+          "standardFromTop_mm": "38.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "E12",
+          "x_mm": "113.370",
+          "y_mm": "38.240",
+          "fromTopEdge_mm": "47.230",
+          "standardFromLeft_mm": "113.380",
+          "standardFromTop_mm": "47.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "F12",
+          "x_mm": "113.370",
+          "y_mm": "29.240",
+          "fromTopEdge_mm": "56.230",
+          "standardFromLeft_mm": "113.380",
+          "standardFromTop_mm": "56.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "G12",
+          "x_mm": "113.370",
+          "y_mm": "20.240",
+          "fromTopEdge_mm": "65.230",
+          "standardFromLeft_mm": "113.380",
+          "standardFromTop_mm": "65.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        },
+        {
+          "well": "H12",
+          "x_mm": "113.370",
+          "y_mm": "11.240",
+          "fromTopEdge_mm": "74.230",
+          "standardFromLeft_mm": "113.380",
+          "standardFromTop_mm": "74.240",
+          "deviation_mm": "0.014",
+          "withinZone": true
+        }
+      ]
+    },
+    {
+      "file": "inputs/corning-384-wellplate-112ul-flat.json",
+      "sha256": "78d2dc1cbd5c83560ee507044107ff2f4aa83fe049e85d95e3b8942cbc0d9609",
+      "displayName": "Corning 384 Well Plate 112 µL Flat",
+      "loadName": "corning_384_wellplate_112ul_flat",
+      "schemaVersion": 2,
+      "definitionVersion": 5,
+      "format": "384 wells",
+      "layout": "16 rows by 24 columns; 'ordering' lists the columns from 1, each from row A down",
+      "units": "Millimetres for every length and position, microlitres for volume (metadata.displayVolumeUnits).",
+      "frame": "Well x, y and z are the centre of the well bottom, measured from the front-left-bottom corner of the plate: x to the right, y towards the back, z up. Row A is at the back, so a well's distance from the top edge of the plate is yDimension minus y.",
+      "footprint": [
+        {
+          "dimension": "length",
+          "definitionEntry": "dimensions.xDimension",
+          "definition_mm": "127.76",
+          "standard_mm": "127.76",
+          "deviation_mm": "0.00",
+          "tolerance_mm": "0.25",
+          "withinTolerance": true
+        },
+        {
+          "dimension": "width",
+          "definitionEntry": "dimensions.yDimension",
+          "definition_mm": "85.47",
+          "standard_mm": "85.48",
+          "deviation_mm": "-0.01",
+          "tolerance_mm": "0.25",
+          "withinTolerance": true
+        }
+      ],
+      "wellPositions": {
+        "standard": "ANSI/SLAS 4-2004 (R2012), clause 4.2",
+        "firstColumn_mm": "12.130",
+        "firstRow_mm": "8.990",
+        "pitch_mm": "4.50",
+        "truePositionZone_mm": "0.70",
+        "wells": 384,
+        "withinZone": 384,
+        "largestDeviation_mm": "0.010",
+        "largestDeviationWell": "A1",
+        "a1": {
+          "x_mm": "12.120",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990"
+        }
+      },
+      "well": {
+        "shape": "rectangular",
+        "bottomShape": "flat",
+        "depth_mm": "11.430",
+        "bottomZ_mm": "2.790",
+        "totalLiquidVolume_uL": "112",
+        "section": {
+          "shape": "cuboidal",
+          "bottom_mm": "2.667",
+          "top_mm": "3.632",
+          "measure": "side of the square"
+        }
+      },
+      "notInTheFile": "The plate's material, the liquid class, how far a tip may go into the well, a minimum working volume, and any tolerance: the definition holds one nominal value for each length.",
+      "positions": [
+        {
+          "well": "A1",
+          "x_mm": "12.120",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "12.130",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B1",
+          "x_mm": "12.120",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "12.130",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C1",
+          "x_mm": "12.120",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "12.130",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D1",
+          "x_mm": "12.120",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "12.130",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E1",
+          "x_mm": "12.120",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "12.130",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F1",
+          "x_mm": "12.120",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "12.130",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G1",
+          "x_mm": "12.120",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "12.130",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H1",
+          "x_mm": "12.120",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "12.130",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I1",
+          "x_mm": "12.120",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "12.130",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J1",
+          "x_mm": "12.120",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "12.130",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K1",
+          "x_mm": "12.120",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "12.130",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L1",
+          "x_mm": "12.120",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "12.130",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M1",
+          "x_mm": "12.120",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "12.130",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N1",
+          "x_mm": "12.120",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "12.130",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O1",
+          "x_mm": "12.120",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "12.130",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P1",
+          "x_mm": "12.120",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "12.130",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A2",
+          "x_mm": "16.620",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "16.630",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B2",
+          "x_mm": "16.620",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "16.630",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C2",
+          "x_mm": "16.620",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "16.630",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D2",
+          "x_mm": "16.620",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "16.630",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E2",
+          "x_mm": "16.620",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "16.630",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F2",
+          "x_mm": "16.620",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "16.630",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G2",
+          "x_mm": "16.620",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "16.630",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H2",
+          "x_mm": "16.620",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "16.630",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I2",
+          "x_mm": "16.620",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "16.630",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J2",
+          "x_mm": "16.620",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "16.630",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K2",
+          "x_mm": "16.620",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "16.630",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L2",
+          "x_mm": "16.620",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "16.630",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M2",
+          "x_mm": "16.620",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "16.630",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N2",
+          "x_mm": "16.620",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "16.630",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O2",
+          "x_mm": "16.620",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "16.630",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P2",
+          "x_mm": "16.620",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "16.630",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A3",
+          "x_mm": "21.120",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "21.130",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B3",
+          "x_mm": "21.120",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "21.130",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C3",
+          "x_mm": "21.120",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "21.130",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D3",
+          "x_mm": "21.120",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "21.130",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E3",
+          "x_mm": "21.120",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "21.130",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F3",
+          "x_mm": "21.120",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "21.130",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G3",
+          "x_mm": "21.120",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "21.130",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H3",
+          "x_mm": "21.120",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "21.130",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I3",
+          "x_mm": "21.120",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "21.130",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J3",
+          "x_mm": "21.120",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "21.130",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K3",
+          "x_mm": "21.120",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "21.130",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L3",
+          "x_mm": "21.120",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "21.130",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M3",
+          "x_mm": "21.120",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "21.130",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N3",
+          "x_mm": "21.120",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "21.130",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O3",
+          "x_mm": "21.120",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "21.130",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P3",
+          "x_mm": "21.120",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "21.130",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A4",
+          "x_mm": "25.620",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "25.630",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B4",
+          "x_mm": "25.620",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "25.630",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C4",
+          "x_mm": "25.620",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "25.630",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D4",
+          "x_mm": "25.620",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "25.630",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E4",
+          "x_mm": "25.620",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "25.630",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F4",
+          "x_mm": "25.620",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "25.630",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G4",
+          "x_mm": "25.620",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "25.630",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H4",
+          "x_mm": "25.620",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "25.630",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I4",
+          "x_mm": "25.620",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "25.630",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J4",
+          "x_mm": "25.620",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "25.630",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K4",
+          "x_mm": "25.620",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "25.630",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L4",
+          "x_mm": "25.620",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "25.630",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M4",
+          "x_mm": "25.620",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "25.630",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N4",
+          "x_mm": "25.620",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "25.630",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O4",
+          "x_mm": "25.620",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "25.630",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P4",
+          "x_mm": "25.620",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "25.630",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A5",
+          "x_mm": "30.120",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "30.130",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B5",
+          "x_mm": "30.120",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "30.130",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C5",
+          "x_mm": "30.120",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "30.130",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D5",
+          "x_mm": "30.120",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "30.130",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E5",
+          "x_mm": "30.120",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "30.130",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F5",
+          "x_mm": "30.120",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "30.130",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G5",
+          "x_mm": "30.120",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "30.130",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H5",
+          "x_mm": "30.120",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "30.130",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I5",
+          "x_mm": "30.120",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "30.130",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J5",
+          "x_mm": "30.120",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "30.130",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K5",
+          "x_mm": "30.120",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "30.130",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L5",
+          "x_mm": "30.120",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "30.130",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M5",
+          "x_mm": "30.120",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "30.130",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N5",
+          "x_mm": "30.120",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "30.130",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O5",
+          "x_mm": "30.120",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "30.130",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P5",
+          "x_mm": "30.120",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "30.130",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A6",
+          "x_mm": "34.620",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "34.630",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B6",
+          "x_mm": "34.620",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "34.630",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C6",
+          "x_mm": "34.620",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "34.630",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D6",
+          "x_mm": "34.620",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "34.630",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E6",
+          "x_mm": "34.620",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "34.630",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F6",
+          "x_mm": "34.620",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "34.630",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G6",
+          "x_mm": "34.620",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "34.630",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H6",
+          "x_mm": "34.620",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "34.630",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I6",
+          "x_mm": "34.620",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "34.630",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J6",
+          "x_mm": "34.620",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "34.630",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K6",
+          "x_mm": "34.620",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "34.630",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L6",
+          "x_mm": "34.620",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "34.630",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M6",
+          "x_mm": "34.620",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "34.630",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N6",
+          "x_mm": "34.620",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "34.630",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O6",
+          "x_mm": "34.620",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "34.630",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P6",
+          "x_mm": "34.620",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "34.630",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A7",
+          "x_mm": "39.120",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "39.130",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B7",
+          "x_mm": "39.120",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "39.130",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C7",
+          "x_mm": "39.120",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "39.130",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D7",
+          "x_mm": "39.120",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "39.130",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E7",
+          "x_mm": "39.120",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "39.130",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F7",
+          "x_mm": "39.120",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "39.130",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G7",
+          "x_mm": "39.120",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "39.130",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H7",
+          "x_mm": "39.120",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "39.130",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I7",
+          "x_mm": "39.120",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "39.130",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J7",
+          "x_mm": "39.120",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "39.130",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K7",
+          "x_mm": "39.120",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "39.130",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L7",
+          "x_mm": "39.120",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "39.130",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M7",
+          "x_mm": "39.120",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "39.130",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N7",
+          "x_mm": "39.120",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "39.130",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O7",
+          "x_mm": "39.120",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "39.130",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P7",
+          "x_mm": "39.120",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "39.130",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A8",
+          "x_mm": "43.620",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "43.630",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B8",
+          "x_mm": "43.620",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "43.630",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C8",
+          "x_mm": "43.620",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "43.630",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D8",
+          "x_mm": "43.620",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "43.630",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E8",
+          "x_mm": "43.620",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "43.630",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F8",
+          "x_mm": "43.620",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "43.630",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G8",
+          "x_mm": "43.620",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "43.630",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H8",
+          "x_mm": "43.620",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "43.630",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I8",
+          "x_mm": "43.620",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "43.630",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J8",
+          "x_mm": "43.620",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "43.630",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K8",
+          "x_mm": "43.620",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "43.630",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L8",
+          "x_mm": "43.620",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "43.630",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M8",
+          "x_mm": "43.620",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "43.630",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N8",
+          "x_mm": "43.620",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "43.630",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O8",
+          "x_mm": "43.620",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "43.630",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P8",
+          "x_mm": "43.620",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "43.630",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A9",
+          "x_mm": "48.120",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "48.130",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B9",
+          "x_mm": "48.120",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "48.130",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C9",
+          "x_mm": "48.120",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "48.130",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D9",
+          "x_mm": "48.120",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "48.130",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E9",
+          "x_mm": "48.120",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "48.130",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F9",
+          "x_mm": "48.120",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "48.130",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G9",
+          "x_mm": "48.120",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "48.130",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H9",
+          "x_mm": "48.120",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "48.130",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I9",
+          "x_mm": "48.120",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "48.130",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J9",
+          "x_mm": "48.120",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "48.130",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K9",
+          "x_mm": "48.120",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "48.130",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L9",
+          "x_mm": "48.120",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "48.130",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M9",
+          "x_mm": "48.120",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "48.130",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N9",
+          "x_mm": "48.120",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "48.130",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O9",
+          "x_mm": "48.120",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "48.130",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P9",
+          "x_mm": "48.120",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "48.130",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A10",
+          "x_mm": "52.620",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "52.630",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B10",
+          "x_mm": "52.620",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "52.630",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C10",
+          "x_mm": "52.620",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "52.630",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D10",
+          "x_mm": "52.620",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "52.630",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E10",
+          "x_mm": "52.620",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "52.630",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F10",
+          "x_mm": "52.620",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "52.630",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G10",
+          "x_mm": "52.620",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "52.630",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H10",
+          "x_mm": "52.620",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "52.630",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I10",
+          "x_mm": "52.620",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "52.630",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J10",
+          "x_mm": "52.620",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "52.630",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K10",
+          "x_mm": "52.620",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "52.630",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L10",
+          "x_mm": "52.620",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "52.630",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M10",
+          "x_mm": "52.620",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "52.630",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N10",
+          "x_mm": "52.620",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "52.630",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O10",
+          "x_mm": "52.620",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "52.630",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P10",
+          "x_mm": "52.620",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "52.630",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A11",
+          "x_mm": "57.120",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "57.130",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B11",
+          "x_mm": "57.120",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "57.130",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C11",
+          "x_mm": "57.120",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "57.130",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D11",
+          "x_mm": "57.120",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "57.130",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E11",
+          "x_mm": "57.120",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "57.130",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F11",
+          "x_mm": "57.120",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "57.130",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G11",
+          "x_mm": "57.120",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "57.130",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H11",
+          "x_mm": "57.120",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "57.130",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I11",
+          "x_mm": "57.120",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "57.130",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J11",
+          "x_mm": "57.120",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "57.130",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K11",
+          "x_mm": "57.120",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "57.130",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L11",
+          "x_mm": "57.120",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "57.130",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M11",
+          "x_mm": "57.120",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "57.130",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N11",
+          "x_mm": "57.120",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "57.130",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O11",
+          "x_mm": "57.120",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "57.130",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P11",
+          "x_mm": "57.120",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "57.130",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A12",
+          "x_mm": "61.620",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "61.630",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B12",
+          "x_mm": "61.620",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "61.630",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C12",
+          "x_mm": "61.620",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "61.630",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D12",
+          "x_mm": "61.620",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "61.630",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E12",
+          "x_mm": "61.620",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "61.630",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F12",
+          "x_mm": "61.620",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "61.630",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G12",
+          "x_mm": "61.620",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "61.630",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H12",
+          "x_mm": "61.620",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "61.630",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I12",
+          "x_mm": "61.620",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "61.630",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J12",
+          "x_mm": "61.620",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "61.630",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K12",
+          "x_mm": "61.620",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "61.630",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L12",
+          "x_mm": "61.620",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "61.630",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M12",
+          "x_mm": "61.620",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "61.630",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N12",
+          "x_mm": "61.620",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "61.630",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O12",
+          "x_mm": "61.620",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "61.630",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P12",
+          "x_mm": "61.620",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "61.630",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A13",
+          "x_mm": "66.120",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "66.130",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B13",
+          "x_mm": "66.120",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "66.130",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C13",
+          "x_mm": "66.120",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "66.130",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D13",
+          "x_mm": "66.120",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "66.130",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E13",
+          "x_mm": "66.120",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "66.130",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F13",
+          "x_mm": "66.120",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "66.130",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G13",
+          "x_mm": "66.120",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "66.130",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H13",
+          "x_mm": "66.120",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "66.130",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I13",
+          "x_mm": "66.120",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "66.130",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J13",
+          "x_mm": "66.120",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "66.130",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K13",
+          "x_mm": "66.120",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "66.130",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L13",
+          "x_mm": "66.120",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "66.130",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M13",
+          "x_mm": "66.120",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "66.130",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N13",
+          "x_mm": "66.120",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "66.130",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O13",
+          "x_mm": "66.120",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "66.130",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P13",
+          "x_mm": "66.120",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "66.130",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A14",
+          "x_mm": "70.620",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "70.630",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B14",
+          "x_mm": "70.620",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "70.630",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C14",
+          "x_mm": "70.620",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "70.630",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D14",
+          "x_mm": "70.620",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "70.630",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E14",
+          "x_mm": "70.620",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "70.630",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F14",
+          "x_mm": "70.620",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "70.630",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G14",
+          "x_mm": "70.620",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "70.630",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H14",
+          "x_mm": "70.620",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "70.630",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I14",
+          "x_mm": "70.620",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "70.630",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J14",
+          "x_mm": "70.620",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "70.630",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K14",
+          "x_mm": "70.620",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "70.630",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L14",
+          "x_mm": "70.620",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "70.630",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M14",
+          "x_mm": "70.620",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "70.630",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N14",
+          "x_mm": "70.620",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "70.630",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O14",
+          "x_mm": "70.620",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "70.630",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P14",
+          "x_mm": "70.620",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "70.630",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A15",
+          "x_mm": "75.120",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "75.130",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B15",
+          "x_mm": "75.120",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "75.130",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C15",
+          "x_mm": "75.120",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "75.130",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D15",
+          "x_mm": "75.120",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "75.130",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E15",
+          "x_mm": "75.120",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "75.130",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F15",
+          "x_mm": "75.120",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "75.130",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G15",
+          "x_mm": "75.120",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "75.130",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H15",
+          "x_mm": "75.120",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "75.130",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I15",
+          "x_mm": "75.120",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "75.130",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J15",
+          "x_mm": "75.120",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "75.130",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K15",
+          "x_mm": "75.120",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "75.130",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L15",
+          "x_mm": "75.120",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "75.130",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M15",
+          "x_mm": "75.120",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "75.130",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N15",
+          "x_mm": "75.120",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "75.130",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O15",
+          "x_mm": "75.120",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "75.130",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P15",
+          "x_mm": "75.120",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "75.130",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A16",
+          "x_mm": "79.620",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "79.630",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B16",
+          "x_mm": "79.620",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "79.630",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C16",
+          "x_mm": "79.620",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "79.630",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D16",
+          "x_mm": "79.620",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "79.630",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E16",
+          "x_mm": "79.620",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "79.630",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F16",
+          "x_mm": "79.620",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "79.630",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G16",
+          "x_mm": "79.620",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "79.630",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H16",
+          "x_mm": "79.620",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "79.630",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I16",
+          "x_mm": "79.620",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "79.630",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J16",
+          "x_mm": "79.620",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "79.630",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K16",
+          "x_mm": "79.620",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "79.630",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L16",
+          "x_mm": "79.620",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "79.630",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M16",
+          "x_mm": "79.620",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "79.630",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N16",
+          "x_mm": "79.620",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "79.630",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O16",
+          "x_mm": "79.620",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "79.630",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P16",
+          "x_mm": "79.620",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "79.630",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A17",
+          "x_mm": "84.120",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "84.130",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B17",
+          "x_mm": "84.120",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "84.130",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C17",
+          "x_mm": "84.120",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "84.130",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D17",
+          "x_mm": "84.120",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "84.130",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E17",
+          "x_mm": "84.120",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "84.130",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F17",
+          "x_mm": "84.120",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "84.130",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G17",
+          "x_mm": "84.120",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "84.130",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H17",
+          "x_mm": "84.120",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "84.130",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I17",
+          "x_mm": "84.120",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "84.130",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J17",
+          "x_mm": "84.120",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "84.130",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K17",
+          "x_mm": "84.120",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "84.130",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L17",
+          "x_mm": "84.120",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "84.130",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M17",
+          "x_mm": "84.120",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "84.130",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N17",
+          "x_mm": "84.120",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "84.130",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O17",
+          "x_mm": "84.120",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "84.130",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P17",
+          "x_mm": "84.120",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "84.130",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A18",
+          "x_mm": "88.620",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "88.630",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B18",
+          "x_mm": "88.620",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "88.630",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C18",
+          "x_mm": "88.620",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "88.630",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D18",
+          "x_mm": "88.620",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "88.630",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E18",
+          "x_mm": "88.620",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "88.630",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F18",
+          "x_mm": "88.620",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "88.630",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G18",
+          "x_mm": "88.620",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "88.630",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H18",
+          "x_mm": "88.620",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "88.630",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I18",
+          "x_mm": "88.620",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "88.630",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J18",
+          "x_mm": "88.620",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "88.630",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K18",
+          "x_mm": "88.620",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "88.630",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L18",
+          "x_mm": "88.620",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "88.630",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M18",
+          "x_mm": "88.620",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "88.630",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N18",
+          "x_mm": "88.620",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "88.630",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O18",
+          "x_mm": "88.620",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "88.630",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P18",
+          "x_mm": "88.620",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "88.630",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A19",
+          "x_mm": "93.120",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "93.130",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B19",
+          "x_mm": "93.120",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "93.130",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C19",
+          "x_mm": "93.120",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "93.130",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D19",
+          "x_mm": "93.120",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "93.130",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E19",
+          "x_mm": "93.120",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "93.130",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F19",
+          "x_mm": "93.120",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "93.130",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G19",
+          "x_mm": "93.120",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "93.130",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H19",
+          "x_mm": "93.120",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "93.130",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I19",
+          "x_mm": "93.120",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "93.130",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J19",
+          "x_mm": "93.120",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "93.130",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K19",
+          "x_mm": "93.120",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "93.130",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L19",
+          "x_mm": "93.120",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "93.130",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M19",
+          "x_mm": "93.120",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "93.130",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N19",
+          "x_mm": "93.120",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "93.130",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O19",
+          "x_mm": "93.120",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "93.130",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P19",
+          "x_mm": "93.120",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "93.130",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A20",
+          "x_mm": "97.620",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "97.630",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B20",
+          "x_mm": "97.620",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "97.630",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C20",
+          "x_mm": "97.620",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "97.630",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D20",
+          "x_mm": "97.620",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "97.630",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E20",
+          "x_mm": "97.620",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "97.630",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F20",
+          "x_mm": "97.620",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "97.630",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G20",
+          "x_mm": "97.620",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "97.630",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H20",
+          "x_mm": "97.620",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "97.630",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I20",
+          "x_mm": "97.620",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "97.630",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J20",
+          "x_mm": "97.620",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "97.630",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K20",
+          "x_mm": "97.620",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "97.630",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L20",
+          "x_mm": "97.620",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "97.630",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M20",
+          "x_mm": "97.620",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "97.630",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N20",
+          "x_mm": "97.620",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "97.630",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O20",
+          "x_mm": "97.620",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "97.630",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P20",
+          "x_mm": "97.620",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "97.630",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A21",
+          "x_mm": "102.120",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "102.130",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B21",
+          "x_mm": "102.120",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "102.130",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C21",
+          "x_mm": "102.120",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "102.130",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D21",
+          "x_mm": "102.120",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "102.130",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E21",
+          "x_mm": "102.120",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "102.130",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F21",
+          "x_mm": "102.120",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "102.130",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G21",
+          "x_mm": "102.120",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "102.130",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H21",
+          "x_mm": "102.120",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "102.130",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I21",
+          "x_mm": "102.120",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "102.130",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J21",
+          "x_mm": "102.120",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "102.130",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K21",
+          "x_mm": "102.120",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "102.130",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L21",
+          "x_mm": "102.120",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "102.130",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M21",
+          "x_mm": "102.120",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "102.130",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N21",
+          "x_mm": "102.120",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "102.130",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O21",
+          "x_mm": "102.120",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "102.130",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P21",
+          "x_mm": "102.120",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "102.130",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A22",
+          "x_mm": "106.620",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "106.630",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B22",
+          "x_mm": "106.620",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "106.630",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C22",
+          "x_mm": "106.620",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "106.630",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D22",
+          "x_mm": "106.620",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "106.630",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E22",
+          "x_mm": "106.620",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "106.630",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F22",
+          "x_mm": "106.620",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "106.630",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G22",
+          "x_mm": "106.620",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "106.630",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H22",
+          "x_mm": "106.620",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "106.630",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I22",
+          "x_mm": "106.620",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "106.630",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J22",
+          "x_mm": "106.620",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "106.630",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K22",
+          "x_mm": "106.620",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "106.630",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L22",
+          "x_mm": "106.620",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "106.630",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M22",
+          "x_mm": "106.620",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "106.630",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N22",
+          "x_mm": "106.620",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "106.630",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O22",
+          "x_mm": "106.620",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "106.630",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P22",
+          "x_mm": "106.620",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "106.630",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A23",
+          "x_mm": "111.120",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "111.130",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B23",
+          "x_mm": "111.120",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "111.130",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C23",
+          "x_mm": "111.120",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "111.130",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D23",
+          "x_mm": "111.120",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "111.130",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E23",
+          "x_mm": "111.120",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "111.130",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F23",
+          "x_mm": "111.120",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "111.130",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G23",
+          "x_mm": "111.120",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "111.130",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H23",
+          "x_mm": "111.120",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "111.130",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I23",
+          "x_mm": "111.120",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "111.130",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J23",
+          "x_mm": "111.120",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "111.130",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K23",
+          "x_mm": "111.120",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "111.130",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L23",
+          "x_mm": "111.120",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "111.130",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M23",
+          "x_mm": "111.120",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "111.130",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N23",
+          "x_mm": "111.120",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "111.130",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O23",
+          "x_mm": "111.120",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "111.130",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P23",
+          "x_mm": "111.120",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "111.130",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "A24",
+          "x_mm": "115.620",
+          "y_mm": "76.480",
+          "fromTopEdge_mm": "8.990",
+          "standardFromLeft_mm": "115.630",
+          "standardFromTop_mm": "8.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "B24",
+          "x_mm": "115.620",
+          "y_mm": "71.980",
+          "fromTopEdge_mm": "13.490",
+          "standardFromLeft_mm": "115.630",
+          "standardFromTop_mm": "13.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "C24",
+          "x_mm": "115.620",
+          "y_mm": "67.480",
+          "fromTopEdge_mm": "17.990",
+          "standardFromLeft_mm": "115.630",
+          "standardFromTop_mm": "17.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "D24",
+          "x_mm": "115.620",
+          "y_mm": "62.980",
+          "fromTopEdge_mm": "22.490",
+          "standardFromLeft_mm": "115.630",
+          "standardFromTop_mm": "22.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "E24",
+          "x_mm": "115.620",
+          "y_mm": "58.480",
+          "fromTopEdge_mm": "26.990",
+          "standardFromLeft_mm": "115.630",
+          "standardFromTop_mm": "26.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "F24",
+          "x_mm": "115.620",
+          "y_mm": "53.980",
+          "fromTopEdge_mm": "31.490",
+          "standardFromLeft_mm": "115.630",
+          "standardFromTop_mm": "31.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "G24",
+          "x_mm": "115.620",
+          "y_mm": "49.480",
+          "fromTopEdge_mm": "35.990",
+          "standardFromLeft_mm": "115.630",
+          "standardFromTop_mm": "35.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "H24",
+          "x_mm": "115.620",
+          "y_mm": "44.980",
+          "fromTopEdge_mm": "40.490",
+          "standardFromLeft_mm": "115.630",
+          "standardFromTop_mm": "40.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "I24",
+          "x_mm": "115.620",
+          "y_mm": "40.480",
+          "fromTopEdge_mm": "44.990",
+          "standardFromLeft_mm": "115.630",
+          "standardFromTop_mm": "44.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "J24",
+          "x_mm": "115.620",
+          "y_mm": "35.980",
+          "fromTopEdge_mm": "49.490",
+          "standardFromLeft_mm": "115.630",
+          "standardFromTop_mm": "49.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "K24",
+          "x_mm": "115.620",
+          "y_mm": "31.480",
+          "fromTopEdge_mm": "53.990",
+          "standardFromLeft_mm": "115.630",
+          "standardFromTop_mm": "53.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "L24",
+          "x_mm": "115.620",
+          "y_mm": "26.980",
+          "fromTopEdge_mm": "58.490",
+          "standardFromLeft_mm": "115.630",
+          "standardFromTop_mm": "58.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "M24",
+          "x_mm": "115.620",
+          "y_mm": "22.480",
+          "fromTopEdge_mm": "62.990",
+          "standardFromLeft_mm": "115.630",
+          "standardFromTop_mm": "62.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "N24",
+          "x_mm": "115.620",
+          "y_mm": "17.980",
+          "fromTopEdge_mm": "67.490",
+          "standardFromLeft_mm": "115.630",
+          "standardFromTop_mm": "67.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "O24",
+          "x_mm": "115.620",
+          "y_mm": "13.480",
+          "fromTopEdge_mm": "71.990",
+          "standardFromLeft_mm": "115.630",
+          "standardFromTop_mm": "71.990",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        },
+        {
+          "well": "P24",
+          "x_mm": "115.620",
+          "y_mm": "8.980",
+          "fromTopEdge_mm": "76.490",
+          "standardFromLeft_mm": "115.630",
+          "standardFromTop_mm": "76.490",
+          "deviation_mm": "0.010",
+          "withinZone": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "script": "tools/lab_pathway.py",
+  "python": "3.15",
+  "inputs": {
+    "inputs/corning-384-wellplate-112ul-flat.json": "78d2dc1cbd5c83560ee507044107ff2f4aa83fe049e85d95e3b8942cbc0d9609",
+    "inputs/corning-96-wellplate-360ul-flat.json": "9cf28f1375e2ca15d4185ef55d96d9b96d5041a385e00fa4bfc8ec0820146797",
+    "inputs/opentrons-LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "inputs/opentrons-NOTICE.txt": "8b117ce25bb61da1d74fff810a029eb7f9e9c984c5add442202c4a8226b3c291",
+    "scenario/dilution-plan.json": "453722704aed5a9f07e0febf69f4a0662eb06b8aea122f48b3fb991f7241b116"
+  },
+  "method": {
+    "referenceChecks": "ANSI/SLAS 1-2004 (R2012) and ANSI/SLAS 4-2004 (R2012): printed millimetre values converted to the printed inches, and the derived dimensions of ANSI/SLAS 4 Figures 1 and 2",
+    "wellPositions": "Each well centre's distance from the left edge (x) and the top edge (yDimension - y) against ANSI/SLAS 4; inside the true-position zone when the distance to the standard's position is at most half the zone's diameter",
+    "liquidHeight": "Prismatoid volume of the definition's innerLabwareGeometry section; height by cube root and by bisection, agreeing within 1e-9 mm",
+    "serialDilution": "Transfer V / (f - 1) down each row; every step simulated; concentration by closed form and by mass balance, agreeing within 1e-9 relative",
+    "units": "millimetres, microlitres (cubic millimetres) and micromoles per litre"
+  },
+  "outputs": [
+    "dilution.json",
+    "geometry.json",
+    "inspection.json",
+    "manifest.json",
+    "plate-map.csv",
+    "randori/cards.json",
+    "reference-checks.json",
+    "summary.md",
+    "worklist.csv"
+  ]
+}

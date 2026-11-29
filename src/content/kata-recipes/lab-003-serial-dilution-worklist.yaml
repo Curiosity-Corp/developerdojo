@@ -1,0 +1,191 @@
+# Biotechnology and lab automation pathway (#93): a draft recipe. The worked example, files and CI results are on /katas/biotechnology-pathway.
+# Evidence paths are site paths. Checks marked passed were run on the date given and are recomputed by CI (job biotechnology_pathway); not-run means nobody has run it yet.
+status: draft
+maintainer:
+  role: Biotechnology and lab automation pathway maintainer
+trackingIssue: https://git.developerdojo.org/Curiosity-Corp/developerdojo/-/issues/93
+review:
+  unavailable: Built and checked by the Dojo maintainers and CI; no independent review, and no review by a laboratory automation engineer, assay development scientist or biosafety officer yet.
+summary: "Plan a twofold serial dilution in three replicate rows with a blank, work out the transfer, stock and diluent volumes, simulate all 57 transfers and check each against the well capacity, the pipette range and the liquid height, with concentrations by formula and by mass balance that must agree."
+metadata:
+  id: LAB-003
+  title: "A serial dilution worklist, simulated and checked step by step"
+  layer: specialization
+  professionalReviewRequired: true
+  outcomeIds:
+    - plan-serial-dilution
+  artifactTypes:
+    - dilution-worklist
+  domainIds:
+    - biotechnology
+  capabilityIds:
+    - inspect-model
+    - calculate
+    - verify-evidence
+  foundationKataIds:
+    - PRACTICE-001
+    - PRACTICE-002
+  stackRecipeIds:
+    - python-standard-library
+  constraintIds:
+    - no-paid-tools
+    - offline-capable
+    - no-personal-data
+    - fictional-data
+    - licensed-sample-only
+  externalResources:
+    - opentrons/labware-library-corning-microplates
+    - slas/ansi-slas-1-2004-footprint-dimensions
+    - slas/ansi-slas-4-2004-well-positions
+  crossFieldTransfers:
+    - health
+    - robotics
+  standards:
+    - name: Opentrons labware definitions, Corning 96 Well Plate 360 µL Flat and Corning 384 Well Plate 112 µL Flat
+      version: "Labware schema 2, definition version 5, at commit 84a9956e…4f3284 (SHA-256 9cf28f13…146797 and 78d2dc1c…0d9609), downloaded 2026-11-29"
+      applicability: "The well positions, capacity and geometry the worklist uses for coordinates, capacity checks and liquid heights"
+      reviewScope: "What the listed checks test: that every transfer stays within the definition’s capacity and the tip stays in the liquid, as the CI output does. No claim about any real liquid handler."
+      sourceResourceId: opentrons/labware-library-corning-microplates
+    - name: ANSI/SLAS 4-2004 (R2012), Microplates — Well Positions
+      version: "ANSI/SLAS 4-2004, reaffirmed 2012 (R2012), listed by SLAS as reaffirmed June 2017; read 2026-11-29"
+      applicability: "The 96-well layout (8 rows of 12 columns) the plan is written for"
+      reviewScope: "What the listed checks test: only that the plan addresses wells that exist in the standard layout."
+      sourceResourceId: slas/ansi-slas-4-2004-well-positions
+  verificationEvidence:
+    - description: The transfer, stock and diluent volumes, 57 simulated transfers with no check broken, and every concentration by closed form and mass balance in agreement
+      method: automated-check
+      standards:
+        - Opentrons labware definitions, Corning 96 Well Plate 360 µL Flat and Corning 384 Well Plate 112 µL Flat
+    - description: The learner explains why the transfer is V/(f − 1) and why the first well holds V + t
+      method: self-check
+  beltCriteria:
+    - stage: practice
+      criterion: Derives the transfer and first-well volumes of a serial dilution and checks the fullest well against the capacity
+    - stage: adapt
+      criterion: Simulates every transfer and shows the concentrations by mass balance agree with the formula
+    - stage: demonstrate
+      criterion: Explains to a reviewer what the simulation leaves out (mixing, tips, liquid class, pipetting error) and why the worklist must not be run on a real robot as it stands
+showcase:
+  summary: "The Dojo’s worked example, made by the maintainers rather than by a learner: two open Opentrons microplate definitions checked against ANSI/SLAS 1 and ANSI/SLAS 4, liquid heights from the well geometry by two methods, and a serial dilution worklist simulated and checked step by step, all computed by the site’s CI. Simulation only, not a validated method."
+  href: /katas/biotechnology-pathway
+  provenance:
+    creator: Opentrons labware library maintainers (plate definitions); Developer Dojo maintainers (dilution plan, script and results)
+    source: Two labware definitions of the Opentrons labware library (Apache-2.0, commit 84a9956e…4f3284, downloaded 2026-11-29); ANSI/SLAS 1-2004 and ANSI/SLAS 4-2004, cited; results from /examples/biotechnology-pathway/tools/lab_pathway.py
+    license: Plate definitions Apache-2.0, served unchanged with the licence and notice; dilution plan, script and outputs MIT
+    date: "2026-11-29"
+brief:
+  goal: A worklist and plate map for the Dojo's fictional dilution that pass every check, with what was not checked written down.
+  audience: Learners who finished LAB-002.
+  inputs:
+    - name: The 96-well plate definition
+      source: /examples/biotechnology-pathway/inputs/corning-96-wellplate-360ul-flat.json (unchanged)
+      terms: Apache-2.0
+    - name: The dilution plan
+      source: /examples/biotechnology-pathway/scenario/dilution-plan.json
+      terms: Dojo content, MIT licence; fictional
+  doneWhen:
+    - Your volumes, worklist and plate map match /examples/biotechnology-pathway/generated/
+    - Every transfer passes the capacity, pipette and tip checks
+    - Your two concentration methods agree
+stack:
+  components:
+    - part: runtime
+      name: Python, standard library only
+      version: "3.15"
+      permissions: Reads the files you give it and writes only the output folder you name
+      cost: Free
+    - part: tool
+      name: Any text editor or spreadsheet
+      version:
+        unavailable: Not fixed; anything that opens JSON and CSV as text works
+      permissions: Opens a copy of the files
+      cost:
+        unavailable: Depends on the editor you use; free ones work
+    - part: data
+      name: Opentrons labware definitions of two Corning microplates
+      version: "Schema 2, version 5, commit 84a9956e…4f3284, SHA-256 9cf28f13…146797 and 78d2dc1c…0d9609, downloaded 2026-11-29"
+      permissions: Read a copy; keep the Apache-2.0 licence and notice with it
+      cost: Free (Apache-2.0)
+    - part: harness
+      name: Any chat assistant or coding agent
+      version:
+        unavailable: Not fixed; an assistant may explain a formula or draft code, and every number it gives is checked against the CI output
+      permissions: Reads what you paste in; paste only the open plate definitions and the Dojo’s fictional plan, never a real lab’s protocol, sample records or instrument credentials
+      cost:
+        unavailable: Depends on your assistant and plan; not measured
+  rationale: "Positions, volumes and a few dozen transfers need only arithmetic, so the standard library (json, math, csv) is enough: nothing to install, it runs offline, and it gives the same numbers on every machine. CI runs the identical script on every pipeline."
+  alternatives:
+    - name: The Opentrons Python API and its simulator, or a liquid handler vendor's own software
+      tradeoff: "Closer to running a real robot, and the next step in the lab automation track, but the learner then trusts the library's geometry instead of checking it; computing the positions and heights here and checking them against the standards is the point. Not run for this pathway, so no numbers from them are compared here."
+      tested: false
+agents:
+  roles:
+    - role: Explaining assistant
+      responsibility: Explains serial dilution, drafts the volume formulas and the transfer simulation.
+      reviewGate: You keep its plan only where every number matches the CI output.
+    - role: Learner as reviewer
+      responsibility: Works out the first row by hand and checks every concentration by mass balance.
+      dependsOn:
+        - Explaining assistant
+      reviewGate: A plan stays only if it matches the CI output.
+setup:
+  steps:
+    - Use the folder and Python from LAB-001.
+    - Open scenario/dilution-plan.json and read every value before you start.
+  auth: None.
+  smokeTest:
+    action: "Run: python3 -I tools/lab_pathway.py . out"
+    expected: "Transfer 150 µL, fullest well 300 µL, first well 30 µL stock and 270 µL diluent; 57 transfers; 100 µM down to 0.781250 µM; closed form and mass balance agree"
+    result: passed
+    evidence: /examples/biotechnology-pathway/generated/dilution.json, recomputed by CI on every pipeline
+    date: "2026-11-29"
+prompts:
+  - id: plan-the-series
+    title: Plan the series before you simulate it
+    purpose: Make the learner derive every volume and check it before any transfer is listed.
+    text: |-
+      I want a <f>-fold serial dilution of <n> points, starting at <C1> µM from a <C0> µM stock, with <V> µL left in every well of a plate whose wells hold <capacity> µL. My pipette takes <min> to <max> µL.
+      Before writing any transfer, give me the transfer volume, the volume of the fullest well, and the stock and diluent for the first well, and check each against the well and the pipette. Then list the transfers.
+exercise:
+  title: Opentrons labware library, Corning 96 Well Plate 360 µL Flat
+  resourceId: opentrons/labware-library-corning-microplates
+  terms: Apache-2.0; the file is served unchanged with the licence and notice.
+execution:
+  steps:
+    - actor: Learner
+      action: Derive the volumes and check them against the capacity and the pipette range.
+    - actor: Explaining assistant
+      action: Drafts the worklist and the simulation.
+      handoff: You compare both with worklist.csv and plate-map.csv.
+    - actor: Learner
+      action: Check every concentration by mass balance and write down what the simulation leaves out.
+verification:
+  checks:
+    - action: Plan and simulate with the pathway script
+      expected: "Transfer 150.0 µL; fullest 300.0 µL under 360 µL; first well 30.0 µL stock and 270.0 µL diluent (two loads of 135); 57 transfers, 24 tip checks; 27 wells at 150 µL; lowest 0.781250 µM"
+      result: passed
+      evidence: /examples/biotechnology-pathway/generated/dilution.json, recomputed by CI on every pipeline
+      date: "2026-11-29"
+    - action: Your own worklist matches
+      expected: The same 57 transfers and plate map
+      result: not-run
+  failures:
+    - observed: The transfer is taken as V/f, 75 µL
+      correction: Moving t into V of diluent gives t/(t + V) of the concentration; for 1/f, t = V/(f − 1), 150 µL here.
+    - observed: The last well ends with 300 µL
+      correction: Take t from the last well to waste, so every well ends with V.
+adaptation:
+  variations:
+    - change: A threefold series
+      effect: The transfer becomes V/2 and the fullest well 1.5 V; recheck the capacity and the pipette.
+randori:
+  challenge: See the lab automation Randori recipe, LAB-R01, cards B and C.
+  constraints:
+    - Every transfer passes the checks before the worklist is accepted
+  evaluation: The worklist matches the CI output.
+maintenance:
+  cadence: Every six months, or when Opentrons changes either plate definition or SLAS revises ANSI/SLAS 1 or ANSI/SLAS 4
+  caveats:
+    - "This recipe is a draft: the example was built and checked by the Dojo maintainers and CI, and no learner has run it yet."
+    - Simulation only. No plate was filled, no robot moved and no liquid was handled; nothing here is a validated method, an assay or a biosafety assessment. The real-lab version is being prepared and waits on a review by a laboratory automation engineer, an assay development scientist and a biosafety officer.
+    - Never run a worklist from this kata on a real liquid handler, and never paste a real lab's protocol, sample records or instrument credentials into an assistant.

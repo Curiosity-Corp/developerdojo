@@ -1,0 +1,199 @@
+# Biotechnology and lab automation pathway (#93): a draft recipe. The worked example, files and CI results are on /katas/biotechnology-pathway.
+# Evidence paths are site paths. Checks marked passed were run on the date given and are recomputed by CI (job biotechnology_pathway); not-run means nobody has run it yet.
+status: draft
+maintainer:
+  role: Biotechnology and lab automation pathway maintainer
+trackingIssue: https://git.developerdojo.org/Curiosity-Corp/developerdojo/-/issues/93
+review:
+  unavailable: Built and checked by the Dojo maintainers and CI; no independent review, and no review by a laboratory automation engineer, assay development scientist or biosafety officer yet.
+summary: "Open two open microplate definitions from the Opentrons labware library, say what each entry is and in which frame the wells are placed, then check the footprint against ANSI/SLAS 1 and every one of 480 well centres against ANSI/SLAS 4, before any robot uses them."
+metadata:
+  id: LAB-001
+  title: "Inspect a labware definition: what an open microplate file holds, and every well against the standards"
+  layer: specialization
+  professionalReviewRequired: true
+  outcomeIds:
+    - inspect-labware-definition
+  artifactTypes:
+    - labware-inspection
+  domainIds:
+    - biotechnology
+  capabilityIds:
+    - inspect-model
+    - calculate
+    - verify-evidence
+  foundationKataIds:
+    - PRACTICE-001
+    - PRACTICE-002
+  stackRecipeIds:
+    - python-standard-library
+  constraintIds:
+    - no-paid-tools
+    - offline-capable
+    - no-personal-data
+    - fictional-data
+    - licensed-sample-only
+  externalResources:
+    - opentrons/labware-library-corning-microplates
+    - slas/ansi-slas-1-2004-footprint-dimensions
+    - slas/ansi-slas-4-2004-well-positions
+  crossFieldTransfers:
+    - health
+    - robotics
+  standards:
+    - name: ANSI/SLAS 1-2004 (R2012), Microplates — Footprint Dimensions
+      version: "ANSI/SLAS 1-2004, reaffirmed 2012 (R2012), listed by SLAS as reaffirmed June 2017; read 2026-11-29"
+      applicability: "The outside length and width of a microplate and their tolerance, checked against each definition’s dimensions"
+      reviewScope: "What the listed checks test: that each definition’s footprint is within the tolerance and that the printed millimetre and inch values reproduce. No claim about any physical plate."
+      sourceResourceId: slas/ansi-slas-1-2004-footprint-dimensions
+    - name: ANSI/SLAS 4-2004 (R2012), Microplates — Well Positions
+      version: "ANSI/SLAS 4-2004, reaffirmed 2012 (R2012), listed by SLAS as reaffirmed June 2017; read 2026-11-29"
+      applicability: "The first-well distances, pitch and true-position zone of 96- and 384-well plates, checked against every well of each definition"
+      reviewScope: "What the listed checks test: that every well centre, measured from the left and top edges, is inside the zone. No claim about any physical plate."
+      sourceResourceId: slas/ansi-slas-4-2004-well-positions
+    - name: Opentrons labware definitions, Corning 96 Well Plate 360 µL Flat and Corning 384 Well Plate 112 µL Flat
+      version: "Labware schema 2, definition version 5, at commit 84a9956e…4f3284 (SHA-256 9cf28f13…146797 and 78d2dc1c…0d9609), downloaded 2026-11-29"
+      applicability: "The footprint, well positions, depths, shapes and volumes of two plates, read for practice"
+      reviewScope: "What the listed checks test: that the files are read strictly and checked against the standards as the CI output does. No claim about any manufactured plate."
+      sourceResourceId: opentrons/labware-library-corning-microplates
+  verificationEvidence:
+    - description: The units, the frame, the footprint against ANSI/SLAS 1 and every well against ANSI/SLAS 4, as the CI output does
+      method: automated-check
+      standards:
+        - ANSI/SLAS 1-2004 (R2012), Microplates — Footprint Dimensions
+        - ANSI/SLAS 4-2004 (R2012), Microplates — Well Positions
+    - description: The learner explains why a well's distance from the top edge is yDimension minus y
+      method: self-check
+  beltCriteria:
+    - stage: practice
+      criterion: Names the unit, origin and direction of every position in a definition, and what the file does not hold
+    - stage: adapt
+      criterion: Converts the definition's frame to the standard's (left and top edges) and checks every well against the true-position zone
+    - stage: demonstrate
+      criterion: Explains to a reviewer the 0.01 mm offsets found in both definitions and why they do or do not matter for a robot
+showcase:
+  summary: "The Dojo’s worked example, made by the maintainers rather than by a learner: two open Opentrons microplate definitions checked against ANSI/SLAS 1 and ANSI/SLAS 4, liquid heights from the well geometry by two methods, and a serial dilution worklist simulated and checked step by step, all computed by the site’s CI. Simulation only, not a validated method."
+  href: /katas/biotechnology-pathway
+  provenance:
+    creator: Opentrons labware library maintainers (plate definitions); Developer Dojo maintainers (dilution plan, script and results)
+    source: Two labware definitions of the Opentrons labware library (Apache-2.0, commit 84a9956e…4f3284, downloaded 2026-11-29); ANSI/SLAS 1-2004 and ANSI/SLAS 4-2004, cited; results from /examples/biotechnology-pathway/tools/lab_pathway.py
+    license: Plate definitions Apache-2.0, served unchanged with the licence and notice; dilution plan, script and outputs MIT
+    date: "2026-11-29"
+brief:
+  goal: A written reading of two plate definitions that a laboratory automation engineer would accept, entry by entry, before a robot uses them.
+  audience: Learners who finished the shared foundations and want to read labware files rather than trust them.
+  inputs:
+    - name: The two plate definitions, the licence and the notice
+      source: /examples/biotechnology-pathway/inputs/ (unchanged)
+      terms: Apache-2.0
+    - name: ANSI/SLAS 1-2004 and ANSI/SLAS 4-2004
+      source: slas/ansi-slas-1-2004-footprint-dimensions and slas/ansi-slas-4-2004-well-positions (free to read at SLAS; cited, the script holds their numbers)
+      terms: © SLAS, cited and linked, not copied
+  doneWhen:
+    - Every entry you use has a unit, an origin and a direction
+    - Your footprint and well checks match /examples/biotechnology-pathway/generated/inspection.json
+    - You can say what the files do not hold (material, tolerances, liquid class, how far a tip may go)
+stack:
+  components:
+    - part: runtime
+      name: Python, standard library only
+      version: "3.15"
+      permissions: Reads the files you give it and writes only the output folder you name
+      cost: Free
+    - part: tool
+      name: Any text editor or spreadsheet
+      version:
+        unavailable: Not fixed; anything that opens JSON and CSV as text works
+      permissions: Opens a copy of the files
+      cost:
+        unavailable: Depends on the editor you use; free ones work
+    - part: data
+      name: Opentrons labware definitions of two Corning microplates
+      version: "Schema 2, version 5, commit 84a9956e…4f3284, SHA-256 9cf28f13…146797 and 78d2dc1c…0d9609, downloaded 2026-11-29"
+      permissions: Read a copy; keep the Apache-2.0 licence and notice with it
+      cost: Free (Apache-2.0)
+    - part: harness
+      name: Any chat assistant or coding agent
+      version:
+        unavailable: Not fixed; an assistant may explain a formula or draft code, and every number it gives is checked against the CI output
+      permissions: Reads what you paste in; paste only the open plate definitions and the Dojo’s fictional plan, never a real lab’s protocol, sample records or instrument credentials
+      cost:
+        unavailable: Depends on your assistant and plan; not measured
+  rationale: "Positions, volumes and a few dozen transfers need only arithmetic, so the standard library (json, math, csv) is enough: nothing to install, it runs offline, and it gives the same numbers on every machine. CI runs the identical script on every pipeline."
+  alternatives:
+    - name: The Opentrons Python API and its simulator, or a liquid handler vendor's own software
+      tradeoff: "Closer to running a real robot, and the next step in the lab automation track, but the learner then trusts the library's geometry instead of checking it; computing the positions and heights here and checking them against the standards is the point. Not run for this pathway, so no numbers from them are compared here."
+      tested: false
+agents:
+  roles:
+    - role: Explaining assistant
+      responsibility: Explains the labware schema, the two frames and the true-position zone, and drafts a strict reader for the files.
+      reviewGate: You keep its reading only where it matches the CI output well by well.
+    - role: Learner as reviewer
+      responsibility: Works out A1 and H12 by hand from the standard and the file and compares them with the CI output.
+      dependsOn:
+        - Explaining assistant
+      reviewGate: A reading stays only if it matches the CI output.
+setup:
+  steps:
+    - Make a folder and copy /examples/biotechnology-pathway/ into it, keeping inputs/, scenario/ and tools/.
+    - Install Python 3.15 or later; nothing else.
+    - Open ANSI/SLAS 1 and ANSI/SLAS 4 from the SLAS site beside the files.
+  auth: None. Nothing here needs an account.
+  smokeTest:
+    action: "Run: python3 -I tools/lab_pathway.py . out"
+    expected: "35 of 35 published values reproduced; 96 of 96 and 384 of 384 well centres inside the true-position zone; largest deviations 0.014 and 0.010 mm"
+    result: passed
+    evidence: /examples/biotechnology-pathway/generated/inspection.json, recomputed by CI on every pipeline
+    date: "2026-11-29"
+prompts:
+  - id: read-the-labware
+    title: Read the labware file before a robot uses it
+    purpose: Make the units and the frame explicit before any position is used.
+    text: |-
+      Here is part of a labware definition: <paste the dimensions, the A1 and H12 wells and the innerLabwareGeometry of inputs/corning-96-wellplate-360ul-flat.json>.
+      For every entry, tell me its unit, where it is measured from and in which direction. Then tell me how to get the distance of a well from the plate's top edge, as ANSI/SLAS 4 measures it.
+      If you are not sure, say so.
+exercise:
+  title: Opentrons labware library, Corning 96 Well Plate 360 µL Flat and Corning 384 Well Plate 112 µL Flat
+  resourceId: opentrons/labware-library-corning-microplates
+  terms: Apache-2.0; the files are served unchanged with the licence and notice, and nothing here implies endorsement by Opentrons or Corning.
+execution:
+  steps:
+    - actor: Learner
+      action: Read every entry you use with its unit, origin and direction, writing them down.
+    - actor: Explaining assistant
+      action: Drafts the frame conversion and a strict reader.
+      handoff: You compare them with inspection.json.
+    - actor: Learner
+      action: Check the footprint and every well against the standards and compare with the CI output.
+verification:
+  checks:
+    - action: Inspect both definitions with the pathway script
+      expected: "Footprints 127.76 by 85.47 mm, within ±0.25 mm; 96 of 96 wells in the zone, A1 at 14.370 mm from the left and 11.230 mm from the top (standard 14.38 and 11.24); 384 of 384, A1 at 12.120 and 8.990 mm (standard 12.13 and 8.99)"
+      result: passed
+      evidence: /examples/biotechnology-pathway/generated/inspection.json, recomputed by CI on every pipeline
+      date: "2026-11-29"
+    - action: Your own reading matches
+      expected: The same frame, footprint and well results
+      result: not-run
+  failures:
+    - observed: The y of A1 (74.24 mm) is compared with the standard's first-row distance (11.24 mm) and the plate is called wrong
+      correction: The file measures y from the front edge and row A is at the back; the standard measures from the top edge, so compare yDimension minus y.
+    - observed: The two definitions are taken to agree on the plate width they place wells from
+      correction: The 96-well definition's rows fit a width of 85.48 mm, the 384-well definition's its own 85.47 mm; both are far inside the zone.
+adaptation:
+  variations:
+    - change: Read another 96-well definition from the same library
+      effect: The same reader works if it has one well geometry; the checks must be read again for that plate.
+randori:
+  challenge: See the lab automation Randori recipe, LAB-R01.
+  constraints:
+    - Every position is read with its frame
+  evaluation: The reading matches the CI output.
+maintenance:
+  cadence: Every six months, or when Opentrons changes either plate definition or SLAS revises ANSI/SLAS 1 or ANSI/SLAS 4
+  caveats:
+    - "This recipe is a draft: the example was built and checked by the Dojo maintainers and CI, and no learner has run it yet."
+    - Simulation only. No plate was filled, no robot moved and no liquid was handled; nothing here is a validated method, an assay or a biosafety assessment. The real-lab version is being prepared and waits on a review by a laboratory automation engineer, an assay development scientist and a biosafety officer.
+    - Never run a worklist from this kata on a real liquid handler, and never paste a real lab's protocol, sample records or instrument credentials into an assistant.

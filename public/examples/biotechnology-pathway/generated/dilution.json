@@ -1,0 +1,40 @@
+{
+  "plan": {
+    "stock_uM": 1000,
+    "top_uM": 100,
+    "dilutionFactor": 2,
+    "points": 8,
+    "rows": [
+      "A",
+      "B",
+      "C"
+    ],
+    "startColumn": 1,
+    "blankColumn": 12,
+    "finalVolume_uL": 150,
+    "pipette": {
+      "min_uL": 20,
+      "max_uL": 200,
+      "note": "A single-channel range the Dojo chose for practice; not any product’s specification."
+    },
+    "aspirateHeightAboveBottom_mm": 1
+  },
+  "result": {
+    "finalVolume_uL": "150.0",
+    "dilutionFactor": "2.0",
+    "transfer_uL": "150.0",
+    "fullest_uL": "300.0",
+    "firstWellStock_uL": "30.0",
+    "firstWellDiluent_uL": "270.0",
+    "capacity_uL": "360",
+    "geometricCapacity_uL": "365.6",
+    "refused": false,
+    "problems": [],
+    "tipChecks": 24,
+    "largestRelativeDisagreement": "0.0e+00",
+    "lowest_uM": "0.781250",
+    "steps": 57,
+    "series": 3
+  },
+  "method": "Transfer t = V / (f - 1) from each well to the next, so every well ends with V at 1/f of the one before; the first well is made up to V + t at the top concentration from stock and diluent, and t is removed from the last well to waste. Concentrations by the closed form C1 / f^k and, separately, by tracking the amount moved in each simulated transfer; the two must agree within 1e-9 (relative)."
+}

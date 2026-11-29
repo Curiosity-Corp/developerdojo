@@ -38,13 +38,15 @@ describe('sector taxonomy plan', () => {
     expect(coverage.get('industrial-hardware')?.pathways.map((pathway) => pathway.packId)).toEqual(['manufacturing']);
     expect(coverage.get('spatial-media')?.pathways.map((pathway) => pathway.packId)).toEqual(['media']);
     expect(coverage.get('learning-communications')?.pathways.map((pathway) => pathway.packId)).toEqual(['education']);
-    expect(coverage.get('health-life-sciences')?.pathways.map((pathway) => pathway.packId)).toEqual(['health']);
+    expect(coverage.get('health-life-sciences')?.pathways.map((pathway) => pathway.packId)).toEqual(['health', 'biotechnology']);
     expect(coverage.get('robotics')?.pathways.map((pathway) => pathway.packId)).toEqual(['robotics']);
     expect(coverage.get('robotics')?.coverage).toBe('sector-pathway');
     expect(coverage.get('health-life-sciences')?.coverage).toBe('sector-pathway');
     expect(coverage.get('spatial-media')?.coverage).toBe('sector-pathway');
     expect(coverage.get('learning-communications')?.coverage).toBe('sector-pathway');
-    const delivered = [...coverage.values()].filter((row) => row.coverage === 'sector-pathway').length;
-    expect(delivered).toBe(sectorPacks.length);
+    // A group can hold more than one pathway (health and biotechnology share health and life sciences), so every
+    // pack is counted once across the groups.
+    const delivered = [...coverage.values()].flatMap((row) => row.pathways.map((pathway) => pathway.packId));
+    expect(delivered.sort()).toEqual(sectorPacks.map((pack) => pack.id).sort());
   });
 });

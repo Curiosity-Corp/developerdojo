@@ -1,0 +1,192 @@
+# Biotechnology and lab automation pathway (#93): a draft recipe. The worked example, files and CI results are on /katas/biotechnology-pathway.
+# Evidence paths are site paths. Checks marked passed were run on the date given and are recomputed by CI (job biotechnology_pathway); not-run means nobody has run it yet.
+status: draft
+maintainer:
+  role: Biotechnology and lab automation pathway maintainer
+trackingIssue: https://git.developerdojo.org/Curiosity-Corp/developerdojo/-/issues/93
+review:
+  unavailable: Built and checked by the Dojo maintainers and CI; no independent review, and no review by a laboratory automation engineer, assay development scientist or biosafety officer yet.
+summary: "Start from the LAB-003 plan; a partner reveals one changed assumption after you begin (the standard's distance typed in as a coordinate, a larger final volume, the 384-well plate, or a cylinder for the well). Predict what breaks and by how much, then recompute and explain the difference."
+metadata:
+  id: LAB-R01
+  title: "Lab automation Randori: an unseen change of frame, volume, plate or geometry"
+  layer: specialization
+  professionalReviewRequired: true
+  outcomeIds:
+    - plan-serial-dilution
+  artifactTypes:
+    - dilution-worklist
+  domainIds:
+    - biotechnology
+  capabilityIds:
+    - inspect-model
+    - calculate
+    - verify-evidence
+  foundationKataIds:
+    - PRACTICE-001
+    - PRACTICE-002
+  stackRecipeIds:
+    - python-standard-library
+  constraintIds:
+    - no-paid-tools
+    - offline-capable
+    - no-personal-data
+    - fictional-data
+    - licensed-sample-only
+  externalResources:
+    - opentrons/labware-library-corning-microplates
+    - slas/ansi-slas-1-2004-footprint-dimensions
+    - slas/ansi-slas-4-2004-well-positions
+  crossFieldTransfers:
+    - health
+    - robotics
+  standards:
+    - name: ANSI/SLAS 4-2004 (R2012), Microplates — Well Positions
+      version: "ANSI/SLAS 4-2004, reaffirmed 2012 (R2012), listed by SLAS as reaffirmed June 2017; read 2026-11-29"
+      applicability: "The frame that card A breaks, by typing the standard’s top-edge distance into a front-edge coordinate"
+      reviewScope: "What the listed checks test: that each card’s result matches the CI output. No claim that any card describes a real robot fault."
+      sourceResourceId: slas/ansi-slas-4-2004-well-positions
+    - name: Opentrons labware definitions, Corning 96 Well Plate 360 µL Flat and Corning 384 Well Plate 112 µL Flat
+      version: "Labware schema 2, definition version 5, at commit 84a9956e…4f3284 (SHA-256 9cf28f13…146797 and 78d2dc1c…0d9609), downloaded 2026-11-29"
+      applicability: "The plates, capacities and geometry used to recompute each card"
+      reviewScope: "What the listed checks test: that each card’s result matches the CI output."
+      sourceResourceId: opentrons/labware-library-corning-microplates
+  verificationEvidence:
+    - description: For the card drawn, a written prediction, the recomputed result, and an explanation of any gap
+      method: automated-check
+    - description: A Sensei or partner checks that the prediction was written before the recompute and that the explanation names the assumption that changed the result
+      method: sensei-review
+  beltCriteria:
+    - stage: practice
+      criterion: Handles card B and explains which check refuses the plan and why
+    - stage: adapt
+      criterion: Handles card A or C and predicts the size of the error or the check that fails
+    - stage: demonstrate
+      criterion: Handles card D, explains what a wrong liquid height does to the aspirate depth, and writes a fifth card for a partner
+showcase:
+  summary: "The Dojo’s worked example, made by the maintainers rather than by a learner: two open Opentrons microplate definitions checked against ANSI/SLAS 1 and ANSI/SLAS 4, liquid heights from the well geometry by two methods, and a serial dilution worklist simulated and checked step by step, all computed by the site’s CI. Simulation only, not a validated method."
+  href: /katas/biotechnology-pathway
+  provenance:
+    creator: Opentrons labware library maintainers (plate definitions); Developer Dojo maintainers (dilution plan, script and results)
+    source: Two labware definitions of the Opentrons labware library (Apache-2.0, commit 84a9956e…4f3284, downloaded 2026-11-29); ANSI/SLAS 1-2004 and ANSI/SLAS 4-2004, cited; results from /examples/biotechnology-pathway/tools/lab_pathway.py
+    license: Plate definitions Apache-2.0, served unchanged with the licence and notice; dilution plan, script and outputs MIT
+    date: "2026-11-29"
+brief:
+  goal: Meet one changed assumption you did not see in advance, with a prediction first and a recompute after.
+  audience: Learners who finished LAB-003, working with a partner or Sensei.
+  inputs:
+    - name: Your LAB-003 plan
+      source: Your own output, or /examples/biotechnology-pathway/generated/dilution.json
+      terms: Dojo output, MIT licence
+    - name: The Randori cards
+      source: The table on /katas/biotechnology-pathway (the partner keeps it; the learner sees only the drawn card)
+      terms: Dojo content, MIT licence
+  doneWhen:
+    - Your prediction (what breaks, and roughly by how much) is written before you recompute
+    - Your recomputed result matches /examples/biotechnology-pathway/generated/randori/cards.json for the card
+    - You name the assumption the card changed and explain any gap between prediction and result
+stack:
+  components:
+    - part: runtime
+      name: Python, standard library only
+      version: "3.15"
+      permissions: Reads the files you give it and writes only the output folder you name
+      cost: Free
+    - part: tool
+      name: Any text editor or spreadsheet
+      version:
+        unavailable: Not fixed; anything that opens JSON and CSV as text works
+      permissions: Opens a copy of the files
+      cost:
+        unavailable: Depends on the editor you use; free ones work
+    - part: data
+      name: Opentrons labware definitions of two Corning microplates
+      version: "Schema 2, version 5, commit 84a9956e…4f3284, SHA-256 9cf28f13…146797 and 78d2dc1c…0d9609, downloaded 2026-11-29"
+      permissions: Read a copy; keep the Apache-2.0 licence and notice with it
+      cost: Free (Apache-2.0)
+    - part: harness
+      name: Any chat assistant or coding agent
+      version:
+        unavailable: Not fixed; an assistant may explain a formula or draft code, and every number it gives is checked against the CI output
+      permissions: Reads what you paste in; paste only the open plate definitions and the Dojo’s fictional plan, never a real lab’s protocol, sample records or instrument credentials
+      cost:
+        unavailable: Depends on your assistant and plan; not measured
+  rationale: "Positions, volumes and a few dozen transfers need only arithmetic, so the standard library (json, math, csv) is enough: nothing to install, it runs offline, and it gives the same numbers on every machine. CI runs the identical script on every pipeline."
+  alternatives:
+    - name: The Opentrons Python API and its simulator, or a liquid handler vendor's own software
+      tradeoff: "Closer to running a real robot, and the next step in the lab automation track, but the learner then trusts the library's geometry instead of checking it; computing the positions and heights here and checking them against the standards is the point. Not run for this pathway, so no numbers from them are compared here."
+      tested: false
+agents:
+  roles:
+    - role: Partner or Sensei
+      responsibility: Draws one card after the learner starts and keeps the others hidden.
+      reviewGate: Asks for the prediction, the recompute and the explanation.
+    - role: Learner
+      responsibility: Reads the card, predicts, changes only the one assumption and recomputes.
+      dependsOn:
+        - Partner or Sensei
+      reviewGate: The prediction is written down before the recompute runs.
+setup:
+  steps:
+    - Use the folder and Python from LAB-003.
+    - The partner opens the Randori table on /katas/biotechnology-pathway; the learner does not.
+  auth: None.
+  smokeTest:
+    action: Recompute all four cards with the pathway script
+    expected: "A: the tip goes to H1, 63.00 mm from A1; B: refused, 400.0 µL in a 360 µL well; C: refused at 150 µL (300.0 µL in a 112 µL well) and at 40 µL (8.0 µL of stock, under the 20 µL minimum); D: 4.061 mm instead of 4.578 mm"
+    result: passed
+    evidence: /examples/biotechnology-pathway/generated/randori/cards.json, recomputed by CI on every pipeline
+    date: "2026-11-29"
+prompts:
+  - id: predict-first
+    title: Predict before you compute
+    purpose: Make the learner commit to a reading of the plan before the code answers.
+    text: |-
+      A serial dilution plan on a 96-well plate is <paste the result block of dilution.json>. One assumption changes: <paste the card>.
+      Do not compute anything yet. Tell me what breaks, roughly by how much, and why. Then I will recompute.
+exercise:
+  title: ANSI/SLAS 4-2004 (R2012), Microplates — Well Positions
+  resourceId: slas/ansi-slas-4-2004-well-positions
+  terms: © SLAS, free to read; its numbers are used as checks, and its text is not copied.
+execution:
+  steps:
+    - actor: Partner or Sensei
+      action: Waits until the learner has started, then reveals one card.
+      handoff: The learner writes a prediction.
+    - actor: Learner
+      action: Changes only what the card says, recomputes and compares with the prediction.
+    - actor: Partner or Sensei
+      action: Reviews the prediction, the result and the explanation.
+verification:
+  checks:
+    - action: Recompute the four cards with the pathway script
+      expected: "A: H1, 63.00 mm; B: refused at 400.0 µL; C: refused at 150 µL and at 40 µL; D: 0.517 mm too low"
+      result: passed
+      evidence: /examples/biotechnology-pathway/generated/randori/cards.json
+      date: "2026-11-29"
+    - action: A learner meets a drawn card with a prediction written first
+      expected: Prediction, recompute and explanation
+      result: not-run
+  failures:
+    - observed: Card A is predicted to miss A1 by a fraction of a millimetre
+      correction: The standard's 11.24 mm is measured from the top edge; typed as a y measured from the front it puts the tip at row H, seven pitches (63 mm) away.
+    - observed: Card C is predicted to fit once the volume is scaled down
+      correction: At 40 µL the plan fits the well but needs 8 µL of stock, under the pipette's 20 µL minimum; the stock or the pipette must change too.
+adaptation:
+  variations:
+    - change: The partner draws two cards
+      effect: Apply one at a time and recompute after each, so you know which change broke what.
+randori:
+  challenge: Meet one changed assumption you have not seen, revealed after you start, on the LAB-003 plan.
+  constraints:
+    - Write your prediction before you compute
+    - Change only what the card says
+    - Name the assumption that changed the result
+  evaluation: The recompute matches the CI result for the card, and the partner agrees the explanation names what changed.
+maintenance:
+  cadence: Every six months, or when Opentrons changes either plate definition or SLAS revises ANSI/SLAS 1 or ANSI/SLAS 4
+  caveats:
+    - "This recipe is a draft: the example was built and checked by the Dojo maintainers and CI, and no learner has run it yet."
+    - Simulation only. No plate was filled, no robot moved and no liquid was handled; nothing here is a validated method, an assay or a biosafety assessment. The real-lab version is being prepared and waits on a review by a laboratory automation engineer, an assay development scientist and a biosafety officer.
+    - Never run a worklist from this kata on a real liquid handler, and never paste a real lab's protocol, sample records or instrument credentials into an assistant.
+    - The cards are practice changes in simulation, not real laboratory faults.
