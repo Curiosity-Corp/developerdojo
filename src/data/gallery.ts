@@ -59,6 +59,9 @@ export const galleryOutcomeLabels: Record<string, string> = {
   'inspect-robot-model': 'Inspect a robot model',
   'compute-forward-kinematics': 'Compute a robot pose by forward kinematics',
   'solve-inverse-kinematics': 'Solve and check a robot’s inverse kinematics',
+  'inspect-labware-definition': 'Inspect a labware definition against the microplate standards',
+  'compute-liquid-height': 'Compute a well’s liquid height from its geometry',
+  'plan-serial-dilution': 'Plan and check a serial dilution worklist',
   'check-apr-tolerance': 'Check an annual percentage rate against its tolerance',
 };
 
@@ -534,5 +537,40 @@ export const galleryEntries: GalleryEntryInput[] = [
     fieldIds: ['robotics'],
     kataId: 'ROB-002',
     exercise: { title: 'Follow the robotics pathway', href: '/katas/robotics-pathway' },
+  },
+  {
+    id: 'biotechnology-serial-dilution-worklist',
+    title: 'A serial dilution worklist on an open microplate definition, simulated step by step, with the plates checked against the ANSI/SLAS standards',
+    summary: 'The LAB-001 to LAB-003 worked example. Two open Opentrons microplate definitions are checked against ANSI/SLAS 1 (footprint) and ANSI/SLAS 4 (every well position); liquid heights come from the well geometry by two methods that agree; then a fictional twofold serial dilution is planned and all 57 transfers are simulated and checked against the well capacity, the pipette range and the liquid height. Simulation only, not a validated method.',
+    form: 'native',
+    artifact: {
+      format: 'A worklist and plate map (CSV), the dilution plan and its checks (JSON), plate inspection and geometry (JSON), the reference checks (JSON) and a one-page summary (Markdown)',
+      files: [
+        { label: 'Read the results summary', href: '/examples/biotechnology-pathway/generated/summary.md' },
+        { label: 'Download the worklist (CSV)', href: '/examples/biotechnology-pathway/generated/worklist.csv' },
+        { label: 'Download the plate map (CSV)', href: '/examples/biotechnology-pathway/generated/plate-map.csv' },
+        { label: 'Download the plate inspection (JSON)', href: '/examples/biotechnology-pathway/generated/inspection.json' },
+      ],
+    },
+    provenance: {
+      creator: 'Developer Dojo maintainers (dilution plan, script and results); the Opentrons labware library maintainers (plate definitions)',
+      madeWith: `A Python ${pathwayPython.biotechnology} script with no packages, published next to the results, reading the plates exactly as the Opentrons labware schema 2 describes them.`,
+      source: 'Two labware definitions of the Opentrons labware library (Corning 96 Well Plate 360 µL Flat and Corning 384 Well Plate 112 µL Flat, version 5), pinned to a commit; ANSI/SLAS 1-2004 and ANSI/SLAS 4-2004 (R2012); read on 2026-11-29.',
+      rights: 'The plate definitions are Apache-2.0 and are served unchanged with the licence and notice; the SLAS standards are cited, not copied. The dilution plan, script and results are Dojo material under the MIT licence.',
+      rightsHref: '/examples/biotechnology-pathway/README.md',
+      created: '2026-11-29',
+    },
+    verification: {
+      method: 'automated-check',
+      date: '2026-11-29',
+      checked: 'Every pipeline reruns the script, which first reproduces every published value it relies on and checks both plates against the standards, then fails if any output differs from the published files.',
+      notChecked: 'No plate was filled, no robot moved and no liquid was handled: nothing here is a validated method, an assay or a biosafety assessment. No mixing, liquid class, tip or pipetting error is modelled. No learner and no laboratory automation engineer, assay development scientist or biosafety officer review.',
+      evidenceHref: '/katas/biotechnology-pathway',
+      nextCheck: QUARTERLY,
+    },
+    outcomeIds: ['plan-serial-dilution'],
+    fieldIds: ['biotechnology'],
+    kataId: 'LAB-003',
+    exercise: { title: 'Follow the biotechnology and lab automation pathway', href: '/katas/biotechnology-pathway' },
   },
 ];

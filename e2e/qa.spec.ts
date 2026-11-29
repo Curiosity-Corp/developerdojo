@@ -148,6 +148,9 @@ const REFLOW_ROUTES = [
   // The robotics pathway and its widest recipe page (#93).
   '/katas/robotics-pathway/',
   '/katas/rob-003-inverse-kinematics/',
+  // The biotechnology pathway and its widest recipe page (#93).
+  '/katas/biotechnology-pathway/',
+  '/katas/lab-003-serial-dilution-worklist/',
   // Optional Ignite Curiosity journeys (#83).
   '/journeys/',
   '/journeys/robotics/',

@@ -14,6 +14,7 @@ const FIELDS = [
   { id: 'education', name: 'Education', randori: 'EDU-R01' },
   { id: 'health', name: 'Health', randori: 'HLT-R01' },
   { id: 'robotics', name: 'Robotics', randori: 'ROB-R01' },
+  { id: 'biotechnology', name: 'Biotechnology and lab automation', randori: 'LAB-R01' },
 ];
 
 test('a learner chooses a field and gets its transfer practice sheet in the editable brief', async ({ page }) => {

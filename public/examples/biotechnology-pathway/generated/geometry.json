@@ -1,0 +1,97 @@
+{
+  "method": "Volume to height h of a frustum section by the prismatoid formula V = h/6 (A0 + 4 A(h/2) + A(h)); the height of a volume by a cube root of V = c (s(h)^3 - s0^3) / (3k) and, separately, by bisection on the formula; the two must agree within 1e-9 mm. Microlitres equal cubic millimetres.",
+  "plates": [
+    {
+      "format": "96 wells",
+      "section": "conical frustum, 6.350 mm at the bottom to 6.858 mm at 10.668 mm",
+      "geometricCapacity_uL": "365.6",
+      "totalLiquidVolume_uL": "360",
+      "heightAtTotalLiquidVolume_mm": "10.516",
+      "rimHeight_mm": "10.668",
+      "heights": [
+        {
+          "volume_uL": "20",
+          "height_mm": "0.629",
+          "belowRim_mm": "10.039",
+          "disagreement_mm": "8.3e-15"
+        },
+        {
+          "volume_uL": "50",
+          "height_mm": "1.560",
+          "belowRim_mm": "9.108",
+          "disagreement_mm": "3.4e-14"
+        },
+        {
+          "volume_uL": "100",
+          "height_mm": "3.086",
+          "belowRim_mm": "7.582",
+          "disagreement_mm": "1.3e-14"
+        },
+        {
+          "volume_uL": "150",
+          "height_mm": "4.578",
+          "belowRim_mm": "6.090",
+          "disagreement_mm": "2.3e-14"
+        },
+        {
+          "volume_uL": "200",
+          "height_mm": "6.038",
+          "belowRim_mm": "4.630",
+          "disagreement_mm": "1.2e-14"
+        },
+        {
+          "volume_uL": "300",
+          "height_mm": "8.870",
+          "belowRim_mm": "1.798",
+          "disagreement_mm": "1.6e-14"
+        },
+        {
+          "volume_uL": "360",
+          "height_mm": "10.516",
+          "belowRim_mm": "0.152",
+          "disagreement_mm": "1.8e-15"
+        }
+      ]
+    },
+    {
+      "format": "384 wells",
+      "section": "cuboidal frustum, 2.667 mm at the bottom to 3.632 mm at 11.430 mm",
+      "geometricCapacity_uL": "114.3",
+      "totalLiquidVolume_uL": "112",
+      "heightAtTotalLiquidVolume_mm": "11.258",
+      "rimHeight_mm": "11.430",
+      "heights": [
+        {
+          "volume_uL": "10",
+          "height_mm": "1.348",
+          "belowRim_mm": "10.082",
+          "disagreement_mm": "3.1e-15"
+        },
+        {
+          "volume_uL": "20",
+          "height_mm": "2.593",
+          "belowRim_mm": "8.837",
+          "disagreement_mm": "1.8e-15"
+        },
+        {
+          "volume_uL": "40",
+          "height_mm": "4.843",
+          "belowRim_mm": "6.587",
+          "disagreement_mm": "4.4e-15"
+        },
+        {
+          "volume_uL": "80",
+          "height_mm": "8.658",
+          "belowRim_mm": "2.772",
+          "disagreement_mm": "1.8e-15"
+        },
+        {
+          "volume_uL": "112",
+          "height_mm": "11.258",
+          "belowRim_mm": "0.172",
+          "disagreement_mm": "3.6e-15"
+        }
+      ]
+    }
+  ]
+}

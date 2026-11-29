@@ -1,0 +1,9 @@
+title: "ANSI/SLAS 4-2004 (R2012): Microplates — Well Positions"
+provider: "Society for Laboratory Automation and Screening (SLAS)"
+url: "https://www.slas.org/SLAS/assets/File/public/standards/ANSI_SLAS_4-2004_WellPositions.pdf"
+cost: "free"
+format: "docs"
+level: "intermediate"
+skills: [lab-automation]
+summary: "The American National Standard for where the wells of 96-, 384- and 1536-well microplates sit: the distance from the plate's left and top edges to the first well, the pitch between wells and the zone each well centre must fall in. SLAS publishes it free to read (reaffirmed in 2012, last reaffirmed in June 2017). The biotechnology pathway checks every well of two open plate definitions against it; the standard's text is not copied."
+verifiedOn: 2026-11-29

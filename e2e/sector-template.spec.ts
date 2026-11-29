@@ -13,6 +13,7 @@ test('every sector pathway shows its field template and where qualified review s
     ['/katas/education-pathway/', 'education', 'Outcome mapping', 'WCAG 2.2'],
     ['/katas/health-pathway/', 'health', 'LMS parameters', 'CDC 2000 growth charts'],
     ['/katas/robotics-pathway/', 'robotics', 'Screw axis', 'REP 103'],
+    ['/katas/biotechnology-pathway/', 'biotechnology', 'Serial dilution', 'ANSI/SLAS 4-2004'],
   ] as const) {
     await page.goto(route);
     const template = page.locator(`[data-sector-template="${id}"]`);
