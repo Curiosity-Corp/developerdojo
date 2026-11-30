@@ -39,13 +39,17 @@ const ALLOWED_ADDRESS = /^(192\.0\.2|198\.51\.100|203\.0\.113)\.\d{1,3}$|^127\.0
 const ADDRESS = /\b(?:\d{1,3}\.){3}\d{1,3}\b/g;
 /** Host names in commands: only reserved example domains. */
 const HOST = /\b(?:[a-z0-9-]+\.)+(?:com|org|net|io|dev|cloud|lan|local|internal)\b/gi;
+/** Public project hosts a command may fetch an open-source tool from (never a host of ours). */
+const PUBLIC_SOURCE_HOSTS = new Set(['github.com']);
+/** Katas per guide, matching the source PDFs plus our expansion (#133). */
+const KATA_COUNT: Record<string, number> = { 'agent-phone': 8, 'phone-command-center': 7 };
 
 const allCommands: FieldCommand[] = FIELD_GUIDES.flatMap((guide) => commandsOf(guide));
 
 describe('phone field guides', () => {
-  it('have six katas each, with a goal, steps, an expected result, a check and a safety rule', () => {
+  it('have their katas, each with a goal, steps, an expected result, a check and a safety rule', () => {
     for (const guide of FIELD_GUIDES) {
-      expect(guide.katas, guide.id).toHaveLength(6);
+      expect(guide.katas, guide.id).toHaveLength(KATA_COUNT[guide.id] ?? -1);
       for (const kata of guide.katas) {
         expect(kata.goal.trim(), kata.id).not.toBe('');
         expect(kata.steps.length, kata.id).toBeGreaterThanOrEqual(2);
@@ -85,7 +89,8 @@ describe('phone field guides', () => {
         expect(ALLOWED_ADDRESS.test(address), `${command.id} uses ${address}`).toBe(true);
       }
       for (const host of command.run.match(HOST) ?? []) {
-        expect(/(^|\.)example\.(com|org|net)$/i.test(host), `${command.id} names host ${host}`).toBe(true);
+        const allowed = /(^|\.)example\.(com|org|net)$/i.test(host) || PUBLIC_SOURCE_HOSTS.has(host.toLowerCase());
+        expect(allowed, `${command.id} names host ${host}`).toBe(true);
       }
     }
   });
