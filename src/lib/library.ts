@@ -6,6 +6,7 @@ export const SECTION_ORDER = [
   'The Way',
   'Developer path',
   'Master Developer',
+  'The post-desktop developer',
   'Standards',
   'Templates',
   'Learning path',
