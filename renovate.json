@@ -41,6 +41,13 @@
         "python"
       ],
       "groupName": "Python"
+    },
+    {
+      "description": "Hold TypeScript on 6.x: @astrojs/check 0.9.12 (the `check` script in CI) peers typescript ^5.0.0 || ^6.0.0, and TypeScript 7 (the native port) has no JS language-service API for it yet. Expires 2027-03-31 or when @astrojs/check accepts TypeScript 7, whichever comes first; then drop this rule.",
+      "matchPackageNames": [
+        "typescript"
+      ],
+      "allowedVersions": "<7"
     }
   ]
 }
