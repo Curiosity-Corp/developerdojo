@@ -3,6 +3,20 @@
   "extends": [
     "local>FocusApiary/dot-github:renovate-default"
   ],
+  "ignorePaths": [
+    "**/node_modules/**",
+    "**/bower_components/**",
+    "**/vendor/**",
+    "**/__tests__/**",
+    "**/test/**",
+    "**/tests/**",
+    "**/__fixtures__/**"
+  ],
+  "pip-compile": {
+    "managerFilePatterns": [
+      "/^public/examples/bim-pathway/tools/requirements\\.txt$/"
+    ]
+  },
   "lockFileMaintenance": {
     "description": "Shard k runs at 06:15 America/New_York (11:15 UTC); the preset's 'before 5am on monday' window (UTC) never opens for it.",
     "schedule": [
