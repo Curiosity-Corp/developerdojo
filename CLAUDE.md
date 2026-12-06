@@ -1,34 +1,38 @@
-# developerdojo
+# Developer Dojo
 
 _Last verified: 2026-12-06._
 
-Source of developerdojo.org, a free training academy run by Curiosity Research Corporation. GitLab `Curiosity-Corp/developerdojo` is the source of truth; default branch `master`.
+Source of developerdojo.org, a free training academy (the site names its operator Curiosity Research Corporation). GitLab `Curiosity-Corp/developerdojo` is the source of truth, default branch `master`; the GitHub copy only receives the built site on `gh-pages`.
 
-Fleet standards and ownership rules are not copied here; the role pack your session launched with carries them.
+Owner: Curiosity Corp (cmd-curiosity). Fleet standards are not copied here: `~/.claude/CLAUDE.md` and hypervoid/hyperharness `src/hyperharness/prompts/ownership.md`.
 
 ## Commands
 
-- `npm ci` once, then `npm run dev` for a local preview on port 4321.
-- Fast loop: `npm run check` and `npm test`. Gate of record is the MR pipeline in `.gitlab-ci.yml` (check, test, build, e2e, links); a local pass is not proof.
+- `npm ci`, then `npm run dev` for a preview on http://localhost:4321 (README).
+- Scripts in `package.json`: `check`, `test`, `build`, `test:e2e`, `check:links`, `taxonomy:lock`.
+- A local pass is a fast loop, not proof. The MR pipeline in `.gitlab-ci.yml` is the gate.
 
-## Publishing
+## Pipeline
 
-- Never push to the GitHub `gh-pages` branch. Master CI publishes the built `dist/` there, and nightly at 02:00 UTC.
+- `.gitlab-ci.yml` does not include launch-sequence: `static-site.yml` was evaluated and rejected (header, line 15). Do not "fix" that.
+- validate: `check`, `test`, and 11 `*_pathway` jobs that rerun `public/examples/<pathway>/tools/` and diff against `generated/`.
+- build: `build` asserts `dist/CNAME`, `dist/.nojekyll`, the published-name gate, and the search index.
+- e2e: `e2e`, `links`, `external_links`, `stale_resources`, `catalog_lifecycle`. `PRODUCTION_E2E=true` runs only `e2e:production`.
+- deploy: `pages` (protected `demo` → demo.developerdojo.org); `dev_pages` (protected `dev` → project `Curiosity-Corp/developerdojo-dev` → dev.developerdojo.org); `publish_github_pages` (master and the 02:00 UTC nightly → GitHub gh-pages → developerdojo.org).
+- The gh-pages workflow is `.gitlab/ci/gh-pages-workflow.yml`, written out by the publish script. Edit it here, never on gh-pages.
 
 ## Traps
 
-- Pathway jobs (`*_pathway`) re-run each `public/examples/<pathway>/tools/` script and fail if output differs from the committed `generated/` folder. Change a script and regenerate its output in the same MR.
-- `src/data/taxonomy-lock.json` is append-only. Add identifiers with `npm run taxonomy:lock`, never by hand.
-- Never remove a name from `scripts/published-names-denylist.txt`. A hit means removing the name from the page.
-- `dist/` must contain `CNAME` and `.nojekyll`; the build checks both.
-- The stable URLs in `docs/track-urls.md` are linked from other sites. Do not move them.
-- No backend, trackers, CDN, or runtime calls to other hosts. Fonts are self-hosted and icons are inlined at build.
+- Change a pathway tool script and regenerate its output in the same MR.
+- `src/data/taxonomy-lock.json` is append-only: add IDs only with `npm run taxonomy:lock`.
+- Never remove a name from `scripts/published-names-denylist.txt`; a hit means removing the name from the page.
+- URLs in `docs/track-urls.md` are linked from other sites. Do not move them.
+- No backend, trackers, CDN, or runtime calls to other hosts. Fonts are self-hosted; icons are inlined at build.
 
 ## Layout
 
-- `src/content/library/` lessons and program pages (`*.md`).
-- `src/content/resources/` free courses (`*.yaml`); `src/content/tracks/` track pages; schemas in `src/lib/schemas.ts`.
-- `tests/` Vitest; `e2e/` Playwright with axe; `scripts/` checks and build helpers.
+- `src/content/library/` lessons and program pages; `src/content/resources/` free courses (YAML); `src/content/tracks/` track pages; schemas in `src/lib/schemas.ts`.
+- `tests/` Vitest; `e2e/` Playwright with axe; `scripts/` checks and build helpers; `public/examples/` pathway tools and generated output.
 
 ## Decisions that bind
 
@@ -38,5 +42,5 @@ Fleet standards and ownership rules are not copied here; the role pack your sess
 ## Where the rules are
 
 - Editing a page: `CONTRIBUTING.md`. Writing rules: `docs/style-guide.md`.
-- Maintainer handbook `docs/handbook.md`: §2 build and publish, §9 red pipeline, §10 handing content to an AI agent, §11 what never to publish.
-- What is next: `ROADMAP.md`.
+- Maintainer handbook `docs/handbook.md`: §2 build and publish, §9 red pipeline, §10 AI agent content, §11 what never to publish.
+- Next work: `ROADMAP.md`.
