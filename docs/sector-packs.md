@@ -97,6 +97,31 @@ must join a group, or the build fails.
 job exists in `.gitlab-ci.yml` and diffs the script's output, and `pages` and `publish_github_pages` wait for every
 pack check job.
 
+## Finding reviewers and first learners
+
+Each pathway invites volunteers through the existing contact page. The maintainer can also share the
+pathway with the Dojo's Sensei and ask for opt-in introductions for the roles still open. Share the role
+and scope from the table. Never post a candidate's details in an issue.
+
+1. Check the volunteer's relevant experience, any required registration and independence from the author
+   privately. Agree on the pack version, role and scope. Record a real invitation as `requested` and a
+   started review as `in-review`. An offer alone changes neither the state nor the page limits.
+2. Ask for a dated written account of the files and standards checked, findings, corrections and what
+   remains unchecked. Use the [Sensei checks](sensei-contributions.md) for proposed changes.
+3. Show the reviewer the exact public text, including the role. Ask whether they agree to publish that
+   version under the role alone. Keep the dated answer, version and qualification check in a private
+   maintainer record. Without permission keep the review private. Never commit names, contact details,
+   credentials or the consent correspondence. Check the text and file metadata by hand.
+4. With permission, put the agreed text under `public/examples/<field>-pathway/`. Set only that role to
+   `reviewed`, set `publicationConsent` to `role-only` and link the file in `evidence`. Update the pack's
+   limit, unverified claims, page and current-state assertions in the sector pack and template tests
+   together. A scoped review does not approve the whole pathway.
+
+For learner reports, ask permission to keep a private record of the date, pack and kata version, steps
+attempted, result and gaps. Distinguish a partial attempt from a completed run. An offer or a CI run
+does not count. With permission, take a de-identified reproducible problem through the kata improvement
+process. Keep the learner's work private.
+
 ## Checklist: add a sector pathway
 
 1. **Pick real inputs.** Use a file whose licence or legal status lets the Dojo serve it: an open licence (CC BY,
@@ -125,8 +150,8 @@ pack check job.
    `<SectorPackEvidence pack="<id>" eyebrow="NN / What is checked" facts={...} />`. Credit every source. No person,
    client, host, node, repository path or issue link on the page.
 8. **Add the gallery entry and the directory card**, then the pack record in `src/data/sector-packs.ts`, with its
-   terms, procedures and reviewers. Record each reviewer as `none-available` until a qualified person has actually
-   agreed to review; never contact anyone outside the maintainers from the site.
+   terms, procedures and reviewers. Start each reviewer at `none-available` and follow the process above.
+   Never contact anyone outside the maintainers from the site.
 9. **Test.** `tests/<field>-pathway.test.ts` pins the numbers the recipes quote; `e2e/<field>-pathway.spec.ts`
    checks the page and that every file it offers is served; add the page and its widest recipe to the reflow routes
    in `e2e/qa.spec.ts`; update the gallery counts in `e2e/gallery.spec.ts`.

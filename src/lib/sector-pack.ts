@@ -43,7 +43,14 @@ export const REVIEW_STATE_LABELS: Record<ReviewState, string> = {
 };
 
 /** One kind of qualified reviewer a real use of the pack's work needs, what they would check, and where that stands. */
-const reviewerSchema = z.strictObject({ role: text, scope: text, state: z.enum(REVIEW_STATES), evidence: sitePath.optional() });
+const reviewerSchema = z.strictObject({
+  role: text,
+  scope: text,
+  state: z.enum(REVIEW_STATES),
+  evidence: sitePath.optional(),
+  // The maintainer keeps the actual permission and qualification checks private.
+  publicationConsent: z.literal('role-only').optional(),
+});
 
 export const sectorPackSchema = z.strictObject({
   id: dimensionId,
@@ -116,6 +123,8 @@ export const sectorPackSchema = z.strictObject({
     terms.add(key);
   });
   pack.professionalReview.reviewers.forEach((reviewer, index) => {
+    if (reviewer.state === 'reviewed' && !reviewer.publicationConsent) ctx.addIssue({ code: 'custom', path: ['professionalReview', 'reviewers', index, 'publicationConsent'], message: 'a reviewed state needs consent to publish the role-only review' });
+    if (reviewer.state !== 'reviewed' && reviewer.publicationConsent) ctx.addIssue({ code: 'custom', path: ['professionalReview', 'reviewers', index, 'publicationConsent'], message: 'only a reviewed state carries publication consent' });
     if (reviewer.state === 'reviewed' && !reviewer.evidence) ctx.addIssue({ code: 'custom', path: ['professionalReview', 'reviewers', index, 'evidence'], message: 'a reviewed state needs the evidence path of the written review' });
     if (reviewer.state !== 'reviewed' && reviewer.evidence) ctx.addIssue({ code: 'custom', path: ['professionalReview', 'reviewers', index, 'evidence'], message: 'only a reviewed state carries review evidence' });
   });

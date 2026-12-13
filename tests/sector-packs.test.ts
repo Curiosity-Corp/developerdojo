@@ -177,11 +177,24 @@ describe('sector pack check failures', () => {
     expect(problemsWith(uncovered)).toMatch(/AGR-003 practises none of the pack procedures/);
   });
 
+  it('requires consent to publish a role-only review even when the evidence file exists', () => {
+    const changed = pack('science');
+    const evidence = '/examples/science-pathway/review.md';
+    const files = { fileExists: (path: string) => path === evidence || refs.fileExists(path) };
+    const reviewer = { role: 'Metrologist', scope: 'The budget.', state: 'reviewed' as const, evidence };
+    changed.professionalReview.reviewers = [reviewer];
+    expect(problemsWith(changed, files)).toContain('consent to publish');
+    changed.professionalReview.reviewers = [{ ...reviewer, publicationConsent: 'role-only' }];
+    expect(problemsWith(changed, files)).toBe('');
+    changed.professionalReview.reviewers = [{ ...reviewer, state: 'in-review', evidence: undefined, publicationConsent: 'role-only' }];
+    expect(problemsWith(changed)).toContain('only a reviewed state carries publication consent');
+  });
+
   it('requires a review state with evidence before a pack can say a qualified reviewer reviewed it', () => {
     const changed = pack('science');
     changed.professionalReview = { ...changed.professionalReview, reviewers: [{ role: 'Metrologist', scope: 'The budget.', state: 'reviewed' }] };
     expect(problemsWith(changed)).toMatch(/a reviewed state needs the evidence path of the written review/);
-    changed.professionalReview = { ...changed.professionalReview, reviewers: [{ role: 'Metrologist', scope: 'The budget.', state: 'reviewed', evidence: '/examples/science-pathway/review.md' }] };
+    changed.professionalReview = { ...changed.professionalReview, reviewers: [{ role: 'Metrologist', scope: 'The budget.', state: 'reviewed', publicationConsent: 'role-only', evidence: '/examples/science-pathway/review.md' }] };
     expect(problemsWith(changed)).toMatch(/review evidence \/examples\/science-pathway\/review.md does not exist/);
     changed.professionalReview = { ...changed.professionalReview, reviewers: [] };
     expect(problemsWith(changed)).toMatch(/professionalReview\.reviewers/);

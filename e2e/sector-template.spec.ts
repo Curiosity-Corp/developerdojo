@@ -22,6 +22,7 @@ test('every sector pathway shows its field template and where qualified review s
     await expect(template.locator('[data-template="procedures"] li').first()).toBeVisible();
     await expect(template.locator('[data-template="standards"]')).toContainText(standard);
     await expect(template.locator('[data-template="belts"]')).toContainText('demonstrate criterion');
+    await expect(template.getByRole('link', { name: 'Offer to review or try a kata' })).toHaveAttribute('href', '/contact');
     const reviewers = template.locator('[data-template="review"] tbody tr');
     expect(await reviewers.count()).toBeGreaterThan(0);
     await expect(template.locator('[data-review-state]:not([data-review-state="none-available"])')).toHaveCount(0);
