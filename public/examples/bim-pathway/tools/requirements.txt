@@ -203,9 +203,9 @@ flask==3.1.3 \
     --hash=sha256:0ef0e52b8a9cd932855379197dd8f94047b359ca0a78695144304cb45f87c9eb \
     --hash=sha256:f4bcbefc124291925f1a26446da31a5178f9483862233b23c0c96a20701f670c
     # via ifctester
-idna==3.21 \
-    --hash=sha256:13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb \
-    --hash=sha256:387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7
+idna==3.22 \
+    --hash=sha256:136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed \
+    --hash=sha256:31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4
     # via requests
 ifcopenshell==0.9.0.post1 \
     --hash=sha256:044a6bb8fb264c990586f3186acacd8eae0cb8b319d9833f99215cf3eb21ca5f \
@@ -604,7 +604,7 @@ xmlschema==4.3.2 \
     --hash=sha256:cf5c970a30f6ebcb3da35260e694704cc0b6794d8ace46125bb2a95e38ed9307 \
     --hash=sha256:f3b33a21a2b2cdc404ddc3fb599d8bc1dee90b155d547370672e6e684746b8d6
     # via ifctester
-xsdata==26.11.1 \
-    --hash=sha256:8e007d2eac8d7ebafc52221651d0a17e17c4bcccd8819306f5ee5c8ec0bdd7f0 \
-    --hash=sha256:e32e3fc32ff70243c99efe04dd61965d7f55e54e475ed9b55ba80c033438ac92
+xsdata==26.12 \
+    --hash=sha256:35f15e31fb8acee10112ab89d49dfafe290a13acdce069b83a9f3a2fe093ca87 \
+    --hash=sha256:f805b0dcd4e6cb499276ef321062bcb94f0933f4f00ba85215d878aa9a11466c
     # via bcf-client
