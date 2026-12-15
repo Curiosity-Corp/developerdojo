@@ -18,6 +18,7 @@
     ]
   },
   "lockFileMaintenance": {
+    "platformAutomerge": true,
     "description": "Shard k runs at 06:15 America/New_York (11:15 UTC); the preset's 'before 5am on monday' window (UTC) never opens for it.",
     "schedule": [
       "on monday"
@@ -70,6 +71,18 @@
         "mcr.microsoft.com/playwright"
       ],
       "groupName": "Playwright"
+    },
+    {
+      "description": "Let GitLab merge eligible updates on a required green pipeline. The shared preset marks critical infrastructure with critical-infra.",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "matchJsonata": ["automerge = true and $not(enabled = false) and $not('critical-infra' in addLabels)"],
+      "platformAutomerge": true
+    },
+    {
+      "description": "Keep the existing merge method for potentially breaking 0.x minors.",
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": "/^v?0\\./",
+      "platformAutomerge": false
     }
   ]
 }
