@@ -103,7 +103,7 @@ export const sectorPackInputs: SectorPackInput[] = [
       'Writing to Penpot through the MCP server, or through a plugin on penpot.app or a Penpot with its content security policy enforced: only the plugin check below, on a self-hosted instance, was run. Browser tests of the site do not prove native write access.',
       'The unseen Randori round: nobody has done it unseen yet. The maintainers wrote both the card and the reference answer.',
       'Figma: the file is Penpot-only and was not tried in Figma.',
-      'Use by real learners or by people who use assistive technology: no usability sessions have been run.',
+      'Use by real learners or by people who use assistive technology: no learner has run these katas yet, and no usability sessions have been run.',
     ],
     ontology: [
       { term: 'Sitemap', meaning: 'The pages or screens of a product and how a person moves between them, including branches and error states.' },
