@@ -49,6 +49,10 @@ A pack adds a field's practice. It never copies a foundation: every pack kata bu
   where that stands: `none-available`, `requested`, `in-review` or `reviewed`. Only `reviewed` carries an `evidence`
   path, the written review, and it must exist. Today every reviewer of every pack is `none-available`; the site
   says so in the pack's review table.
+- `learnerRuns` counts the completed and partial runs learners reported. It defaults to zero, and while it is zero
+  `notVerified` must keep the line "no learner has run these katas yet". A run needs `lastReportOn`, an
+  `evidence` path to the de-identified summary and `publicationConsent: 'de-identified'`, and then that line must
+  go. The page's "Learner runs" line reads from this record.
 - `trackingIssue` is for maintainers and is never shown on the site.
 
 ## The field template
@@ -121,6 +125,14 @@ For learner reports, ask permission to keep a private record of the date, pack a
 attempted, result and gaps. Distinguish a partial attempt from a completed run. An offer or a CI run
 does not count. With permission, take a de-identified reproducible problem through the kata improvement
 process. Keep the learner's work private.
+
+To publish runs, show the learners the exact summary: the pack and kata versions, how many runs were completed
+and partial, what worked and where they stopped, with no names, work or personal records. With their permission,
+put it at `public/examples/<field>-pathway/learner-runs.md`, set `learnerRuns` to the counts, the date of the last
+report, that `evidence` path and `publicationConsent: 'de-identified'`, and replace "no learner has run these
+katas yet" in `notVerified` with what the runs did not cover. The build rejects a run without all three, and a
+not-verified list that disagrees with the counts. Update the current-state assertions in
+`tests/sector-packs.test.ts` and `e2e/sector-template.spec.ts` in the same change.
 
 ## Checklist: add a sector pathway
 

@@ -27,6 +27,8 @@ test('every sector pathway shows its field template and where qualified review s
     expect(await reviewers.count()).toBeGreaterThan(0);
     await expect(template.locator('[data-review-state]:not([data-review-state="none-available"])')).toHaveCount(0);
     await expect(reviewers.first()).toContainText('No qualified reviewer available yet');
+    await expect(template.locator('[data-template="learner-runs"]')).toHaveAttribute('data-learner-runs', '0');
+    await expect(template.locator('[data-template="learner-runs"]')).toContainText('No learner has reported a run of these katas yet.');
     for (const href of await template.locator('[data-template="procedures"] a').evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''))) {
       expect(href).toMatch(/^\/katas\/[a-z0-9-]+$/);
     }

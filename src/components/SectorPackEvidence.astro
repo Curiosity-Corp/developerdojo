@@ -22,6 +22,9 @@ const template = packTemplate(pack, recipes);
 const kataHref = new Map(template.katas.map((kata) => [kata.id, '/katas/' + kata.slug]));
 const kataLink = (id: string) => ({ id, href: kataHref.get(id) });
 const artifactName = (slug: string) => slug.replace(/-/g, ' ');
+const runs = pack.learnerRuns;
+const runCount = runs.completed + runs.partial;
+const plural = (count: number, word: string) => count + ' ' + word + (count === 1 ? '' : 's');
 const beltCounts = (['practice', 'adapt', 'demonstrate'] as const).map((stage) => ({ stage, katas: template.katas.filter((kata) => kata.beltStages.includes(stage)).length }));
 ---
 <section class="section" aria-labelledby="evidence-title" data-sector-pack={pack.id}><div class="container narrow">
@@ -68,6 +71,10 @@ const beltCounts = (['practice', 'adapt', 'demonstrate'] as const).map((stage) =
       ))}
     </tbody>
   </table></div>
+  <h3>Learner runs</h3>
+  <p data-template="learner-runs" data-learner-runs={runCount}>{runCount === 0
+    ? 'No learner has reported a run of these katas yet.'
+    : <>{plural(runs.completed, 'completed run')} and {plural(runs.partial, 'partial run')} reported, the last on {runs.lastReportOn}. <a href={runs.evidence}>De-identified summary</a>.</>}</p>
   <h3>Help test this pathway</h3>
   <p>If you work in one of the roles above, tell us which part you can check and what experience you bring. We ask for permission before publishing a review and credit only the role.</p>
   <p>Learning this field? Try one kata with the practice files. Tell us which step you reached, what worked and where you got stuck. Leave out names, private work and personal records.</p>

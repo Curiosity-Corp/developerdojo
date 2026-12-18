@@ -52,6 +52,22 @@ const reviewerSchema = z.strictObject({
   publicationConsent: z.literal('role-only').optional(),
 });
 
+/** The not-verified line every pack keeps until a learner has reported a run (#137). */
+export const NO_LEARNER_RUN = /no learner has run these katas yet/i;
+
+/**
+ * Learner runs the Dojo may publish: counts of completed and partial runs, the date of the last report, and a
+ * de-identified summary the learners agreed to publish. The reports themselves stay private (docs/sector-packs.md).
+ * An offer or a CI run is not a learner run.
+ */
+const learnerRunsSchema = z.strictObject({
+  completed: z.number().int().nonnegative(),
+  partial: z.number().int().nonnegative(),
+  lastReportOn: isoDate.optional(),
+  evidence: sitePath.optional(),
+  publicationConsent: z.literal('de-identified').optional(),
+});
+
 export const sectorPackSchema = z.strictObject({
   id: dimensionId,
   title: text,
@@ -95,6 +111,8 @@ export const sectorPackSchema = z.strictObject({
    * the review a real product would get.
    */
   professionalReview: z.strictObject({ required: z.boolean(), limit: text, reviewers: z.array(reviewerSchema).min(1) }),
+  /** Learner runs reported to the maintainers; zero until a learner has run a kata and agreed to the summary. */
+  learnerRuns: learnerRunsSchema.default({ completed: 0, partial: 0 }),
   armory: z.strictObject({ stackRecipeIds: z.array(dimensionId).min(1), entryIds: z.array(dimensionId) }),
   galleryEntryIds: z.array(dimensionId).min(1),
   /** The date every source the pack cites was last opened. Never backdated. */
@@ -128,6 +146,17 @@ export const sectorPackSchema = z.strictObject({
     if (reviewer.state === 'reviewed' && !reviewer.evidence) ctx.addIssue({ code: 'custom', path: ['professionalReview', 'reviewers', index, 'evidence'], message: 'a reviewed state needs the evidence path of the written review' });
     if (reviewer.state !== 'reviewed' && reviewer.evidence) ctx.addIssue({ code: 'custom', path: ['professionalReview', 'reviewers', index, 'evidence'], message: 'only a reviewed state carries review evidence' });
   });
+  const runs = pack.learnerRuns;
+  const saysNoRun = pack.notVerified.some((item) => NO_LEARNER_RUN.test(typeof item === 'string' ? item : item.text));
+  if (runs.completed + runs.partial === 0) {
+    if (!saysNoRun) ctx.addIssue({ code: 'custom', path: ['notVerified'], message: 'with no learner run reported, notVerified must say no learner has run these katas yet' });
+    if (runs.lastReportOn || runs.evidence || runs.publicationConsent) ctx.addIssue({ code: 'custom', path: ['learnerRuns'], message: 'a report date, evidence or consent needs at least one learner run' });
+  } else {
+    if (saysNoRun) ctx.addIssue({ code: 'custom', path: ['notVerified'], message: 'notVerified still says no learner has run these katas; say what the runs did not cover instead' });
+    if (!runs.lastReportOn) ctx.addIssue({ code: 'custom', path: ['learnerRuns', 'lastReportOn'], message: 'a learner run needs the date of the last report' });
+    if (!runs.evidence) ctx.addIssue({ code: 'custom', path: ['learnerRuns', 'evidence'], message: 'a learner run needs the evidence path of the de-identified report' });
+    if (!runs.publicationConsent) ctx.addIssue({ code: 'custom', path: ['learnerRuns', 'publicationConsent'], message: 'a learner run needs consent to publish the de-identified report' });
+  }
   pack.verified.forEach((item, index) => {
     const line = typeof item === 'string' ? item : item.text;
     if (APPROVAL_CLAIM.test(line)) ctx.addIssue({ code: 'custom', path: ['verified', index], message: 'a verified line says what a check did; it never claims compliance, certification or approval' });
@@ -215,6 +244,7 @@ export function checkSectorPacks(input: unknown, refs: SectorPackReferences): st
     for (const reviewer of pack.professionalReview.reviewers) {
       if (reviewer.evidence && !refs.fileExists(reviewer.evidence)) problems.push(p + ': review evidence ' + reviewer.evidence + ' does not exist');
     }
+    if (pack.learnerRuns.evidence && !refs.fileExists(pack.learnerRuns.evidence)) problems.push(p + ': learner-run evidence ' + pack.learnerRuns.evidence + ' does not exist');
     for (const id of pack.armory.stackRecipeIds) if (!refs.armoryStackRecipeIds.includes(id)) problems.push(p + ': stack recipe ' + id + ' is not in the Armory (src/data/armory.ts)');
     for (const id of pack.armory.entryIds) if (!refs.armoryEntryIds.includes(id)) problems.push(p + ': Armory entry ' + id + ' does not exist (src/data/armory.ts)');
     for (const id of pack.galleryEntryIds) {
