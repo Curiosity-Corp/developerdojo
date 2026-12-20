@@ -33,6 +33,12 @@ repeatable recipe. The first track is **Product discovery** (#53). Every other t
 6. **Check it live.** After the merge, open the track page on developerdojo.org, follow the link and play
    the video with captions on.
 
+## What waits on a person
+
+Recording needs a real, consenting speaker, and the CRC channel is a public branding decision (see #53). Nothing in
+the fleet records a human voice. Everything else is in git: the script, the caption draft (`<track-id>.vtt`) and the
+transcript (the script text, copied under `## Watch the walk-through` once the video link exists).
+
 ## Before the first video
 
 There is no CRC video channel yet. Opening one is a public branding decision for CRC, so it waits for that
