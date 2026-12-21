@@ -1,5 +1,5 @@
 {
-  "generatedOn": "2026-12-20",
+  "generatedOn": "2026-12-21",
   "matrix": [
     {
       "area": "sources-and-links",
@@ -1125,7 +1125,8 @@
       "checked": "Models overview, pricing page and the FND-001 run files.",
       "verifiedOn": "2026-11-20",
       "dueOn": "2026-12-20",
-      "state": "verified"
+      "state": "stale",
+      "reason": "Its review date has passed."
     },
     {
       "id": "claude-haiku-5-5",
@@ -1143,7 +1144,8 @@
       "checked": "Models overview, pricing page and the FND-001 run files.",
       "verifiedOn": "2026-11-20",
       "dueOn": "2026-12-20",
-      "state": "verified"
+      "state": "stale",
+      "reason": "Its review date has passed."
     },
     {
       "id": "mcp-filesystem",
@@ -1283,7 +1285,8 @@
       "checked": "Documentation review: documentation, npm metadata and release. Not installed or run for the Dojo.",
       "verifiedOn": "2026-11-20",
       "dueOn": "2026-12-20",
-      "state": "verified"
+      "state": "stale",
+      "reason": "Its review date has passed."
     },
     {
       "id": "cloudflare-harness",
@@ -1300,7 +1303,8 @@
       "checked": "Documentation review: the harnesses page. Not installed or run for the Dojo.",
       "verifiedOn": "2026-11-20",
       "dueOn": "2026-12-20",
-      "state": "verified"
+      "state": "stale",
+      "reason": "Its review date has passed."
     },
     {
       "id": "skills-format",
