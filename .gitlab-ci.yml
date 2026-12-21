@@ -37,7 +37,7 @@ stages:
 default:
   # Playwright image (pinned to the @playwright/test version in package-lock.json) carries Node
   # and the browsers, so one image serves every job.
-  image: mcr.microsoft.com/playwright:v1.66.0-noble
+  image: mcr.microsoft.com/playwright:v1.66.1-noble
   interruptible: true
 
 variables:
