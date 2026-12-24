@@ -2,7 +2,7 @@
 
 A sector pack is one field's pathway: a short run of specialization katas on real files, ending in a Randori, with
 results that CI computes and a plain list of what was checked and what was not (#93). The UX pathway (#91), the BIM
-pathway (#92), the agriculture pathway (#93), the science pathway (#93), the finance pathway (#93), the manufacturing pathway (#93), the media pathway (#93), the education pathway (#93) and the health pathway (#93) are the nine packs today. This guide is the
+pathway (#92), the agriculture pathway (#93), the science pathway (#93), the finance pathway (#93), the manufacturing pathway (#93), the media pathway (#93), the education pathway (#93), the health pathway (#93), the robotics pathway (#93) and the biotechnology and lab automation pathway (#93) are the eleven packs today. This guide is the
 template for the next one. The kata contract and the taxonomy rules are in [kata-metadata.md](kata-metadata.md) and
 [kata-taxonomy.md](kata-taxonomy.md); this page does not repeat them.
 
@@ -11,20 +11,20 @@ A pack adds a field's practice. It never copies a foundation: every pack kata bu
 
 ## The parts of a pack
 
-| Part | Where | UX | BIM | Agriculture | Science | Finance | Manufacturing | Media | Education | Health |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Pack record | `src/data/sector-packs.ts` | `ux` | `bim` | `agriculture` | `science` | `finance` | `manufacturing` | `media` | `education` | `health` |
-| Pathway page | `src/pages/katas/<field>-pathway.astro` | `ux-pathway` | `bim-pathway` | `agriculture-pathway` | `science-pathway` | `finance-pathway` | `manufacturing-pathway` | `media-pathway` | `education-pathway` | `health-pathway` |
-| Recipe pages (practice katas) | `src/content/kata-recipes/<prefix>-00N-*.yaml` | UX-001 to UX-009 | BIM-001 to BIM-008 | AGR-001 to AGR-003 | SCI-001 to SCI-003 | FIN-001 to FIN-003 | MFG-001 to MFG-003 | MED-001 to MED-003 | EDU-001 to EDU-003 | HLT-001 to HLT-003 |
-| Randori | `src/content/kata-recipes/<prefix>-r01-randori.yaml` | UX-R01 | BIM-R01, and the specialist BIM-R02 | AGR-R01 | SCI-R01 | FIN-R01 | MFG-R01 | MED-R01 | EDU-R01 | HLT-R01 |
-| Inputs, script, outputs, README | `public/examples/<field>-pathway/` | Penpot file and tokens | buildingSMART IFC, IDS, coordination brief, review gates | NOAA weather record | NASA GISTEMP record | Regulation Z, 12 CFR 1026.22 (eCFR) | NIST/SEMATECH e-Handbook lithography record (LITHOGRA.DAT rows) | NASA Artemis II launch recording (WAV); ITU-R BS.1770-5 and EBU Tech 3341 test signals | Wikibooks textbook page (HTML); W3C ACT test cases; IANA Language Subtag Registry | CDC BMI-for-age data files (2000 and 2022 extended growth charts); fictional children |
-| CI check | `.gitlab-ci.yml` | `ux_pathway`, `test`, `e2e` | `bim_pathway` | `agriculture_pathway` | `science_pathway` | `finance_pathway` | `manufacturing_pathway` | `media_pathway` | `education_pathway` | `health_pathway` |
-| Verified / not verified | pack record, rendered by `src/components/SectorPackEvidence.astro` | section 05 | section 06 | section 06 | section 06 | section 05 | section 05 | section 05 | section 05 | section 05 |
-| Armory | `armoryStackRecipes` (and entries) in `src/data/armory.ts` | `penpot-and-browser` | `ifcopenshell-and-python` | `python-standard-library` | `python-standard-library` | `python-standard-library` | `python-standard-library` | `python-standard-library` | `python-standard-library` | `python-standard-library` |
-| Gallery entry | `src/data/gallery.ts` | `pocket-invoice-penpot-file` | `bim-pathway-edited-model` | `agriculture-irrigation-estimate` | `science-trend-with-uncertainty` | `finance-apr-and-schedule` | `manufacturing-control-limits-and-variation` | `media-loudness-and-normalisation` | `education-accessibility-report` | `health-bmi-for-age-scores` |
-| Directory card | `src/data/kata-directory.ts` | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| External resources | `src/content/resources/<publisher>/*.yaml` | Penpot docs | buildingSMART, IfcOpenShell | NOAA, FAO | NASA, BIPM (GUM), NIST | CFPB (Regulation Z) | NIST (e-Handbook) | ITU (BS.1770), EBU (R 128, Tech 3341), NASA | W3C (WCAG 2.2, ACT rules), IANA, Wikibooks | CDC (growth chart data files, BMI categories) |
-| Tests | `tests/<field>-pathway.test.ts`, `e2e/<field>-pathway.spec.ts` | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| Part | Where | UX | BIM | Agriculture | Science | Finance | Manufacturing | Media | Education | Health | Robotics | Biotechnology |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Pack record | `src/data/sector-packs.ts` | `ux` | `bim` | `agriculture` | `science` | `finance` | `manufacturing` | `media` | `education` | `health` | `robotics` | `biotechnology` |
+| Pathway page | `src/pages/katas/<field>-pathway.astro` | `ux-pathway` | `bim-pathway` | `agriculture-pathway` | `science-pathway` | `finance-pathway` | `manufacturing-pathway` | `media-pathway` | `education-pathway` | `health-pathway` | `robotics-pathway` | `biotechnology-pathway` |
+| Recipe pages (practice katas) | `src/content/kata-recipes/<prefix>-00N-*.yaml` | UX-001 to UX-009 | BIM-001 to BIM-008 | AGR-001 to AGR-003 | SCI-001 to SCI-003 | FIN-001 to FIN-003 | MFG-001 to MFG-003 | MED-001 to MED-003 | EDU-001 to EDU-003 | HLT-001 to HLT-003 | ROB-001 to ROB-003 | LAB-001 to LAB-003 |
+| Randori | `src/content/kata-recipes/<prefix>-r01-randori.yaml` | UX-R01 | BIM-R01, and the specialist BIM-R02 | AGR-R01 | SCI-R01 | FIN-R01 | MFG-R01 | MED-R01 | EDU-R01 | HLT-R01 | ROB-R01 | LAB-R01 |
+| Inputs, script, outputs, README | `public/examples/<field>-pathway/` | Penpot file and tokens | buildingSMART IFC, IDS, coordination brief, review gates | NOAA weather record | NASA GISTEMP record | Regulation Z, 12 CFR 1026.22 (eCFR) | NIST/SEMATECH e-Handbook lithography record (LITHOGRA.DAT rows) | NASA Artemis II launch recording (WAV); ITU-R BS.1770-5 and EBU Tech 3341 test signals | Wikibooks textbook page (HTML); W3C ACT test cases; IANA Language Subtag Registry | CDC BMI-for-age data files (2000 and 2022 extended growth charts); fictional children | Universal Robots ROS 2 Description, UR5 kinematics file (YAML) and its licence; Dojo configurations and targets | Opentrons labware definitions of two Corning microplates (JSON) with the Apache-2.0 licence and notice; a fictional Dojo dilution plan |
+| CI check | `.gitlab-ci.yml` | `ux_pathway`, `test`, `e2e` | `bim_pathway` | `agriculture_pathway` | `science_pathway` | `finance_pathway` | `manufacturing_pathway` | `media_pathway` | `education_pathway` | `health_pathway` | `robotics_pathway` | `biotechnology_pathway` |
+| Verified / not verified | pack record, rendered by `src/components/SectorPackEvidence.astro` | section 05 | section 06 | section 06 | section 06 | section 05 | section 05 | section 05 | section 05 | section 05 | section 05 | section 05 |
+| Armory | `armoryStackRecipes` (and entries) in `src/data/armory.ts` | `penpot-and-browser` | `ifcopenshell-and-python` | `python-standard-library` | `python-standard-library` | `python-standard-library` | `python-standard-library` | `python-standard-library` | `python-standard-library` | `python-standard-library` | `python-standard-library` | `python-standard-library` |
+| Gallery entry | `src/data/gallery.ts` | `pocket-invoice-penpot-file` | `bim-pathway-edited-model` | `agriculture-irrigation-estimate` | `science-trend-with-uncertainty` | `finance-apr-and-schedule` | `manufacturing-control-limits-and-variation` | `media-loudness-and-normalisation` | `education-accessibility-report` | `health-bmi-for-age-scores` | `robotics-ur5-poses-and-joint-solutions` | `biotechnology-serial-dilution-worklist` |
+| Directory card | `src/data/kata-directory.ts` | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| External resources | `src/content/resources/<publisher>/*.yaml` | Penpot docs | buildingSMART, IfcOpenShell | NOAA, FAO | NASA, BIPM (GUM), NIST | CFPB (Regulation Z) | NIST (e-Handbook) | ITU (BS.1770), EBU (R 128, Tech 3341), NASA | W3C (WCAG 2.2, ACT rules), IANA, Wikibooks | CDC (growth chart data files, BMI categories) | Universal Robots (ROS 2 description, DH table), Modern Robotics code library, ROS (REP 103) | Opentrons (labware library), SLAS (ANSI/SLAS 1-2004 and 4-2004) |
+| Tests | `tests/<field>-pathway.test.ts`, `e2e/<field>-pathway.spec.ts` | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
 
 ## The pack record
 
@@ -49,6 +49,10 @@ A pack adds a field's practice. It never copies a foundation: every pack kata bu
   where that stands: `none-available`, `requested`, `in-review` or `reviewed`. Only `reviewed` carries an `evidence`
   path, the written review, and it must exist. Today every reviewer of every pack is `none-available`; the site
   says so in the pack's review table.
+- `learnerRuns` counts the completed and partial runs learners reported. It defaults to zero, and while it is zero
+  `notVerified` must keep the line "no learner has run these katas yet". A run needs `lastReportOn`, an
+  `evidence` path to the de-identified summary and `publicationConsent: 'de-identified'`, and then that line must
+  go. The page's "Learner runs" line reads from this record.
 - `trackingIssue` is for maintainers and is never shown on the site.
 
 ## The field template
@@ -97,6 +101,39 @@ must join a group, or the build fails.
 job exists in `.gitlab-ci.yml` and diffs the script's output, and `pages` and `publish_github_pages` wait for every
 pack check job.
 
+## Finding reviewers and first learners
+
+Each pathway invites volunteers through the existing contact page. The maintainer can also share the
+pathway with the Dojo's Sensei and ask for opt-in introductions for the roles still open. Share the role
+and scope from the table. Never post a candidate's details in an issue.
+
+1. Check the volunteer's relevant experience, any required registration and independence from the author
+   privately. Agree on the pack version, role and scope. Record a real invitation as `requested` and a
+   started review as `in-review`. An offer alone changes neither the state nor the page limits.
+2. Ask for a dated written account of the files and standards checked, findings, corrections and what
+   remains unchecked. Use the [Sensei checks](sensei-contributions.md) for proposed changes.
+3. Show the reviewer the exact public text, including the role. Ask whether they agree to publish that
+   version under the role alone. Keep the dated answer, version and qualification check in a private
+   maintainer record. Without permission keep the review private. Never commit names, contact details,
+   credentials or the consent correspondence. Check the text and file metadata by hand.
+4. With permission, put the agreed text under `public/examples/<field>-pathway/`. Set only that role to
+   `reviewed`, set `publicationConsent` to `role-only` and link the file in `evidence`. Update the pack's
+   limit, unverified claims, page and current-state assertions in the sector pack and template tests
+   together. A scoped review does not approve the whole pathway.
+
+For learner reports, ask permission to keep a private record of the date, pack and kata version, steps
+attempted, result and gaps. Distinguish a partial attempt from a completed run. An offer or a CI run
+does not count. With permission, take a de-identified reproducible problem through the kata improvement
+process. Keep the learner's work private.
+
+To publish runs, show the learners the exact summary: the pack and kata versions, how many runs were completed
+and partial, what worked and where they stopped, with no names, work or personal records. With their permission,
+put it at `public/examples/<field>-pathway/learner-runs.md`, set `learnerRuns` to the counts, the date of the last
+report, that `evidence` path and `publicationConsent: 'de-identified'`, and replace "no learner has run these
+katas yet" in `notVerified` with what the runs did not cover. The build rejects a run without all three, and a
+not-verified list that disagrees with the counts. Update the current-state assertions in
+`tests/sector-packs.test.ts` and `e2e/sector-template.spec.ts` in the same change.
+
 ## Checklist: add a sector pathway
 
 1. **Pick real inputs.** Use a file whose licence or legal status lets the Dojo serve it: an open licence (CC BY,
@@ -125,8 +162,8 @@ pack check job.
    `<SectorPackEvidence pack="<id>" eyebrow="NN / What is checked" facts={...} />`. Credit every source. No person,
    client, host, node, repository path or issue link on the page.
 8. **Add the gallery entry and the directory card**, then the pack record in `src/data/sector-packs.ts`, with its
-   terms, procedures and reviewers. Record each reviewer as `none-available` until a qualified person has actually
-   agreed to review; never contact anyone outside the maintainers from the site.
+   terms, procedures and reviewers. Start each reviewer at `none-available` and follow the process above.
+   Never contact anyone outside the maintainers from the site.
 9. **Test.** `tests/<field>-pathway.test.ts` pins the numbers the recipes quote; `e2e/<field>-pathway.spec.ts`
    checks the page and that every file it offers is served; add the page and its widest recipe to the reflow routes
    in `e2e/qa.spec.ts`; update the gallery counts in `e2e/gallery.spec.ts`.

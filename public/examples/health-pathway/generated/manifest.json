@@ -1,6 +1,6 @@
 {
   "script": "tools/health_pathway.py",
-  "python": "3.12",
+  "python": "3.15",
   "inputs": {
     "inputs/bmi-age-2022.csv": "7f416a213157a5209bb6cbfd1b19292510248f3f31fe43c9ff63f6d8e39f7890",
     "inputs/bmiagerev.csv": "cbeea0e8d500ee15c652f3fdc45bcd02cb9c15d4d1e86f4d8048bbfea8d166e5",

@@ -1,0 +1,48 @@
+{
+  "A": {
+    "title": "The standard's distance typed in as the y coordinate",
+    "change": "A1's y set to 11.24 mm, ANSI/SLAS 4's distance from the top edge, in a frame that measures y from the front.",
+    "intendedWell": "A1",
+    "landsOn": "H1",
+    "error_mm": "63.00"
+  },
+  "B": {
+    "title": "A final volume of 200 uL instead of 150",
+    "change": "The same twofold series, with 200 uL left in every well.",
+    "refused": true,
+    "transfer_uL": "200.0",
+    "fullest_uL": "400.0",
+    "problems": [
+      "Each series well holds 400.0 uL at its fullest, more than the definition's 360 uL.",
+      "That is more than the well's geometric capacity of 365.6 uL: it would spill over the rim."
+    ]
+  },
+  "C": {
+    "title": "The same plan on the 384-well plate",
+    "change": "The definition swapped for the 384-well plate; then the volume scaled down to 40 uL to fit.",
+    "sameVolume": {
+      "refused": true,
+      "fullest_uL": "300.0",
+      "problems": [
+        "Each series well holds 300.0 uL at its fullest, more than the definition's 112 uL.",
+        "That is more than the well's geometric capacity of 114.3 uL: it would spill over the rim."
+      ]
+    },
+    "scaled": {
+      "finalVolume_uL": "40.0",
+      "refused": true,
+      "fullest_uL": "80.0",
+      "firstWellStock_uL": "8.0",
+      "problems": [
+        "The stock for the first well: 8.0 uL is below the pipette's 20 uL minimum."
+      ]
+    }
+  },
+  "D": {
+    "title": "The well treated as a cylinder of its top diameter",
+    "change": "Liquid height of 150 uL from V / (pi r_top^2) instead of the frustum.",
+    "frustumHeight_mm": "4.578",
+    "cylinderHeight_mm": "4.061",
+    "difference_mm": "0.517"
+  }
+}

@@ -101,7 +101,7 @@ stack:
       cost: Free (LGPL-3.0-or-later)
     - part: runtime
       name: Python in a virtual environment, with xmlschema
-      version: "3.12"
+      version: "3.15"
       permissions: Runs on your own machine; network only to install the pinned packages
       cost: Free
     - part: data
@@ -136,7 +136,7 @@ agents:
       reviewGate: The issue names who must close it; nobody marks it resolved.
 setup:
   steps:
-    - "Create a virtual environment with Python 3.12: python3.12 -m venv .venv"
+    - "Create a virtual environment with Python 3.15: python3.15 -m venv .venv"
     - "Install the pinned packages: .venv/bin/pip install --require-hashes -r /examples/bim-pathway/tools/requirements.txt"
     - Download the edited model and coordination-brief.json from /katas/bim-pathway into a new, empty folder. Work on copies.
   auth: None. Nothing here needs an account.

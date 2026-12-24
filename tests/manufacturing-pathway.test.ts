@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { ciPython } from './ci-python';
 
 // The manufacturing pathway (#93). tools/manufacturing_pathway.py computes everything under generated/, and the CI
 // job manufacturing_pathway recomputes it and fails on any difference. These tests pin what the page and recipes claim.
@@ -29,7 +30,7 @@ describe('manufacturing pathway files', () => {
 
   it('lists every generated file in the manifest', () => {
     const manifest = json<{ outputs: string[]; python: string }>('manifest.json');
-    expect(manifest.python).toBe('3.12');
+    expect(manifest.python).toBe(ciPython('manufacturing_pathway'));
     expect(manifest.outputs).toEqual(['control-limits.json', 'inspection.json', 'manifest.json', 'randori/cards.json', 'reference-checks.json', 'subgroups.csv', 'summary.md', 'variation.json']);
     for (const output of manifest.outputs) expect(() => readFileSync(join(GEN, output)), output).not.toThrow();
   });

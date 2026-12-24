@@ -12,7 +12,7 @@ these results are not typed by hand.
 | `inputs/matrices.html` | The Wikibooks page "High School Mathematics Extensions/Matrices" (revision 266672) as Wikibooks served it to a reader on 2026-11-25, byte for byte | CC BY-SA 4.0, Wikibooks contributors (see below) |
 | `inputs/language-subtag-registry.txt` | The IANA Language Subtag Registry, File-Date 2026-11-18, byte for byte | IANA registry, published for anyone to use |
 | `inputs/act-rules/testcases.json` and `inputs/act-rules/testcases/` | The W3C ACT Rules test case index and the 36 approved test cases of the four rules, byte for byte | W3C Software and Document License; notice in `inputs/act-rules/NOTICE.md` |
-| `tools/education_pathway.py` | The script: the four rules, their checks against the W3C test cases, the page inspection, the rule outcomes, the WCAG report and the Randori cards. Python 3.12 standard library only | MIT, Developer Dojo |
+| `tools/education_pathway.py` | The script: the four rules, their checks against the W3C test cases, the page inspection, the rule outcomes, the WCAG report and the Randori cards. Python 3.15 standard library only | MIT, Developer Dojo |
 | `tools/fetch_input.py` | Downloads the inputs for a maintainer, checks the page revision and prints each SHA-256. CI never runs it | MIT, Developer Dojo |
 | `generated/reference-checks.json` | Each W3C test case, its expected outcome and the script's outcome | MIT, Developer Dojo |
 | `generated/inspection.json` | The page's title, language, viewport, headings, images, links and tables, as served (EDU-001) | MIT, Developer Dojo; heading text quoted from the page (CC BY-SA 4.0) |
@@ -68,9 +68,9 @@ these results are not typed by hand.
 
 ## Rerun the checks
 
-Python 3.12 (the CI image is `python:3.12-slim`); nothing to install:
+Python 3.15 (the CI image is `python:3.15-slim`); nothing to install:
 
-    python3.12 -I tools/education_pathway.py . my-output
+    python3.15 -I tools/education_pathway.py . my-output
     diff -r my-output generated
 
 Run it from this folder; it takes a second or two. The script removes and recreates the output folder you name, so

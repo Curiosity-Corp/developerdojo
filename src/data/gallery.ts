@@ -1,4 +1,5 @@
 import { kataDimensions } from './kata-catalog';
+import { pathwayPython } from './pathway-python';
 import type { GalleryEntryInput } from '../lib/gallery';
 
 /**
@@ -55,6 +56,12 @@ export const galleryOutcomeLabels: Record<string, string> = {
   'inspect-growth-reference': 'Inspect a growth reference table',
   'compute-bmi-for-age': 'Compute a BMI-for-age percentile with CDC’s methods',
   'report-bmi-category': 'Report BMI-for-age categories with their limits',
+  'inspect-robot-model': 'Inspect a robot model',
+  'compute-forward-kinematics': 'Compute a robot pose by forward kinematics',
+  'solve-inverse-kinematics': 'Solve and check a robot’s inverse kinematics',
+  'inspect-labware-definition': 'Inspect a labware definition against the microplate standards',
+  'compute-liquid-height': 'Compute a well’s liquid height from its geometry',
+  'plan-serial-dilution': 'Plan and check a serial dilution worklist',
   'check-apr-tolerance': 'Check an annual percentage rate against its tolerance',
 };
 
@@ -173,7 +180,7 @@ export const galleryEntries: GalleryEntryInput[] = [
     },
     provenance: {
       creator: 'Developer Dojo maintainers (edit, requirements and checks); buildingSMART International (source model)',
-      madeWith: 'IfcOpenShell 0.9.0.post1 and IfcTester 0.9.0 on Python 3.12, run by the pathway script published next to the model.',
+      madeWith: `IfcOpenShell 0.9.0.post1 and IfcTester 0.9.0 on Python ${pathwayPython.bim}, run by the pathway script published next to the model.`,
       source: 'The buildingSMART "wall with opening and window" IFC4 sample, pinned to one commit of its certification datasets.',
       rights: 'The edited model is an adaptation of © buildingSMART International under CC BY 4.0. The requirements, script and results are Dojo material under the MIT licence.',
       rightsHref: '/examples/bim-pathway/LICENSE-buildingSMART.txt',
@@ -247,9 +254,9 @@ export const galleryEntries: GalleryEntryInput[] = [
     },
     verification: {
       method: 'automated-check',
-      date: '2026-11-20',
-      checked: 'Imported into a self-hosted Penpot 2.18.7: 4 pages, 11 state boards per wireframe page, 8 components, 16 colours, 5 typographies and all 54 tokens, and a 22-click View mode walk of both prototypes reached all 19 transitions. Every pipeline rebuilds the file and fails if it differs from the published copy or loses a board, an interaction or a token.',
-      notChecked: 'Penpot cloud, editing by a person, export to other formats, and writing through a plugin or the MCP server. No usability sessions have been run.',
+      date: '2026-11-27',
+      checked: 'Imported into a self-hosted Penpot 2.19.5: 5 pages, 11 state boards per wireframe page, 10 desktop boards, the journey on one canvas, 8 components, 16 colours, 5 typographies and all 54 tokens, and a 22-click View mode walk of both prototypes reached all 19 transitions; Penpot exported the file again as .penpot and the copy imported with the same pages, boards, interactions, components and tokens. Every pipeline rebuilds the file and fails if it differs from the published copy or loses a board, an interaction or a token.',
+      notChecked: 'Penpot cloud, editing by a person, export of boards to SVG, PDF or images, and writing through a plugin or the MCP server. No usability sessions have been run.',
       evidenceHref: '/examples/ux-pathway/penpot-import-check.json',
       nextCheck: '2027-05-20',
     },
@@ -273,7 +280,7 @@ export const galleryEntries: GalleryEntryInput[] = [
     },
     provenance: {
       creator: 'Developer Dojo maintainers (script and results); US National Weather Service via NOAA NCEI (weather record)',
-      madeWith: 'A Python 3.12 script with no packages, published next to the results, using the equations of FAO Irrigation and Drainage Paper 56.',
+      madeWith: `A Python ${pathwayPython.agriculture} script with no packages, published next to the results, using the equations of FAO Irrigation and Drainage Paper 56.`,
       source: 'The 2023 GHCN-Daily record of the Fresno Yosemite International station (USW00093193), as NOAA’s data service returned it.',
       rights: 'The weather record is a US federal government work, not under copyright in the US. The script and results are Dojo material under the MIT licence.',
       rightsHref: '/examples/agriculture-pathway/README.md',
@@ -307,7 +314,7 @@ export const galleryEntries: GalleryEntryInput[] = [
     },
     provenance: {
       creator: 'Developer Dojo maintainers (script and results); NASA Goddard Institute for Space Studies (temperature record)',
-      madeWith: 'A Python 3.12 script with no packages, published next to the results, using the methods of the GUM (JCGM 100:2008).',
+      madeWith: `A Python ${pathwayPython.science} script with no packages, published next to the results, using the methods of the GUM (JCGM 100:2008).`,
       source: 'The GISTEMP v4 global land-ocean table, as NASA served it on the date retrieved.',
       rights: 'The temperature record is NASA material, generally not under copyright in the US. The script and results are Dojo material under the MIT licence.',
       rightsHref: '/examples/science-pathway/README.md',
@@ -341,7 +348,7 @@ export const galleryEntries: GalleryEntryInput[] = [
     },
     provenance: {
       creator: 'Developer Dojo maintainers (script and results); Consumer Financial Protection Bureau (Regulation Z, its method and worked examples)',
-      madeWith: 'A Python 3.12 script with no packages, published next to the results, using the actuarial method of Regulation Z, Appendix J.',
+      madeWith: `A Python ${pathwayPython.finance} script with no packages, published next to the results, using the actuarial method of Regulation Z, Appendix J.`,
       source: 'Regulation Z (12 CFR part 1026): the worked examples of Appendix J, and the text of 1026.22 as the eCFR served it for 2026-11-23.',
       rights: 'The regulation is a US government work, not under copyright in the US. The script and results are Dojo material under the MIT licence.',
       rightsHref: '/examples/finance-pathway/README.md',
@@ -375,7 +382,7 @@ export const galleryEntries: GalleryEntryInput[] = [
     },
     provenance: {
       creator: 'Developer Dojo maintainers (script and results); NIST/SEMATECH e-Handbook of Statistical Methods (method, case study and data)',
-      madeWith: 'A Python 3.12 script with no packages, published next to the results, using the methods of the handbook’s chapter 6.',
+      madeWith: `A Python ${pathwayPython.manufacturing} script with no packages, published next to the results, using the methods of the handbook’s chapter 6.`,
       source: 'NIST/SEMATECH e-Handbook of Statistical Methods, chapter 6, and the 450 data rows of its file LITHOGRA.DAT, read on 2026-11-25.',
       rights: 'The handbook and its data are NIST public information, copied with credit. The script and results are Dojo material under the MIT licence.',
       rightsHref: '/examples/manufacturing-pathway/README.md',
@@ -409,7 +416,7 @@ export const galleryEntries: GalleryEntryInput[] = [
     },
     provenance: {
       creator: 'Developer Dojo maintainers (script and results); NASA Kennedy Space Center (recording); ITU and EBU (method and test signals)',
-      madeWith: 'A Python 3.12 script with no packages, published next to the results, written from ITU-R BS.1770-5 and EBU Tech 3341.',
+      madeWith: `A Python ${pathwayPython.media} script with no packages, published next to the results, written from ITU-R BS.1770-5 and EBU Tech 3341.`,
       source: 'NASA’s Artemis II launch recording from Pad Camera Site 4, and Recommendation ITU-R BS.1770-5, EBU Tech 3341 and EBU R 128, read on 2026-11-25.',
       rights: 'The recording is a US government work in the public domain. The ITU and EBU documents are cited and linked, not copied. The script and results are Dojo material under the MIT licence.',
       rightsHref: '/examples/media-pathway/README.md',
@@ -443,7 +450,7 @@ export const galleryEntries: GalleryEntryInput[] = [
     },
     provenance: {
       creator: 'Developer Dojo maintainers (script and results); Wikibooks contributors (textbook page); W3C (WCAG 2.2, ACT rules and test cases); IANA (language subtag registry)',
-      madeWith: 'A Python 3.12 script with no packages, published next to the results, written from the W3C ACT rule definitions.',
+      madeWith: `A Python ${pathwayPython.education} script with no packages, published next to the results, written from the W3C ACT rule definitions.`,
       source: 'The Wikibooks page High School Mathematics Extensions/Matrices (revision 266672), WCAG 2.2, the W3C ACT Rules and their test cases, and the IANA Language Subtag Registry, read on 2026-11-25.',
       rights: 'The page is CC BY-SA 4.0 (Wikibooks contributors), served unchanged. The ACT test cases are under the W3C Software and Document License. The script and results are Dojo material under the MIT licence.',
       rightsHref: '/examples/education-pathway/README.md',
@@ -477,7 +484,7 @@ export const galleryEntries: GalleryEntryInput[] = [
     },
     provenance: {
       creator: 'Developer Dojo maintainers (fictional children, script and results); CDC National Center for Health Statistics (data files, method and categories)',
-      madeWith: 'A Python 3.12 script with no packages, published next to the results, using the methods on CDC’s growth chart pages.',
+      madeWith: `A Python ${pathwayPython.health} script with no packages, published next to the results, using the methods on CDC’s growth chart pages.`,
       source: 'CDC’s BMI-for-age data files of the 2000 and 2022 Extended growth charts, its Extended BMI-for-age data files page and its Child and teen BMI categories page, read on 2026-11-26.',
       rights: 'CDC’s files and pages are US government works in the public domain; no CDC logo is used. The fictional children, script and results are Dojo material under the MIT licence.',
       rightsHref: '/examples/health-pathway/README.md',
@@ -495,5 +502,75 @@ export const galleryEntries: GalleryEntryInput[] = [
     fieldIds: ['health'],
     kataId: 'HLT-002',
     exercise: { title: 'Follow the health pathway', href: '/katas/health-pathway' },
+  },
+  {
+    id: 'robotics-ur5-poses-and-joint-solutions',
+    title: 'Poses and joint solutions of an open UR5 robot model, computed three ways and checked against published worked examples',
+    summary: 'The ROB-002 and ROB-003 worked example. The UR5 kinematics file of the Universal Robots ROS 2 Description is checked against the manufacturer’s DH table and the code against every value printed in the Modern Robotics code library’s worked examples; then five poses are computed three ways that agree, and joint solutions are found by Newton-Raphson and checked by the joint chain. Simulation only, not a safety assessment.',
+    form: 'native',
+    artifact: {
+      format: 'Poses per configuration (CSV and JSON), joint solutions (JSON), the reference checks (JSON) and a one-page summary (Markdown)',
+      files: [
+        { label: 'Read the results summary', href: '/examples/robotics-pathway/generated/summary.md' },
+        { label: 'Download the poses (CSV)', href: '/examples/robotics-pathway/generated/poses.csv' },
+        { label: 'Download the joint solutions (JSON)', href: '/examples/robotics-pathway/generated/ik.json' },
+        { label: 'Download the reference checks (JSON)', href: '/examples/robotics-pathway/generated/reference-checks.json' },
+      ],
+    },
+    provenance: {
+      creator: 'Developer Dojo maintainers (configurations, targets, script and results); the Universal Robots ROS 2 Description maintainers (UR5 kinematics file)',
+      madeWith: `A Python ${pathwayPython.robotics} script with no packages, published next to the results, using the product of exponentials and Newton-Raphson as the Modern Robotics code library documents them.`,
+      source: 'The UR5 kinematics file of the Universal Robots ROS 2 Description, pinned to a commit; Universal Robots’ DH parameters page; the Modern Robotics code library’s worked examples; REP 103 for units and conventions; read on 2026-11-27.',
+      rights: 'The UR5 kinematics file is BSD-3-Clause and is served unchanged with its licence; the DH table and the library’s examples are cited, not copied. The configurations, targets, script and results are Dojo material under the MIT licence.',
+      rightsHref: '/examples/robotics-pathway/README.md',
+      created: '2026-11-27',
+    },
+    verification: {
+      method: 'automated-check',
+      date: '2026-11-27',
+      checked: 'Every pipeline reruns the script, which first reproduces every value printed in the library’s worked examples and checks the file against the DH table, and fails if any output differs from the published files.',
+      notChecked: 'No real robot moved: nothing here is a risk assessment, a safety function or a check against a robot safety standard. No joint limits, collisions, dynamics or tool. No learner and no robotics safety engineer, controls engineer or integrator review.',
+      evidenceHref: '/katas/robotics-pathway',
+      nextCheck: QUARTERLY,
+    },
+    outcomeIds: ['compute-forward-kinematics'],
+    fieldIds: ['robotics'],
+    kataId: 'ROB-002',
+    exercise: { title: 'Follow the robotics pathway', href: '/katas/robotics-pathway' },
+  },
+  {
+    id: 'biotechnology-serial-dilution-worklist',
+    title: 'A serial dilution worklist on an open microplate definition, simulated step by step, with the plates checked against the ANSI/SLAS standards',
+    summary: 'The LAB-001 to LAB-003 worked example. Two open Opentrons microplate definitions are checked against ANSI/SLAS 1 (footprint) and ANSI/SLAS 4 (every well position); liquid heights come from the well geometry by two methods that agree; then a fictional twofold serial dilution is planned and all 57 transfers are simulated and checked against the well capacity, the pipette range and the liquid height. Simulation only, not a validated method.',
+    form: 'native',
+    artifact: {
+      format: 'A worklist and plate map (CSV), the dilution plan and its checks (JSON), plate inspection and geometry (JSON), the reference checks (JSON) and a one-page summary (Markdown)',
+      files: [
+        { label: 'Read the results summary', href: '/examples/biotechnology-pathway/generated/summary.md' },
+        { label: 'Download the worklist (CSV)', href: '/examples/biotechnology-pathway/generated/worklist.csv' },
+        { label: 'Download the plate map (CSV)', href: '/examples/biotechnology-pathway/generated/plate-map.csv' },
+        { label: 'Download the plate inspection (JSON)', href: '/examples/biotechnology-pathway/generated/inspection.json' },
+      ],
+    },
+    provenance: {
+      creator: 'Developer Dojo maintainers (dilution plan, script and results); the Opentrons labware library maintainers (plate definitions)',
+      madeWith: `A Python ${pathwayPython.biotechnology} script with no packages, published next to the results, reading the plates exactly as the Opentrons labware schema 2 describes them.`,
+      source: 'Two labware definitions of the Opentrons labware library (Corning 96 Well Plate 360 µL Flat and Corning 384 Well Plate 112 µL Flat, version 5), pinned to a commit; ANSI/SLAS 1-2004 and ANSI/SLAS 4-2004 (R2012); read on 2026-11-29.',
+      rights: 'The plate definitions are Apache-2.0 and are served unchanged with the licence and notice; the SLAS standards are cited, not copied. The dilution plan, script and results are Dojo material under the MIT licence.',
+      rightsHref: '/examples/biotechnology-pathway/README.md',
+      created: '2026-11-29',
+    },
+    verification: {
+      method: 'automated-check',
+      date: '2026-11-29',
+      checked: 'Every pipeline reruns the script, which first reproduces every published value it relies on and checks both plates against the standards, then fails if any output differs from the published files.',
+      notChecked: 'No plate was filled, no robot moved and no liquid was handled: nothing here is a validated method, an assay or a biosafety assessment. No mixing, liquid class, tip or pipetting error is modelled. No learner and no laboratory automation engineer, assay development scientist or biosafety officer review.',
+      evidenceHref: '/katas/biotechnology-pathway',
+      nextCheck: QUARTERLY,
+    },
+    outcomeIds: ['plan-serial-dilution'],
+    fieldIds: ['biotechnology'],
+    kataId: 'LAB-003',
+    exercise: { title: 'Follow the biotechnology and lab automation pathway', href: '/katas/biotechnology-pathway' },
   },
 ];

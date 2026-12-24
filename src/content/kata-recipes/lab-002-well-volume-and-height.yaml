@@ -1,0 +1,187 @@
+# Biotechnology and lab automation pathway (#93): a draft recipe. The worked example, files and CI results are on /katas/biotechnology-pathway.
+# Evidence paths are site paths. Checks marked passed were run on the date given and are recomputed by CI (job biotechnology_pathway); not-run means nobody has run it yet.
+status: draft
+maintainer:
+  role: Biotechnology and lab automation pathway maintainer
+trackingIssue: https://git.developerdojo.org/Curiosity-Corp/developerdojo/-/issues/93
+review:
+  unavailable: Built and checked by the Dojo maintainers and CI; no independent review, and no review by a laboratory automation engineer, assay development scientist or biosafety officer yet.
+summary: "From the inner geometry each definition gives its wells, compute what a well holds to its rim and how high a given volume stands, by a closed form and by bisection that must agree, and compare with the definition's own total liquid volume."
+metadata:
+  id: LAB-002
+  title: "Well volume and liquid height: from a well's geometry to a checked height table"
+  layer: specialization
+  professionalReviewRequired: true
+  outcomeIds:
+    - compute-liquid-height
+  artifactTypes:
+    - well-geometry-table
+  domainIds:
+    - biotechnology
+  capabilityIds:
+    - inspect-model
+    - calculate
+    - verify-evidence
+  foundationKataIds:
+    - PRACTICE-001
+    - PRACTICE-002
+  stackRecipeIds:
+    - python-standard-library
+  constraintIds:
+    - no-paid-tools
+    - offline-capable
+    - no-personal-data
+    - fictional-data
+    - licensed-sample-only
+  externalResources:
+    - opentrons/labware-library-corning-microplates
+    - slas/ansi-slas-1-2004-footprint-dimensions
+    - slas/ansi-slas-4-2004-well-positions
+  crossFieldTransfers:
+    - health
+    - robotics
+  standards:
+    - name: Opentrons labware definitions, Corning 96 Well Plate 360 µL Flat and Corning 384 Well Plate 112 µL Flat
+      version: "Labware schema 2, definition version 5, at commit 84a9956e…4f3284 (SHA-256 9cf28f13…146797 and 78d2dc1c…0d9609), downloaded 2026-11-29"
+      applicability: "The innerLabwareGeometry sections, depths and total liquid volumes of the two plates, from which every volume and height is computed"
+      reviewScope: "What the listed checks test: that the heights by two methods agree and match the CI output. No claim about any manufactured plate or real liquid."
+      sourceResourceId: opentrons/labware-library-corning-microplates
+    - name: ANSI/SLAS 4-2004 (R2012), Microplates — Well Positions
+      version: "ANSI/SLAS 4-2004, reaffirmed 2012 (R2012), listed by SLAS as reaffirmed June 2017; read 2026-11-29"
+      applicability: "The well format each definition follows, so the geometry is read for the right plate"
+      reviewScope: "What the listed checks test: only that the plate is the 96- or 384-well format the standard describes."
+      sourceResourceId: slas/ansi-slas-4-2004-well-positions
+  verificationEvidence:
+    - description: The geometric capacity of each well and its liquid height at set volumes, by two methods that agree within 1e-9 mm
+      method: automated-check
+      standards:
+        - Opentrons labware definitions, Corning 96 Well Plate 360 µL Flat and Corning 384 Well Plate 112 µL Flat
+    - description: The learner explains why a well that narrows towards the bottom holds liquid higher than a cylinder of its top size
+      method: self-check
+  beltCriteria:
+    - stage: practice
+      criterion: Computes the capacity of a conical well by the frustum formula and checks it against the definition's total liquid volume
+    - stage: adapt
+      criterion: Inverts the formula for height two independent ways and shows they agree, for both plates
+    - stage: demonstrate
+      criterion: Explains to a reviewer what the liquid height decides on a robot (aspirate depth, tip immersion) and what a real liquid adds that the formula leaves out
+showcase:
+  summary: "The Dojo’s worked example, made by the maintainers rather than by a learner: two open Opentrons microplate definitions checked against ANSI/SLAS 1 and ANSI/SLAS 4, liquid heights from the well geometry by two methods, and a serial dilution worklist simulated and checked step by step, all computed by the site’s CI. Simulation only, not a validated method."
+  href: /katas/biotechnology-pathway
+  provenance:
+    creator: Opentrons labware library maintainers (plate definitions); Developer Dojo maintainers (dilution plan, script and results)
+    source: Two labware definitions of the Opentrons labware library (Apache-2.0, commit 84a9956e…4f3284, downloaded 2026-11-29); ANSI/SLAS 1-2004 and ANSI/SLAS 4-2004, cited; results from /examples/biotechnology-pathway/tools/lab_pathway.py
+    license: Plate definitions Apache-2.0, served unchanged with the licence and notice; dilution plan, script and outputs MIT
+    date: "2026-11-29"
+brief:
+  goal: A height table for each plate that a laboratory automation engineer would accept as the geometry's answer, with its limits stated.
+  audience: Learners who finished LAB-001.
+  inputs:
+    - name: The two plate definitions
+      source: /examples/biotechnology-pathway/inputs/ (unchanged)
+      terms: Apache-2.0
+  doneWhen:
+    - Your capacities and heights match /examples/biotechnology-pathway/generated/geometry.json
+    - Your two methods agree to well under a micrometre
+    - You can say what the formula leaves out (meniscus, wetting, the shape below the first section)
+stack:
+  components:
+    - part: runtime
+      name: Python, standard library only
+      version: "3.15"
+      permissions: Reads the files you give it and writes only the output folder you name
+      cost: Free
+    - part: tool
+      name: Any text editor or spreadsheet
+      version:
+        unavailable: Not fixed; anything that opens JSON and CSV as text works
+      permissions: Opens a copy of the files
+      cost:
+        unavailable: Depends on the editor you use; free ones work
+    - part: data
+      name: Opentrons labware definitions of two Corning microplates
+      version: "Schema 2, version 5, commit 84a9956e…4f3284, SHA-256 9cf28f13…146797 and 78d2dc1c…0d9609, downloaded 2026-11-29"
+      permissions: Read a copy; keep the Apache-2.0 licence and notice with it
+      cost: Free (Apache-2.0)
+    - part: harness
+      name: Any chat assistant or coding agent
+      version:
+        unavailable: Not fixed; an assistant may explain a formula or draft code, and every number it gives is checked against the CI output
+      permissions: Reads what you paste in; paste only the open plate definitions and the Dojo’s fictional plan, never a real lab’s protocol, sample records or instrument credentials
+      cost:
+        unavailable: Depends on your assistant and plan; not measured
+  rationale: "Positions, volumes and a few dozen transfers need only arithmetic, so the standard library (json, math, csv) is enough: nothing to install, it runs offline, and it gives the same numbers on every machine. CI runs the identical script on every pipeline."
+  alternatives:
+    - name: The Opentrons Python API and its simulator, or a liquid handler vendor's own software
+      tradeoff: "Closer to running a real robot, and the next step in the lab automation track, but the learner then trusts the library's geometry instead of checking it; computing the positions and heights here and checking them against the standards is the point. Not run for this pathway, so no numbers from them are compared here."
+      tested: false
+agents:
+  roles:
+    - role: Explaining assistant
+      responsibility: Explains the frustum and prismatoid formulas and drafts the inversion.
+      reviewGate: You keep a formula only where its numbers match the CI output.
+    - role: Learner as reviewer
+      responsibility: Computes the capacity of one well by hand and checks one height by both methods.
+      dependsOn:
+        - Explaining assistant
+      reviewGate: A result stays only if it matches the CI output.
+setup:
+  steps:
+    - Use the folder and Python from LAB-001.
+  auth: None.
+  smokeTest:
+    action: "Run: python3 -I tools/lab_pathway.py . out"
+    expected: "96-well capacity 365.6 µL (definition 360 µL), 150 µL at 4.578 mm; 384-well capacity 114.3 µL (definition 112 µL), 40 µL at 4.843 mm"
+    result: passed
+    evidence: /examples/biotechnology-pathway/generated/geometry.json, recomputed by CI on every pipeline
+    date: "2026-11-29"
+prompts:
+  - id: height-two-ways
+    title: Get the height two ways
+    purpose: Make the learner check a formula with a second, independent method.
+    text: |-
+      A well is a cone frustum: bottom diameter <d0> mm, top diameter <d1> mm, height <h> mm. 1 µL is 1 mm³.
+      Give me its volume to the rim, then the liquid height of 150 µL two ways: by inverting the formula exactly, and by a numerical search. Show both numbers and say how far apart they are.
+exercise:
+  title: Opentrons labware library, innerLabwareGeometry of the two Corning plates
+  resourceId: opentrons/labware-library-corning-microplates
+  terms: Apache-2.0; the files are served unchanged with the licence and notice.
+execution:
+  steps:
+    - actor: Learner
+      action: Write the volume formula for each well shape and compute the capacity.
+    - actor: Explaining assistant
+      action: Drafts the inversion and the bisection.
+      handoff: You compare both with geometry.json.
+    - actor: Learner
+      action: Tabulate the heights and explain the gap between capacity and total liquid volume.
+verification:
+  checks:
+    - action: Compute capacities and heights with the pathway script
+      expected: "96 wells: 365.6 µL to the rim, 360 µL at 10.516 mm, 150 µL at 4.578 mm; 384 wells: 114.3 µL, 112 µL at 11.258 mm, 40 µL at 4.843 mm; the two methods within 1e-9 mm"
+      result: passed
+      evidence: /examples/biotechnology-pathway/generated/geometry.json, recomputed by CI on every pipeline
+      date: "2026-11-29"
+    - action: Your own table matches
+      expected: The same heights to the micrometre
+      result: not-run
+  failures:
+    - observed: The height of 150 µL is taken as volume over the top area, 4.061 mm
+      correction: The well narrows towards the bottom, so the liquid stands higher, 4.578 mm; use the frustum.
+    - observed: The 384-well section is read as circular
+      correction: Its section is cuboidal with square sides of 2.667 and 3.632 mm; the area is the side squared, not pi r squared.
+adaptation:
+  variations:
+    - change: A plate whose geometry has two sections (a round bottom under a straight wall)
+      effect: Sum the sections in order and invert section by section; check the total against the depth.
+randori:
+  challenge: See the lab automation Randori recipe, LAB-R01, card D.
+  constraints:
+    - Every height is computed two ways
+  evaluation: The table matches the CI output.
+maintenance:
+  cadence: Every six months, or when Opentrons changes either plate definition or SLAS revises ANSI/SLAS 1 or ANSI/SLAS 4
+  caveats:
+    - "This recipe is a draft: the example was built and checked by the Dojo maintainers and CI, and no learner has run it yet."
+    - Simulation only. No plate was filled, no robot moved and no liquid was handled; nothing here is a validated method, an assay or a biosafety assessment. The real-lab version is being prepared and waits on a review by a laboratory automation engineer, an assay development scientist and a biosafety officer.
+    - Never run a worklist from this kata on a real liquid handler, and never paste a real lab's protocol, sample records or instrument credentials into an assistant.

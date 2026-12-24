@@ -65,7 +65,7 @@ const cdc = {
       <li><a href={`${GEN}/children.csv`} download>The scores</a> (CSV) and <a href={`${GEN}/scores.json`}>the same with each table row used</a> (JSON).</li>
       <li><a href={`${GEN}/inspection.json`}>The table inspection</a> and <a href={`${GEN}/reference-checks.json`}>the reference checks</a> (JSON).</li>
       <li><a href={`${GEN}/summary.md`}>The result summary</a> (Markdown) and every result under <a href={`${GEN}/manifest.json`}>the manifest</a>, with the method and the input hashes.</li>
-      <li><a href={`${EX}/tools/health_pathway.py`}>The pathway script</a> (Python 3.12, standard library only, MIT), so you can rerun every number yourself.</li>
+      <li><a href={`${EX}/tools/health_pathway.py`}>The pathway script</a> (Python {manifest.python}, standard library only, MIT), so you can rerun every number yourself.</li>
       <li><a href={`${EX}/README.md`}>README</a>: sources, terms, how to rerun the checks, and what they do not cover.</li>
     </ul>
   </div></section>
@@ -127,7 +127,7 @@ const cdc = {
   <section class="section" aria-labelledby="tools-title"><div class="container narrow">
     <p class="eyebrow">04 / The tools and sources</p>
     <h2 id="tools-title">No packages, public sources</h2>
-    <p>The script uses only the Python 3.12 standard library (its <code>statistics.NormalDist</code> gives the normal distribution), so it runs offline with nothing to install. A spreadsheet works for checking one child by hand. The Armory lists the stack recipe <a href="/armory/registry#recipe-python-standard-library">Python standard library</a>.</p>
+    <p>The script uses only the Python {manifest.python} standard library (its <code>statistics.NormalDist</code> gives the normal distribution), so it runs offline with nothing to install. A spreadsheet works for checking one child by hand. The Armory lists the stack recipe <a href="/armory/registry#recipe-python-standard-library">Python standard library</a>.</p>
     <ul class="links">
       <li>CDC, <a href={cdc.extended}>Extended BMI-for-age growth charts: data files</a>, last reviewed by CDC on 2 September 2024: the method above and below the 95th percentile, and the four worked examples.</li>
       <li>The data files: <a href={cdc.table2000}>bmiagerev.csv</a> (CDC 2000 growth charts) and <a href={cdc.table2022}>bmi-age-2022.csv</a> (2022 extended charts).</li>

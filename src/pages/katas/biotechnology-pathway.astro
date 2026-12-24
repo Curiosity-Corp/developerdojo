@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectorPackEvidence from '../../components/SectorPackEvidence.astro';
+// Every number on this page is read from the files CI recomputes
+// (/examples/biotechnology-pathway/tools/lab_pathway.py, job biotechnology_pathway).
+import manifest from '../../../public/examples/biotechnology-pathway/generated/manifest.json';
+import referenceChecks from '../../../public/examples/biotechnology-pathway/generated/reference-checks.json';
+import inspection from '../../../public/examples/biotechnology-pathway/generated/inspection.json';
+import geometry from '../../../public/examples/biotechnology-pathway/generated/geometry.json';
+import dilution from '../../../public/examples/biotechnology-pathway/generated/dilution.json';
+import cards from '../../../public/examples/biotechnology-pathway/generated/randori/cards.json';
+
+const EX = '/examples/biotechnology-pathway';
+const GEN = `${EX}/generated`;
+const PLATE_96 = 'inputs/corning-96-wellplate-360ul-flat.json';
+const PLATE_384 = 'inputs/corning-384-wellplate-112ul-flat.json';
+const plateSha = (manifest.inputs as Record<string, string>)[PLATE_96];
+if (!plateSha) throw new Error(`The biotechnology manifest has no hash for ${PLATE_96}`);
+const steps = [
+  { id: 'LAB-001', href: '/katas/lab-001-inspect-labware-definition', title: 'Inspect a labware definition', does: 'Read two open microplate definitions entry by entry: units, the frame the wells are placed in, the footprint against ANSI/SLAS 1 and every well centre against ANSI/SLAS 4.' },
+  { id: 'LAB-002', href: '/katas/lab-002-well-volume-and-height', title: 'Well volume and liquid height', does: 'From the well geometry in each definition, compute what a well holds to its rim and how high a volume stands in it, two ways that must agree.' },
+  { id: 'LAB-003', href: '/katas/lab-003-serial-dilution-worklist', title: 'A serial dilution worklist, checked', does: 'Plan a twofold dilution series, simulate every transfer and check each against the well capacity, the pipette range and the liquid height.' },
+  { id: 'LAB-R01', href: '/katas/lab-r01-randori', title: 'Lab automation Randori: an unseen change', does: 'A partner reveals one changed assumption after you start; predict what breaks and by how much, then recompute.' },
+];
+interface Footprint { dimension: string; definition_mm: string; standard_mm: string; deviation_mm: string; withinTolerance: boolean }
+interface Plate {
+  file: string; displayName: string; definitionVersion: number; format: string; units: string; frame: string; notInTheFile: string;
+  footprint: Footprint[];
+  wellPositions: { standard: string; wells: number; withinZone: number; largestDeviation_mm: string; truePositionZone_mm: string; a1: { x_mm: string; y_mm: string; fromTopEdge_mm: string } };
+  well: { shape: string; depth_mm: string; totalLiquidVolume_uL: string; section: { shape: string; bottom_mm: string; top_mm: string; measure: string } };
+}
+interface Height { volume_uL: string; height_mm: string | null; belowRim_mm?: string }
+interface Geometry { format: string; section: string; geometricCapacity_uL: string; totalLiquidVolume_uL: string; heightAtTotalLiquidVolume_mm: string; heights: Height[] }
+const plates = inspection.plates as Plate[];
+const geometries = geometry.plates as Geometry[];
+const [p96, p384] = plates;
+const [g96, g384] = geometries;
+if (!p96 || !p384 || !g96 || !g384) throw new Error('The biotechnology inspection or geometry is missing a plate');
+const result = dilution.result;
+const plan = dilution.plan;
+const sources = {
+  labware: 'https://github.com/Opentrons/opentrons/tree/84a9956efccae8783f1a49ec14873222956f3284/shared-data/labware/definitions/2',
+  slas1: 'https://www.slas.org/SLAS/assets/File/public/standards/ANSI_SLAS_1-2004_FootprintDimensions.pdf',
+  slas4: 'https://www.slas.org/SLAS/assets/File/public/standards/ANSI_SLAS_4-2004_WellPositions.pdf',
+  slasList: 'https://www.slas.org/education/ansi-slas-microplate-standards/',
+};
+---
+<BaseLayout title="Biotechnology and lab automation pathway: from an open labware definition to a checked dilution worklist" description="Follow a lab automation pathway: check two open microplate definitions against the ANSI/SLAS standards, compute liquid heights from the well geometry two ways that agree, and plan a serial dilution worklist checked step by step, every number computed in CI. Simulation only, not a validated method.">
+  <PageHero compact eyebrow="Biotechnology · Pathway" title="From an open labware definition to a checked dilution worklist" accent="." subtitle="Four katas on two open microplate definitions, in simulation. Each step has a file you can open and a result that CI computes again on every pipeline. Nothing here handles a real liquid or is a validated method." ctas={[
+    { label: 'Start with LAB-001', href: '/katas/lab-001-inspect-labware-definition', icon: 'play' },
+    { label: 'Download the worklist', href: `${GEN}/worklist.csv`, variant: 'ghost', icon: 'arrow-right' },
+  ]} />
+
+  <section class="section" aria-labelledby="outcome-title"><div class="container narrow">
+    <p class="eyebrow">01 / The files</p>
+    <h2 id="outcome-title">Two open plate definitions, every number rerun</h2>
+    <p>A liquid-handling robot finds every well from a labware definition: the plate's outside size, where each well sits, how deep it is and what it holds. The Opentrons labware library publishes these definitions openly. The script first reproduces every dimension the two microplate standards print, checks both definitions against them, then computes liquid heights and a serial dilution plan the Dojo wrote, simulating every transfer.</p>
+    <p class="notice" data-lab-notice><strong>Simulation only.</strong> No plate was filled, no robot moved and no liquid was handled. Nothing on this page is a validated method, an assay or a biosafety assessment. The real-lab version of this pathway is being prepared: it waits on a review by a laboratory automation engineer, an assay development scientist and a biosafety officer, and none has happened yet.</p>
+    <ul class="links">
+      <li><a href={`${EX}/${PLATE_96}`} download>The 96-well plate definition</a> and <a href={`${EX}/${PLATE_384}`} download>the 384-well plate definition</a> (JSON), with <a href={`${EX}/inputs/opentrons-LICENSE.txt`} download>the licence</a> and <a href={`${EX}/inputs/opentrons-NOTICE.txt`} download>the notice</a>: the Opentrons labware library's files, unchanged.</li>
+      <li><a href={`${EX}/scenario/dilution-plan.json`} download>The dilution plan</a> (JSON): a fictional dye in water, written by the Dojo.</li>
+      <li><a href={`${GEN}/worklist.csv`} download>The worklist</a> and <a href={`${GEN}/plate-map.csv`} download>the plate map</a> (CSV), and <a href={`${GEN}/dilution.json`}>the plan with its checks</a> (JSON).</li>
+      <li><a href={`${GEN}/inspection.json`}>The labware inspection</a>, <a href={`${GEN}/geometry.json`}>the well geometry</a> and <a href={`${GEN}/reference-checks.json`}>the reference checks</a> (JSON).</li>
+      <li><a href={`${GEN}/summary.md`}>The result summary</a> (Markdown) and every result under <a href={`${GEN}/manifest.json`}>the manifest</a>, with the method and the input hashes.</li>
+      <li><a href={`${EX}/tools/lab_pathway.py`}>The pathway script</a> (Python {manifest.python}, standard library only, MIT), so you can rerun every number yourself.</li>
+      <li><a href={`${EX}/README.md`}>README</a>: sources, terms, how to rerun the checks, and what they do not cover.</li>
+    </ul>
+  </div></section>
+
+  <section class="section" aria-labelledby="steps-title"><div class="container narrow">
+    <p class="eyebrow">02 / The steps</p>
+    <h2 id="steps-title">Four katas, in order</h2>
+    <p>Each kata has a brief, prompts, checks and the evidence for the checks the Dojo has run. They are drafts: the Dojo built the example and CI checks it, and no learner has run them yet. Do the foundations first: <a href="/katas/compare-instructions">Compare AI instructions</a> and <a href="/katas/context-trap">Spot a context trap</a>. The <a href="/library/tracks/lab-automation-in-code">lab automation in code track</a> goes on to writing and simulating protocols.</p>
+    <ol class="steps">
+      {steps.map((step) => <li><a href={step.href}><span class="step-id">{step.id}</span> {step.title}</a><p>{step.does}</p></li>)}
+    </ol>
+  </div></section>
+
+  <section class="section" aria-labelledby="checks-title"><div class="container narrow">
+    <p class="eyebrow">03 / The checks</p>
+    <h2 id="checks-title">Reproduce the published standards, then compute</h2>
+    <p>These results come from CI: the pipeline reruns <code>/examples/biotechnology-pathway/tools/lab_pathway.py</code> and fails if any output differs from the published files.</p>
+
+    <h3 id="reference-title">Reference checks: the microplate standards</h3>
+    <p><strong data-reference-total>{referenceChecks.passed} of {referenceChecks.passed + referenceChecks.failed}</strong> values printed in ANSI/SLAS 1-2004 and ANSI/SLAS 4-2004 are reproduced: every millimetre value with its printed inches, and every dimension in the figures of ANSI/SLAS 4 from its clauses. The script stops without writing any result if one differs. <a href={`${GEN}/reference-checks.json`}>Every value (JSON)</a>.</p>
+
+    <h3 id="labware-title">The labware definitions (LAB-001)</h3>
+    <p>{p96.units} {p96.frame}</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="labware-caption">
+      <table>
+        <caption id="labware-caption">Each definition against ANSI/SLAS 1 (footprint) and ANSI/SLAS 4 (well positions)</caption>
+        <thead><tr><th scope="col">Plate</th><th scope="col">Footprint, mm</th><th scope="col">Well centres in the true-position zone</th><th scope="col">Largest deviation</th><th scope="col">A1 from the top edge</th></tr></thead>
+        <tbody>
+          {plates.map((plate) => <tr><th scope="row">{plate.displayName} (version {plate.definitionVersion})</th><td data-footprint={plate.format}>{plate.footprint.map((f) => `${f.definition_mm} (${f.standard_mm})`).join(' by ')}</td><td data-within={plate.format}>{plate.wellPositions.withinZone} of {plate.wellPositions.wells}</td><td data-deviation={plate.format}>{plate.wellPositions.largestDeviation_mm} mm (zone {plate.wellPositions.truePositionZone_mm} mm across)</td><td>{plate.wellPositions.a1.fromTopEdge_mm} mm</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p>Both definitions put their first column 0.01 mm to the left of the standard's ({p96.wellPositions.a1.x_mm} and {p384.wellPositions.a1.x_mm} mm against 14.38 and 12.13). The 96-well definition's rows also sit 0.01 mm off: its footprint says 85.47 mm wide, but its rows are placed as if from the standard's 85.48 mm. Every well is far inside the zone. Not in the files: {p96.notInTheFile} <a href={`${GEN}/inspection.json`}>Result (JSON)</a>.</p>
+
+    <h3 id="geometry-title">Well volume and liquid height (LAB-002)</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="geometry-caption">
+      <table>
+        <caption id="geometry-caption">Liquid height above the well bottom; two methods agree within 1e-9 mm</caption>
+        <thead><tr><th scope="col">Plate and well</th><th scope="col">Capacity by geometry</th><th scope="col">Definition's total liquid volume</th><th scope="col">Heights</th></tr></thead>
+        <tbody>
+          {geometries.map((g) => <tr><th scope="row">{g.format}: {g.section}</th><td data-capacity={g.format}>{g.geometricCapacity_uL} µL</td><td>{g.totalLiquidVolume_uL} µL, at {g.heightAtTotalLiquidVolume_mm} mm</td><td data-heights={g.format}>{g.heights.map((h) => `${h.volume_uL} µL: ${h.height_mm} mm`).join('; ')}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p>The wells narrow towards the bottom, so the same volume stands higher than in a straight well of the top size. The definitions' total liquid volumes are a little below what the geometry holds to the rim. <a href={`${GEN}/geometry.json`}>Result (JSON)</a>.</p>
+
+    <h3 id="dilution-title">A serial dilution, checked step by step (LAB-003)</h3>
+    <p>The plan: {plan.rows.length} rows of {plan.points} points, {plan.dilutionFactor}-fold from {plan.top_uM} µM out of a {plan.stock_uM} µM stock, {plan.finalVolume_uL} µL left in every well, a blank in column {plan.blankColumn}, a pipette range of {plan.pipette.min_uL} to {plan.pipette.max_uL} µL.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="dilution-caption">
+      <table>
+        <caption id="dilution-caption">What the plan needs and what the simulation found</caption>
+        <tbody>
+          <tr><th scope="row">Transfer down the row</th><td data-dilution="transfer">{result.transfer_uL} µL</td></tr>
+          <tr><th scope="row">Fullest well</th><td data-dilution="fullest">{result.fullest_uL} µL, under the definition's {result.capacity_uL} µL</td></tr>
+          <tr><th scope="row">First well</th><td>{result.firstWellStock_uL} µL stock and {result.firstWellDiluent_uL} µL diluent</td></tr>
+          <tr><th scope="row">Simulated transfers</th><td data-dilution="steps">{result.steps}</td></tr>
+          <tr><th scope="row">Lowest concentration</th><td data-dilution="lowest">{result.lowest_uM} µM</td></tr>
+          <tr><th scope="row">Closed form and mass balance</th><td data-dilution="agreement">agree within {result.largestRelativeDisagreement} (relative)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Each row of the worklist gives the source and destination with their coordinates, the volume, and the destination's volume and liquid height after the transfer. Before every aspiration the script checks that the tip, {plan.aspirateHeightAboveBottom_mm} mm above the well bottom, is below the liquid surface. <a href={`${GEN}/worklist.csv`} download>Worklist (CSV)</a>, <a href={`${GEN}/plate-map.csv`} download>plate map (CSV)</a>, <a href={`${GEN}/dilution.json`}>plan (JSON)</a>.</p>
+
+    <h3 id="randori-title">Randori cards</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="randori-caption">
+      <table>
+        <caption id="randori-caption">Each card changes one assumption</caption>
+        <thead><tr><th scope="col">Card</th><th scope="col">Change</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A</th><td>{cards.A.title}. {cards.A.change}</td><td data-randori-card="A">The tip goes to {cards.A.landsOn} instead of {cards.A.intendedWell}, {cards.A.error_mm} mm away</td></tr>
+          <tr><th scope="row">B</th><td>{cards.B.title}. {cards.B.change}</td><td data-randori-card="B">Refused: {cards.B.problems.join(' ')}</td></tr>
+          <tr><th scope="row">C</th><td>{cards.C.title}. {cards.C.change}</td><td data-randori-card="C">Refused at {plan.finalVolume_uL} µL: {cards.C.sameVolume.problems.join(' ')} At {cards.C.scaled.finalVolume_uL} µL: {cards.C.scaled.problems.join(' ')}</td></tr>
+          <tr><th scope="row">D</th><td>{cards.D.title}. {cards.D.change}</td><td data-randori-card="D">{cards.D.cylinderHeight_mm} mm instead of {cards.D.frustumHeight_mm} mm, {cards.D.difference_mm} mm too low</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The partner keeps this table hidden until the learner has written a prediction; see <a href="/katas/lab-r01-randori">LAB-R01</a>. <a href={`${GEN}/randori/cards.json`}>Result (JSON)</a>.</p>
+  </div></section>
+
+  <section class="section" aria-labelledby="tools-title"><div class="container narrow">
+    <p class="eyebrow">04 / The tools and sources</p>
+    <h2 id="tools-title">No packages, open sources</h2>
+    <p>Positions, volumes and a few dozen transfers need only arithmetic, so the script uses only the Python {manifest.python} standard library and runs offline with nothing to install. The Armory lists the stack recipe <a href="/armory/registry#recipe-python-standard-library">Python standard library</a>.</p>
+    <ul class="links">
+      <li><a href={sources.labware}>Opentrons labware library</a>: the two Corning plate definitions (labware schema 2, version 5), pinned to a commit, Apache-2.0.</li>
+      <li><a href={sources.slas1}>ANSI/SLAS 1-2004 (R2012), Microplates — Footprint Dimensions</a>, and <a href={sources.slas4}>ANSI/SLAS 4-2004 (R2012), Microplates — Well Positions</a>, © SLAS, free to read, read on 29 November 2026 and listed on <a href={sources.slasList}>SLAS's standards page</a>: cited for their numbers, not copied.</li>
+      <li>ISO 8655, the standard for piston-operated volumetric apparatus such as pipettes, is named only: its text was not read, and nothing here is checked against it.</li>
+    </ul>
+  </div></section>
+
+  <SectorPackEvidence pack="biotechnology" eyebrow="05 / What is checked" facts={{ plateSha: plateSha.slice(0, 12), referenceChecks: referenceChecks.passed, wells96: p96.wellPositions.wells, within96: p96.wellPositions.withinZone, wells384: p384.wellPositions.wells, within384: p384.wellPositions.withinZone, steps: result.steps, agreement: result.largestRelativeDisagreement }} />
+
+  <section class="section" aria-labelledby="credits-title"><div class="container narrow">
+    <p class="eyebrow">06 / Credits</p>
+    <h2 id="credits-title">Credits and terms</h2>
+    <ul>
+      <li>Plate definitions: the Opentrons labware library, Apache-2.0, served unchanged with <a href={`${EX}/inputs/opentrons-LICENSE.txt`}>its licence</a> and <a href={`${EX}/inputs/opentrons-NOTICE.txt`}>notice</a> (Copyright 2015-2025 Opentrons Labworks, Inc.). Nothing here implies endorsement by Opentrons or Corning.</li>
+      <li>ANSI/SLAS 1-2004 and ANSI/SLAS 4-2004: © SLAS, cited and linked, not copied.</li>
+      <li>The dilution plan, pathway script and its outputs: Developer Dojo, MIT licence.</li>
+    </ul>
+  </div></section>
+</BaseLayout>
+
+<style>
+  .narrow { max-width: 68rem; }
+  .eyebrow { color: var(--rust-text); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+  .notice { padding: var(--space-4, 1rem); background: var(--paper-raised); border: 1px solid var(--line); border-left: 4px solid var(--rust-text); border-radius: var(--radius); }
+  .links li { margin-bottom: var(--space-2, .5rem); }
+  .table-wrap { overflow-x: auto; margin-block: var(--space-6, 1.5rem); }
+  .table-wrap:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  table { width: 100%; border-collapse: collapse; }
+  caption { text-align: left; font-weight: 800; margin-bottom: var(--space-2, .5rem); }
+  th, td { text-align: left; vertical-align: top; padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  code { overflow-wrap: anywhere; }
+  h2, h3, p, li, a { overflow-wrap: anywhere; }
+  .steps { padding-left: 0; list-style: none; display: grid; gap: var(--space-4, 1rem); }
+  .steps li { min-width: 0; padding: var(--space-4, 1rem); background: var(--paper-raised); border: 1px solid var(--line); border-radius: var(--radius); }
+  .steps a { font-weight: 800; }
+  .steps p { margin: .25rem 0 0; }
+  .step-id { display: inline-block; min-width: 4.5rem; color: var(--rust-text); }
+</style>

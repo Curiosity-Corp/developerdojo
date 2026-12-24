@@ -53,7 +53,7 @@ const sources = {
       <li><a href={`${EX}/${RECORD}`} download>The weather record</a> (CSV, as NOAA’s data service returned it), unchanged.</li>
       <li><a href={`${GEN}/et0-daily.csv`} download>Daily results</a> (CSV): radiation, Penman-Monteith and Hargreaves reference evapotranspiration for every day.</li>
       <li><a href={`${GEN}/summary.md`}>The result summary</a> (Markdown) and every result as JSON under <a href={`${GEN}/manifest.json`}>the manifest</a>, with the method and the input hash.</li>
-      <li><a href={`${EX}/tools/agri_pathway.py`}>The pathway script</a> (Python 3.12, standard library only, MIT), so you can rerun every number yourself.</li>
+      <li><a href={`${EX}/tools/agri_pathway.py`}>The pathway script</a> (Python {manifest.python}, standard library only, MIT), so you can rerun every number yourself.</li>
       <li><a href={`${EX}/README.md`}>README</a>: sources, terms, how to rerun the checks, and what they do not cover.</li>
     </ul>
   </div></section>
@@ -141,7 +141,7 @@ const sources = {
   <section class="section" aria-labelledby="tools-title"><div class="container narrow">
     <p class="eyebrow">05 / The tools and sources</p>
     <h2 id="tools-title">No packages, public sources</h2>
-    <p>The script uses only the Python 3.12 standard library, so it runs offline with nothing to install. A spreadsheet works for checking single days by hand. The Armory lists the stack recipe <a href="/armory/registry#recipe-python-standard-library">Python standard library</a>.</p>
+    <p>The script uses only the Python {manifest.python} standard library, so it runs offline with nothing to install. A spreadsheet works for checking single days by hand. The Armory lists the stack recipe <a href="/armory/registry#recipe-python-standard-library">Python standard library</a>.</p>
     <ul class="links">
       <li><a href={sources.fao56}>FAO Irrigation and Drainage Paper 56, Crop evapotranspiration</a> (FAO, 1998): the Penman-Monteith method, the missing-data estimates, Hargreaves, crop coefficients, and Examples 8 and 18. The equations and table values are used; no text is copied.</li>
       <li><a href={sources.tm3}>FAO Irrigation Water Management Training Manual 3, Irrigation Water Needs</a>, section 4.2: the effective-rainfall formula and its worked question.</li>

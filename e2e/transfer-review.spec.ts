@@ -14,6 +14,8 @@ const FIELDS = [
   { id: 'media', name: 'Media' },
   { id: 'education', name: 'Education' },
   { id: 'health', name: 'Health' },
+  { id: 'robotics', name: 'Robotics' },
+  { id: 'biotechnology', name: 'Biotechnology and lab automation' },
 ];
 const panel = (page: Page) => page.locator('[data-subject-panel]:visible');
 const UNSEEN = 'Fifteen minutes in, the reviewer swapped the model file for a later revision with two walls moved.';

@@ -1,6 +1,6 @@
 {
   "script": "tools/education_pathway.py",
-  "python": "3.12",
+  "python": "3.15",
   "inputs": {
     "inputs/matrices.html": "c42e87b501ee9cb8ee7e8a6d9ac4d60ca496a909f4ad5c52f47b0599d1dcd099",
     "inputs/language-subtag-registry.txt": "8ac4e58567593c96e9e6d66e2017dbb8d3953dbcb42fe32ecd3b3fccdfdaba7b",

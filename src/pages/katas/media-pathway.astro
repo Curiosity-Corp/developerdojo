@@ -49,7 +49,7 @@ const sources = {
       <li><a href={`${GEN}/loudness-series.csv`} download>Momentary and short-term loudness every 100 ms</a> (CSV) and <a href={`${GEN}/loudness.json`}>the loudness readings</a> (JSON).</li>
       <li><a href={`${GEN}/inspection.json`}>The recording inspection</a> and <a href={`${GEN}/normalisation.json`}>the normalisation plan</a> (JSON).</li>
       <li><a href={`${GEN}/summary.md`}>The result summary</a> (Markdown) and every result under <a href={`${GEN}/manifest.json`}>the manifest</a>, with the method and the input hash.</li>
-      <li><a href={`${EX}/tools/media_pathway.py`}>The pathway script</a> (Python 3.12, standard library only, MIT), so you can rerun every number yourself.</li>
+      <li><a href={`${EX}/tools/media_pathway.py`}>The pathway script</a> (Python {manifest.python}, standard library only, MIT), so you can rerun every number yourself.</li>
       <li><a href={`${EX}/README.md`}>README</a>: sources, terms, how to rerun the checks, and what they do not cover.</li>
     </ul>
   </div></section>
@@ -118,7 +118,7 @@ const sources = {
   <section class="section" aria-labelledby="tools-title"><div class="container narrow">
     <p class="eyebrow">04 / The tools and sources</p>
     <h2 id="tools-title">No packages, public sources</h2>
-    <p>The script uses only the Python 3.12 standard library, so it runs offline with nothing to install. Any audio player plays the recording, and a spreadsheet opens the loudness series. The Armory lists the stack recipe <a href="/armory/registry#recipe-python-standard-library">Python standard library</a>.</p>
+    <p>The script uses only the Python {manifest.python} standard library, so it runs offline with nothing to install. Any audio player plays the recording, and a spreadsheet opens the loudness series. The Armory lists the stack recipe <a href="/armory/registry#recipe-python-standard-library">Python standard library</a>.</p>
     <ul class="links">
       <li><a href={sources.bs1770}>Recommendation ITU-R BS.1770-5</a> (11/2023), Algorithms to measure audio programme loudness and true-peak audio level: the K-weighting coefficients, channel weights, gating and the true-peak annex. A free download from the ITU.</li>
       <li><a href={sources.tech3341}>EBU Tech 3341</a> (V4, November 2023), Loudness metering, ‘EBU Mode’ metering: the momentary and short-term windows and the minimum-requirements test signals.</li>

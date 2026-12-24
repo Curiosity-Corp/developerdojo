@@ -55,7 +55,7 @@ const sources = {
       <li><a href={`${GEN}/uncertainty-budget.csv`} download>The uncertainty budget</a> (CSV) and <a href={`${GEN}/uncertainty-budget.json`}>as JSON</a>.</li>
       <li><a href={`${GEN}/trend.json`}>The fit report</a> (JSON) and <a href={`${GEN}/trend-residuals.csv`} download>its residuals</a> (CSV).</li>
       <li><a href={`${GEN}/summary.md`}>The result summary</a> (Markdown) and every result under <a href={`${GEN}/manifest.json`}>the manifest</a>, with the method and the input hash.</li>
-      <li><a href={`${EX}/tools/science_pathway.py`}>The pathway script</a> (Python 3.12, standard library only, MIT), so you can rerun every number yourself.</li>
+      <li><a href={`${EX}/tools/science_pathway.py`}>The pathway script</a> (Python {manifest.python}, standard library only, MIT), so you can rerun every number yourself.</li>
       <li><a href={`${EX}/README.md`}>README</a>: sources, terms, how to rerun the checks, and what they do not cover.</li>
     </ul>
   </div></section>
@@ -159,7 +159,7 @@ const sources = {
   <section class="section" aria-labelledby="tools-title"><div class="container narrow">
     <p class="eyebrow">05 / The tools and sources</p>
     <h2 id="tools-title">No packages, public sources</h2>
-    <p>The script uses only the Python 3.12 standard library, so it runs offline with nothing to install. A spreadsheet works for checking one row by hand. The Armory lists the stack recipe <a href="/armory/registry#recipe-python-standard-library">Python standard library</a>.</p>
+    <p>The script uses only the Python {manifest.python} standard library, so it runs offline with nothing to install. A spreadsheet works for checking one row by hand. The Armory lists the stack recipe <a href="/armory/registry#recipe-python-standard-library">Python standard library</a>.</p>
     <ul class="links">
       <li><a href={sources.gum}>JCGM 100:2008, Guide to the expression of uncertainty in measurement (GUM)</a>: Type A evaluation (clause 4.2), correlated inputs (clause 5.2) and the worked examples in Annex H.2 and H.3. Only its published numbers are used, as checks; no text is copied.</li>
       <li><a href={sources.tn1297}>NIST Technical Note 1297</a>: NIST’s statement of the same method.</li>
