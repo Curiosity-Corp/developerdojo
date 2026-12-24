@@ -4,7 +4,7 @@ import { basename, join } from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { sectorPackInputs, sectorPacks } from '../src/data/sector-packs';
-import { checkSectorPacks, fillEvidence, packTemplate, SectorPackError, type SectorPackInput, type SectorPackReferences } from '../src/lib/sector-pack';
+import { checkSectorPacks, fillEvidence, NO_LEARNER_RUN, packTemplate, SectorPackError, type SectorPackInput, type SectorPackReferences } from '../src/lib/sector-pack';
 import { sectorPackReferences, type PackRecipe } from '../src/lib/sector-pack-references';
 
 // Sector packs (#93, docs/sector-packs.md). The build runs checkSectorPacks against the loaded recipes; these tests
@@ -37,14 +37,14 @@ function jobScript(name: string): string {
 }
 
 describe('sector packs', () => {
-  it('has the UX, BIM, agriculture, science, finance, manufacturing, media, education and health packs, and every one passes the build check', () => {
-    expect(sectorPacks.map((candidate) => candidate.id)).toEqual(['ux', 'bim', 'agriculture', 'science', 'finance', 'manufacturing', 'media', 'education', 'health']);
+  it('has the UX, BIM, agriculture, science, finance, manufacturing, media, education, health, robotics and biotechnology packs, and every one passes the build check', () => {
+    expect(sectorPacks.map((candidate) => candidate.id)).toEqual(['ux', 'bim', 'agriculture', 'science', 'finance', 'manufacturing', 'media', 'education', 'health', 'robotics', 'biotechnology']);
     expect(checkSectorPacks(sectorPackInputs, refs)).toEqual([]);
   });
 
   it('has at least one non-software sector with a real, hashed input', () => {
     const real = sectorPacks.filter((candidate) => Array.isArray(candidate.inputs) && !candidate.fieldIds.some((field) => ['software', 'ux', 'data'].includes(field)));
-    expect(real.map((candidate) => candidate.id)).toEqual(['bim', 'agriculture', 'science', 'finance', 'manufacturing', 'media', 'education', 'health']);
+    expect(real.map((candidate) => candidate.id)).toEqual(['bim', 'agriculture', 'science', 'finance', 'manufacturing', 'media', 'education', 'health', 'robotics', 'biotechnology']);
   });
 
   it('serves every input unchanged, at the hash the pack records', () => {
@@ -84,6 +84,9 @@ describe('sector packs', () => {
       expect(template.beltStages, candidate.id).toEqual(['practice', 'adapt', 'demonstrate']);
       // No qualified reviewer is available to the Dojo yet; a change here needs the written review as evidence.
       expect(candidate.professionalReview.reviewers.map((reviewer) => reviewer.state), candidate.id).toEqual(candidate.professionalReview.reviewers.map(() => 'none-available'));
+      // No learner has reported a run yet; a change here needs the de-identified report as evidence (#137).
+      expect(candidate.learnerRuns, candidate.id).toEqual({ completed: 0, partial: 0 });
+      expect(candidate.notVerified.some((item) => NO_LEARNER_RUN.test(typeof item === 'string' ? item : item.text)), candidate.id).toBe(true);
     }
     expect(packTemplate(sectorPacks.find((candidate) => candidate.id === 'science')!, refs.recipes).standards).toEqual([{ name: 'Guide to the expression of uncertainty in measurement (GUM)', version: 'JCGM 100:2008', kataIds: ['SCI-002', 'SCI-003', 'SCI-R01'] }]);
   });
@@ -177,14 +180,55 @@ describe('sector pack check failures', () => {
     expect(problemsWith(uncovered)).toMatch(/AGR-003 practises none of the pack procedures/);
   });
 
+  it('requires consent to publish a role-only review even when the evidence file exists', () => {
+    const changed = pack('science');
+    const evidence = '/examples/science-pathway/review.md';
+    const files = { fileExists: (path: string) => path === evidence || refs.fileExists(path) };
+    const reviewer = { role: 'Metrologist', scope: 'The budget.', state: 'reviewed' as const, evidence };
+    changed.professionalReview.reviewers = [reviewer];
+    expect(problemsWith(changed, files)).toContain('consent to publish');
+    changed.professionalReview.reviewers = [{ ...reviewer, publicationConsent: 'role-only' }];
+    expect(problemsWith(changed, files)).toBe('');
+    changed.professionalReview.reviewers = [{ ...reviewer, state: 'in-review', evidence: undefined, publicationConsent: 'role-only' }];
+    expect(problemsWith(changed)).toContain('only a reviewed state carries publication consent');
+  });
+
   it('requires a review state with evidence before a pack can say a qualified reviewer reviewed it', () => {
     const changed = pack('science');
     changed.professionalReview = { ...changed.professionalReview, reviewers: [{ role: 'Metrologist', scope: 'The budget.', state: 'reviewed' }] };
     expect(problemsWith(changed)).toMatch(/a reviewed state needs the evidence path of the written review/);
-    changed.professionalReview = { ...changed.professionalReview, reviewers: [{ role: 'Metrologist', scope: 'The budget.', state: 'reviewed', evidence: '/examples/science-pathway/review.md' }] };
+    changed.professionalReview = { ...changed.professionalReview, reviewers: [{ role: 'Metrologist', scope: 'The budget.', state: 'reviewed', publicationConsent: 'role-only', evidence: '/examples/science-pathway/review.md' }] };
     expect(problemsWith(changed)).toMatch(/review evidence \/examples\/science-pathway\/review.md does not exist/);
     changed.professionalReview = { ...changed.professionalReview, reviewers: [] };
     expect(problemsWith(changed)).toMatch(/professionalReview\.reviewers/);
+  });
+
+  it('keeps the learner-run record and the not-verified list in step', () => {
+    const silent = pack('science');
+    silent.notVerified = silent.notVerified.filter((item) => !NO_LEARNER_RUN.test(typeof item === 'string' ? item : item.text));
+    expect(problemsWith(silent)).toContain('with no learner run reported, notVerified must say no learner has run these katas yet');
+    const early = pack('science');
+    early.learnerRuns = { completed: 0, partial: 0, lastReportOn: '2026-12-18', evidence: '/examples/science-pathway/learner-runs.md', publicationConsent: 'de-identified' };
+    const problems = problemsWith(early, { fileExists: () => true });
+    expect(problems).toContain('a report date, evidence or consent needs at least one learner run');
+  });
+
+  it('requires a dated, consented, de-identified report before a pack can say a learner ran it', () => {
+    const evidence = '/examples/science-pathway/learner-runs.md';
+    const files = { fileExists: (path: string) => path === evidence || refs.fileExists(path) };
+    const ran = pack('science');
+    ran.learnerRuns = { completed: 1, partial: 0 };
+    const bare = problemsWith(ran, files);
+    expect(bare).toContain('a learner run needs the date of the last report');
+    expect(bare).toContain('a learner run needs the evidence path of the de-identified report');
+    expect(bare).toContain('a learner run needs consent to publish the de-identified report');
+    ran.learnerRuns = { completed: 1, partial: 2, lastReportOn: '2026-12-18', evidence, publicationConsent: 'de-identified' };
+    expect(problemsWith(ran, files)).toContain('notVerified still says no learner has run these katas');
+    ran.notVerified = ran.notVerified.filter((item) => !NO_LEARNER_RUN.test(typeof item === 'string' ? item : item.text));
+    expect(problemsWith(ran, files)).toBe('');
+    expect(problemsWith(ran)).toContain('learner-run evidence ' + evidence + ' does not exist');
+    ran.learnerRuns = { completed: -1, partial: 0 };
+    expect(problemsWith(ran)).toMatch(/learnerRuns.completed/);
   });
 
   it('requires a versioned standard and belt criteria at every stage across the pack katas', () => {

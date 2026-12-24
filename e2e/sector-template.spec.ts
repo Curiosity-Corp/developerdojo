@@ -12,6 +12,8 @@ test('every sector pathway shows its field template and where qualified review s
     ['/katas/media-pathway/', 'media', 'K-weighting', 'ITU-R BS.1770'],
     ['/katas/education-pathway/', 'education', 'Outcome mapping', 'WCAG 2.2'],
     ['/katas/health-pathway/', 'health', 'LMS parameters', 'CDC 2000 growth charts'],
+    ['/katas/robotics-pathway/', 'robotics', 'Screw axis', 'REP 103'],
+    ['/katas/biotechnology-pathway/', 'biotechnology', 'Serial dilution', 'ANSI/SLAS 4-2004'],
   ] as const) {
     await page.goto(route);
     const template = page.locator(`[data-sector-template="${id}"]`);
@@ -20,10 +22,13 @@ test('every sector pathway shows its field template and where qualified review s
     await expect(template.locator('[data-template="procedures"] li').first()).toBeVisible();
     await expect(template.locator('[data-template="standards"]')).toContainText(standard);
     await expect(template.locator('[data-template="belts"]')).toContainText('demonstrate criterion');
+    await expect(template.getByRole('link', { name: 'Offer to review or try a kata' })).toHaveAttribute('href', '/contact');
     const reviewers = template.locator('[data-template="review"] tbody tr');
     expect(await reviewers.count()).toBeGreaterThan(0);
     await expect(template.locator('[data-review-state]:not([data-review-state="none-available"])')).toHaveCount(0);
     await expect(reviewers.first()).toContainText('No qualified reviewer available yet');
+    await expect(template.locator('[data-template="learner-runs"]')).toHaveAttribute('data-learner-runs', '0');
+    await expect(template.locator('[data-template="learner-runs"]')).toContainText('No learner has reported a run of these katas yet.');
     for (const href of await template.locator('[data-template="procedures"] a').evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''))) {
       expect(href).toMatch(/^\/katas\/[a-z0-9-]+$/);
     }
@@ -34,7 +39,7 @@ test('the fields page keeps the sector plan apart from what is delivered', async
   await page.goto('/fields/');
   const plan = page.locator('[data-sector-plan]');
   await expect(plan.locator('tbody tr')).toHaveCount(10);
-  await expect(plan.locator('[data-coverage="sector-pathway"]')).toHaveCount(9);
+  await expect(plan.locator('[data-coverage="sector-pathway"]')).toHaveCount(10);
   await expect(plan.locator('[data-group="business-public-service"]').getByRole('link', { name: /Finance: from a loan’s terms/ })).toHaveAttribute('href', '/katas/finance-pathway');
   await expect(plan.locator('[data-group="business-public-service"]')).not.toContainText('In the plan only, no course yet');
   await expect(plan.locator('[data-group="science-engineering"]').getByRole('link', { name: /Science and research: from a published record/ })).toHaveAttribute('href', '/katas/science-pathway');
@@ -48,7 +53,8 @@ test('the fields page keeps the sector plan apart from what is delivered', async
   await expect(plan.locator('[data-group="health-life-sciences"]').getByRole('link', { name: /Health: from a growth reference table/ })).toHaveAttribute('href', '/katas/health-pathway');
   await expect(plan.locator('[data-group="health-life-sciences"]')).not.toContainText('Related track only, no sector pathway yet');
   await expect(plan.locator('[data-coverage="planned"]')).toHaveCount(0);
-  await expect(plan.locator('[data-group="robotics"]')).toContainText('Related track only, no sector pathway yet');
+  await expect(plan.locator('[data-group="robotics"]').getByRole('link', { name: /Robotics: from an open robot model/ })).toHaveAttribute('href', '/katas/robotics-pathway');
+  await expect(plan.locator('[data-group="robotics"]')).not.toContainText('Related track only, no sector pathway yet');
 });
 
 test('the sector plan reflows at 320 px without page scroll', async ({ browser }) => {

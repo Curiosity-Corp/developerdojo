@@ -1,0 +1,22 @@
+{
+  "note": "Written by the Developer Dojo for practice. Fictional: a dye in water on a simulated plate, three replicate rows and a blank column. Not an assay and not a method for a real lab.",
+  "plate": "inputs/corning-96-wellplate-360ul-flat.json",
+  "stock_uM": 1000,
+  "top_uM": 100,
+  "dilutionFactor": 2,
+  "points": 8,
+  "rows": [
+    "A",
+    "B",
+    "C"
+  ],
+  "startColumn": 1,
+  "blankColumn": 12,
+  "finalVolume_uL": 150,
+  "pipette": {
+    "min_uL": 20,
+    "max_uL": 200,
+    "note": "A single-channel range the Dojo chose for practice; not any product’s specification."
+  },
+  "aspirateHeightAboveBottom_mm": 1
+}

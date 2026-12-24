@@ -178,3 +178,32 @@ test('unknown route returns 404', async ({ request }) => {
   const response = await request.get('/definitely-not-a-page');
   expect(response.status()).toBe(404);
 });
+
+test('start Product discovery and complete its first knowledge check', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Start here', exact: true }).click();
+  const main = page.locator('main');
+  await main.locator('a[href="/library/tracks"]').first().click();
+  const track = '/library/tracks/product-discovery';
+  await main.locator(`a[href="${track}"]`).first().click();
+  await expect(main.locator('[data-tp-text]')).toHaveText(/^0 of \d+ lessons done\.$/);
+  await main.locator('.lesson-list a').first().click();
+  await expect(main.locator('h1')).toContainText('Frame the problem');
+  await main.locator(`a[href="${track}/02-talk-to-customers"]`).first().click();
+
+  const quiz = main.locator('[data-quiz]');
+  await quiz.locator('summary').first().click();
+  for (const name of [/^Tell me about the last time/, /^Five$/, /^That is a rehearsal/, /^Use a code such as C1/]) {
+    await quiz.getByRole('radio', { name }).check();
+  }
+  await expect(quiz.locator('[data-quiz-score]')).toHaveText('4 of 4 answered correctly. You have answered every question.');
+
+  // The quiz is practice. Only the explicit lesson completion persists on the device.
+  const done = main.getByRole('button', { name: 'I finished this lesson' });
+  await expect(done).toHaveAttribute('aria-pressed', 'false');
+  await done.click();
+  await expect(done).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(done).toHaveAttribute('aria-pressed', 'true');
+  await expect(quiz.locator('[data-quiz-score]')).toBeEmpty();
+});

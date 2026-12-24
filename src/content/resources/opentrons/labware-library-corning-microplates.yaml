@@ -1,0 +1,9 @@
+title: "Opentrons labware library: Corning 96 Well Plate 360 µL Flat and Corning 384 Well Plate 112 µL Flat (labware schema 2, version 5)"
+provider: "Opentrons"
+url: "https://github.com/Opentrons/opentrons/tree/84a9956efccae8783f1a49ec14873222956f3284/shared-data/labware/definitions/2"
+cost: "free"
+format: "docs"
+level: "intermediate"
+skills: [lab-automation]
+summary: "The open labware definitions Opentrons robots use to find each well: the plate's outside dimensions, every well's position, depth and shape, its total liquid volume and, in version 5, the inner geometry of the well. Published under the Apache-2.0 licence; the biotechnology pathway serves the two Corning plate definitions unchanged at the commit linked here, with the licence and notice."
+verifiedOn: 2026-11-29

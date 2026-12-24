@@ -77,7 +77,7 @@ stack:
   components:
     - part: runtime
       name: Python, standard library only
-      version: "3.12"
+      version: "3.15"
       permissions: Reads the files you give it and writes only the output folder you name
       cost: Free
     - part: tool
@@ -117,7 +117,7 @@ agents:
 setup:
   steps:
     - Download the pathway folder from /katas/manufacturing-pathway, or copy the script and the input into a new folder.
-    - Check that Python 3.12 or later runs with python3 --version.
+    - Check that Python 3.15 or later runs with python3 --version.
   auth: None. Nothing here needs an account.
   smokeTest:
     action: "Run: python3 -I tools/manufacturing_pathway.py . out"

@@ -1,0 +1,252 @@
+{
+  "source": "ANSI/SLAS 1-2004 (R2012), Microplates - Footprint Dimensions, and ANSI/SLAS 4-2004 (R2012), Microplates - Well Positions (SLAS, free to read; cited, not copied): every millimetre value printed with its inches, and the dimensions printed in the figures of ANSI/SLAS 4",
+  "passed": 35,
+  "failed": 0,
+  "checks": [
+    {
+      "source": "ANSI/SLAS 1, 4.1.1.1: footprint length",
+      "quantity": "127.76 mm in inches",
+      "printed": "5.0299",
+      "computed": "5.0299",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 1, 4.1.1.1: footprint width",
+      "quantity": "85.48 mm in inches",
+      "printed": "3.3654",
+      "computed": "3.3654",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 1, 4.1.1.1: measuring zone from the corners",
+      "quantity": "12.7 mm in inches",
+      "printed": "0.5000",
+      "computed": "0.5000",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 1, 4.1.1.1: tolerance near the corners",
+      "quantity": "0.25 mm in inches",
+      "printed": "0.0098",
+      "computed": "0.0098",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 1, 4.1.1.2: tolerance along the side",
+      "quantity": "0.5 mm in inches",
+      "printed": "0.0197",
+      "computed": "0.0197",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 1, 4.1.2.1: corner radius",
+      "quantity": "3.18 mm in inches",
+      "printed": "0.1252",
+      "computed": "0.1252",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 1, 4.1.2.1: corner radius tolerance",
+      "quantity": "1.6 mm in inches",
+      "printed": "0.0630",
+      "computed": "0.0630",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, 4.1.2.1: 96-well first column",
+      "quantity": "14.38 mm in inches",
+      "printed": "0.5661",
+      "computed": "0.5661",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, 4.1.3.1: 96-well first row",
+      "quantity": "11.24 mm in inches",
+      "printed": "0.4425",
+      "computed": "0.4425",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, 4.1.2.3: 96-well pitch",
+      "quantity": "9 mm in inches",
+      "printed": "0.3543",
+      "computed": "0.3543",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, 4.1.4.1: 96-well true-position zone",
+      "quantity": "0.70 mm in inches",
+      "printed": "0.0276",
+      "computed": "0.0276",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, 4.2.2.1: 384-well first column",
+      "quantity": "12.13 mm in inches",
+      "printed": "0.4776",
+      "computed": "0.4776",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, 4.2.3.1: 384-well first row",
+      "quantity": "8.99 mm in inches",
+      "printed": "0.3539",
+      "computed": "0.3539",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, 4.2.2.3: 384-well pitch",
+      "quantity": "4.5 mm in inches",
+      "printed": "0.1772",
+      "computed": "0.1772",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, 4.2.4.1: 384-well true-position zone",
+      "quantity": "0.70 mm in inches",
+      "printed": "0.0276",
+      "computed": "0.0276",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, 4.3.2.1: 1536-well first column",
+      "quantity": "11.005 mm in inches",
+      "printed": "0.4333",
+      "computed": "0.4333",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, 4.3.3.1: 1536-well first row",
+      "quantity": "7.865 mm in inches",
+      "printed": "0.3096",
+      "computed": "0.3096",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, 4.3.2.3: 1536-well pitch",
+      "quantity": "2.25 mm in inches",
+      "printed": "0.0886",
+      "computed": "0.0886",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, 4.3.4.1: 1536-well true-position zone",
+      "quantity": "0.50 mm in inches",
+      "printed": "0.0197",
+      "computed": "0.0197",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, Figure 1",
+      "quantity": "11 column pitches of 9 mm",
+      "printed": "99",
+      "computed": "99",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, Figure 1",
+      "quantity": "7 row pitches of 9 mm",
+      "printed": "63",
+      "computed": "63",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, Figure 2",
+      "quantity": "23 column pitches of 4.5 mm",
+      "printed": "103.5",
+      "computed": "103.5",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, Figure 2",
+      "quantity": "15 row pitches of 4.5 mm",
+      "printed": "67.5",
+      "computed": "67.5",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, Figures 1 and 2",
+      "quantity": "plate centre line from the left edge, half the length",
+      "printed": "63.88",
+      "computed": "63.88",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, Figures 1 and 2",
+      "quantity": "plate centre line from the top edge, half the width",
+      "printed": "42.74",
+      "computed": "42.74",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, Figure 1",
+      "quantity": "96 wells: centre line to the centre of column 6",
+      "printed": "4.5",
+      "computed": "4.5",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, Figure 1",
+      "quantity": "96 wells: centre line to the centre of row D",
+      "printed": "4.5",
+      "computed": "4.5",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, Figure 2",
+      "quantity": "384 wells: centre line to the centre of column 12",
+      "printed": "2.25",
+      "computed": "2.25",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, Figure 2",
+      "quantity": "384 wells: centre line to the centre of row H",
+      "printed": "2.25",
+      "computed": "2.25",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, Figure 1",
+      "quantity": "99 mm in inches",
+      "printed": "3.8976",
+      "computed": "3.8976",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, Figure 1",
+      "quantity": "63 mm in inches",
+      "printed": "2.4803",
+      "computed": "2.4803",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, Figure 2",
+      "quantity": "103.5 mm in inches",
+      "printed": "4.0748",
+      "computed": "4.0748",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, Figure 2",
+      "quantity": "67.5 mm in inches",
+      "printed": "2.6575",
+      "computed": "2.6575",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, Figures 1 and 2",
+      "quantity": "63.88 mm in inches",
+      "printed": "2.5150",
+      "computed": "2.5150",
+      "pass": true
+    },
+    {
+      "source": "ANSI/SLAS 4, Figures 1 and 2",
+      "quantity": "42.74 mm in inches",
+      "printed": "1.6827",
+      "computed": "1.6827",
+      "pass": true
+    }
+  ]
+}

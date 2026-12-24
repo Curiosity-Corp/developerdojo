@@ -1,6 +1,6 @@
 {
   "script": "tools/agri_pathway.py",
-  "python": "3.12",
+  "python": "3.15",
   "inputs": {
     "inputs/noaa-ghcnd-USW00093193-2023.csv": "abde499065220574370762a23f9acc7a60b76c0951a02da95b770bc003b3b9a7"
   },

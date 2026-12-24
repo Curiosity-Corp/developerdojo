@@ -1,7 +1,7 @@
 # Walk-through script: Product discovery (pilot)
 
 Track page: https://developerdojo.org/library/tracks/product-discovery/
-Status: script ready for review. Not recorded yet. See [Track walk-through videos](../track-videos.md).
+Status: script ready for review. Captions draft: [product-discovery.vtt](product-discovery.vtt) (estimated timings, re-time after recording). Not recorded yet. See [Track walk-through videos](../track-videos.md).
 
 ## Script (about 300 words)
 

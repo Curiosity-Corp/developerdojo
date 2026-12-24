@@ -9,7 +9,7 @@ is computed by `tools/science_pathway.py`. The site's CI reruns the script on ev
 | File | What it is | Terms |
 | --- | --- | --- |
 | `inputs/gistemp-v4-global-land-ocean.csv` | NASA GISS GISTEMP v4 global land-ocean temperature anomalies (GLB.Ts+dSST.csv), monthly, annual and seasonal means from 1880, exactly as NASA served it | US government work (see below) |
-| `tools/science_pathway.py` | The script: reference checks against the GUM, the record inspection, the uncertainty budget, the least-squares line and the Randori cards. Python 3.12 standard library only | MIT, Developer Dojo |
+| `tools/science_pathway.py` | The script: reference checks against the GUM, the record inspection, the uncertainty budget, the least-squares line and the Randori cards. Python 3.15 standard library only | MIT, Developer Dojo |
 | `tools/fetch_input.py` | Downloads a new copy of the record for a maintainer and prints its SHA-256. CI never runs it | MIT, Developer Dojo |
 | `generated/reference-checks.json` | The GUM's published worked-example values (Annex H.2 and H.3) and the script's values | MIT, Developer Dojo |
 | `generated/inspection.json` | Years, columns, unit, unavailable cells, ranges, the base period and the annual-against-monthly check | MIT, Developer Dojo |
@@ -58,9 +58,9 @@ is computed by `tools/science_pathway.py`. The site's CI reruns the script on ev
 
 ## Rerun the checks
 
-Python 3.12 (the CI image is `python:3.12-slim`); nothing to install:
+Python 3.15 (the CI image is `python:3.15-slim`); nothing to install:
 
-    python3.12 -I tools/science_pathway.py . my-output
+    python3.15 -I tools/science_pathway.py . my-output
     diff -r my-output generated
 
 Run it from this folder. The script removes and recreates the output folder you name, so give it a new one. It

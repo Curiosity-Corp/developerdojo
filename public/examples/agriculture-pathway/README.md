@@ -9,7 +9,7 @@ and fails if any file differs from the published copy, so these results are not 
 | File | What it is | Terms |
 | --- | --- | --- |
 | `inputs/noaa-ghcnd-USW00093193-2023.csv` | NOAA GHCN-Daily record for station USW00093193 (Fresno Yosemite International, California), 2023: TMAX, TMIN and PRCP in metric units with their attributes, exactly as NOAA's data service returned it | US government work (see below) |
-| `tools/agri_pathway.py` | The script: reference checks, inspection, ET0, the maize estimate and the Randori cards. Python 3.12 standard library only | MIT, Developer Dojo |
+| `tools/agri_pathway.py` | The script: reference checks, inspection, ET0, the maize estimate and the Randori cards. Python 3.15 standard library only | MIT, Developer Dojo |
 | `generated/reference-checks.json` | FAO's published worked-example values and the script's values | MIT, Developer Dojo |
 | `generated/inspection.json` | Station, dates, gaps, ranges and every flag per element | MIT, Developer Dojo |
 | `generated/et0-daily.csv` | Daily Ra, estimated Rs, Penman-Monteith ET0 and Hargreaves ET0 | MIT, Developer Dojo |
@@ -50,9 +50,9 @@ and fails if any file differs from the published copy, so these results are not 
 
 ## Rerun the checks
 
-Python 3.12 (the CI image is `python:3.12-slim`); nothing to install:
+Python 3.15 (the CI image is `python:3.15-slim`); nothing to install:
 
-    python3.12 -I tools/agri_pathway.py . my-output
+    python3.15 -I tools/agri_pathway.py . my-output
     diff -r my-output generated
 
 Run it from this folder. The script removes and recreates the output folder you name, so give it a new one. It

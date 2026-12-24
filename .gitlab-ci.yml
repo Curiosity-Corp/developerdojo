@@ -37,7 +37,7 @@ stages:
 default:
   # Playwright image (pinned to the @playwright/test version in package-lock.json) carries Node
   # and the browsers, so one image serves every job.
-  image: mcr.microsoft.com/playwright:v1.64.1-noble
+  image: mcr.microsoft.com/playwright:v1.66.1-noble
   interruptible: true
 
 variables:
@@ -102,7 +102,7 @@ build:
 # public/examples/bim-pathway/generated, so the results on /katas/bim-pathway are what CI computed.
 bim_pathway:
   stage: validate
-  image: python:3.12-slim
+  image: python:3.15-slim
   needs: []
   rules:
     - !reference [.skip-in-production-e2e, rules]
@@ -130,7 +130,9 @@ bim_pathway:
 # Blocking: the UX pathway (#91). Node's standard library only, so nothing to install. Reruns the flow script on the
 # published flow file and tokens: it redraws the sitemap, the one-canvas journey and every low-fidelity screen as
 # SVG, reruns the flow and contrast checks, and fails if a check fails or any output differs from
-# public/examples/ux-pathway/generated, so the files on /katas/ux-pathway are what CI computed.
+# public/examples/ux-pathway/generated, so the files on /katas/ux-pathway are what CI computed. It also refuses an
+# unseen Randori round that a worked round already answers, then runs the round's review tool on the reference answer
+# kept out of the site: the adapted flow must pass every script row, and the first sitemap must miss the card.
 ux_pathway:
   stage: validate
   needs: []
@@ -140,6 +142,8 @@ ux_pathway:
   script:
     - node public/examples/ux-pathway/tools/ux_pathway.mjs public/examples/ux-pathway ux-pathway-out
     - diff -r ux-pathway-out public/examples/ux-pathway/generated
+    - node public/examples/ux-pathway/tools/ux_review.mjs public/examples/ux-pathway tests/fixtures/ux-randori-unseen/adapted.json --first tests/fixtures/ux-randori-unseen/first.json --out ux-pathway-out/reference-review.md
+    - status=0; node public/examples/ux-pathway/tools/ux_review.mjs public/examples/ux-pathway tests/fixtures/ux-randori-unseen/first.json > /dev/null || status=$?; test "$status" -eq 1 || { echo "ux_review should mark the first sitemap not yet (exit 1), got $status"; exit 1; }
   artifacts:
     when: always
     paths:
@@ -148,7 +152,7 @@ ux_pathway:
 
 agriculture_pathway:
   stage: validate
-  image: python:3.12-slim
+  image: python:3.15-slim
   needs: []
   rules:
     - !reference [.skip-in-production-e2e, rules]
@@ -167,7 +171,7 @@ agriculture_pathway:
 # examples (Annex H.2, H.3) do not reproduce, then reruns the record checks; any difference from generated/ fails.
 science_pathway:
   stage: validate
-  image: python:3.12-slim
+  image: python:3.15-slim
   needs: []
   rules:
     - !reference [.skip-in-production-e2e, rules]
@@ -187,7 +191,7 @@ science_pathway:
 # Appendix J's worked examples do not reproduce, then reruns the schedule, tolerance and Randori; any difference fails.
 finance_pathway:
   stage: validate
-  image: python:3.12-slim
+  image: python:3.15-slim
   needs: []
   rules:
     - !reference [.skip-in-production-e2e, rules]
@@ -205,7 +209,7 @@ finance_pathway:
 
 manufacturing_pathway:
   stage: validate
-  image: python:3.12-slim
+  image: python:3.15-slim
   needs: []
   rules:
     - !reference [.skip-in-production-e2e, rules]
@@ -223,7 +227,7 @@ manufacturing_pathway:
 
 media_pathway:
   stage: validate
-  image: python:3.12-slim
+  image: python:3.15-slim
   needs: []
   rules:
     - !reference [.skip-in-production-e2e, rules]
@@ -241,7 +245,7 @@ media_pathway:
 
 education_pathway:
   stage: validate
-  image: python:3.12-slim
+  image: python:3.15-slim
   needs: []
   rules:
     - !reference [.skip-in-production-e2e, rules]
@@ -262,7 +266,7 @@ education_pathway:
 # the published files.
 health_pathway:
   stage: validate
-  image: python:3.12-slim
+  image: python:3.15-slim
   needs: []
   rules:
     - !reference [.skip-in-production-e2e, rules]
@@ -276,6 +280,45 @@ health_pathway:
     when: always
     paths:
       - health-pathway-out
+    expire_in: 30 days
+
+# Blocking: the robotics pathway (#93). Reproduces every value printed in the Modern Robotics code library's worked
+# examples and checks the UR5 description against Universal Robots' DH table, then computes the poses, joint solutions
+# and Randori cards, and fails if any output differs from the published files.
+robotics_pathway:
+  stage: validate
+  image: python:3.15-slim
+  needs: []
+  rules:
+    - !reference [.skip-in-production-e2e, rules]
+    - when: on_success
+  script:
+    # Standard library only: nothing to install. The UR5 file and its licence are committed and hash-pinned;
+    # tools/fetch_input.py is for maintainers and never runs here.
+    - python -I public/examples/robotics-pathway/tools/robotics_pathway.py public/examples/robotics-pathway robotics-pathway-out
+    - diff -r robotics-pathway-out public/examples/robotics-pathway/generated
+  artifacts:
+    when: always
+    paths:
+      - robotics-pathway-out
+    expire_in: 30 days
+
+biotechnology_pathway:
+  stage: validate
+  image: python:3.15-slim
+  needs: []
+  rules:
+    - !reference [.skip-in-production-e2e, rules]
+    - when: on_success
+  script:
+    # Standard library only: nothing to install. The two Opentrons labware definitions, their licence and notice are
+    # committed and hash-pinned; tools/fetch_input.py is for maintainers and never runs here.
+    - python -I public/examples/biotechnology-pathway/tools/lab_pathway.py public/examples/biotechnology-pathway biotechnology-pathway-out
+    - diff -r biotechnology-pathway-out public/examples/biotechnology-pathway/generated
+  artifacts:
+    when: always
+    paths:
+      - biotechnology-pathway-out
     expire_in: 30 days
 
 # Blocking: dist/ link check. Every internal href/src/srcset in the built pages must resolve.
@@ -423,16 +466,20 @@ e2e:production:
 # The demo preview (#132): the demo branch's built site is this project's GitLab Pages, which
 # FocusApiary/infrastructure serves at demo.developerdojo.org (sites/junior-branding-sites.yaml) behind
 # Pages access control and Ziti. master no longer deploys here: production is GitHub Pages.
+# It publishes dist itself. Never move dist to public: this checkout has Astro's source folder public/, so the
+# site would land in public/dist and the host would answer 404 while the job is green (#142).
 pages:
   stage: deploy
-  needs: [check, test, ux_pathway, bim_pathway, agriculture_pathway, science_pathway, finance_pathway, manufacturing_pathway, media_pathway, education_pathway, health_pathway, build, e2e, links]
+  needs: [check, test, ux_pathway, bim_pathway, agriculture_pathway, science_pathway, finance_pathway, manufacturing_pathway, media_pathway, education_pathway, health_pathway, robotics_pathway, biotechnology_pathway, build, e2e, links]
   interruptible: false
   script:
     - sha256sum -c search-index.sha256
-    - mv dist public
+    - test -f dist/index.html
+  pages:
+    publish: dist
   artifacts:
     paths:
-      - public
+      - dist
   environment:
     name: demo
     url: https://demo.developerdojo.org
@@ -447,7 +494,7 @@ pages:
 # token (no stored credential). FocusApiary/infrastructure serves it at dev.developerdojo.org.
 dev_pages:
   stage: deploy
-  needs: [check, test, ux_pathway, bim_pathway, agriculture_pathway, science_pathway, finance_pathway, manufacturing_pathway, media_pathway, education_pathway, health_pathway, build, e2e, links]
+  needs: [check, test, ux_pathway, bim_pathway, agriculture_pathway, science_pathway, finance_pathway, manufacturing_pathway, media_pathway, education_pathway, health_pathway, robotics_pathway, biotechnology_pathway, build, e2e, links]
   variables:
     UPSTREAM_REF: $CI_COMMIT_REF_NAME
     UPSTREAM_PIPELINE_ID: $CI_PIPELINE_ID
@@ -472,7 +519,7 @@ dev_pages:
 # event lists evaluated at build time) always reaches GitHub Pages.
 publish_github_pages:
   stage: deploy
-  needs: [check, test, ux_pathway, bim_pathway, agriculture_pathway, science_pathway, finance_pathway, manufacturing_pathway, media_pathway, education_pathway, health_pathway, build, e2e, links]
+  needs: [check, test, ux_pathway, bim_pathway, agriculture_pathway, science_pathway, finance_pathway, manufacturing_pathway, media_pathway, education_pathway, health_pathway, robotics_pathway, biotechnology_pathway, build, e2e, links]
   interruptible: false
   resource_group: github-pages-release
   variables:

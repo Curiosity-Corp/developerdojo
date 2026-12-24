@@ -1,0 +1,78 @@
+---
+/**
+ * The kata page of one phone field guide (issue #133): hero, how to read the labels, a short index and
+ * every kata in order. The page text comes from src/data/phone-field-guides.ts.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import FieldKata from './FieldKata.astro';
+import type { FieldGuide } from '../data/phone-field-guides';
+import { commandsOf, FIELD_GUIDES } from '../data/phone-field-guides';
+import { formatDate } from '../lib/labels';
+
+interface Props {
+  guide: FieldGuide;
+  description: string;
+  subtitle: string;
+}
+
+const { guide, description, subtitle } = Astro.props;
+const commands = commandsOf(guide);
+const verified = commands.filter((command) => command.verified).length;
+const preview = commands.filter((command) => command.channel === 'preview').length;
+const other = FIELD_GUIDES.find((entry) => entry.id !== guide.id);
+---
+
+<BaseLayout title={`${guide.title}: katas`} description={description}>
+  <PageHero
+    compact
+    eyebrow="The post-desktop developer · hands-on katas"
+    title={guide.title}
+    subtitle={subtitle}
+    ctas={[
+      { label: 'Start kata 1', href: `#${guide.katas[0]?.id ?? ''}`, icon: 'arrow-right' },
+      { label: 'Read the article', href: guide.article, variant: 'ghost' },
+    ]}
+  />
+
+  <section class="section outcome" aria-labelledby="labels-title">
+    <div class="container content">
+      <p class="kicker">Before you start</p>
+      <h2 id="labels-title">How to read the labels</h2>
+      <p>Every command on this page carries three labels: where you type it, its release channel and whether we have run it.</p>
+      <ul>
+        <li><strong>Stable</strong> means the tool ships it in a general release. <strong>Preview</strong> means beta, canary, alpha or research preview: names, flags and limits can change without notice.</li>
+        <li><strong>Not verified</strong> means nobody has yet recorded a run of this exact command on a dedicated test device. We change the label only when a run is written down.</li>
+      </ul>
+      <p data-verification-summary>{verified} of {commands.length} commands verified. {preview} are preview. Research snapshot: {formatDate(new Date(guide.snapshot))}. Versions move; check the tool's own documentation if a step fails.</p>
+      <p>Use a test phone and a practice repository that hold nothing personal. Never paste a password, a code or a key into a chat, an issue or a command line.</p>
+      <nav aria-label="Katas on this page">
+        <ol class="kata-index">
+          {guide.katas.map((kata) => <li><a href={`#${kata.id}`}>{kata.title}</a></li>)}
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container content">
+      {guide.katas.map((kata, index) => <FieldKata kata={kata} number={index + 1} />)}
+    </div>
+  </section>
+
+  <section class="section outcome">
+    <div class="container content">
+      <p class="kicker">Keep going</p>
+      <h2>Where this leads</h2>
+      <p>The katas train the moves. The article explains why they matter: you go deeper into the technology once, so that every later day can stay at the level of goals and outcomes.</p>
+      <p><a href={guide.article}>Read the article</a>{other && <> · <a href={other.kataPage}>Katas: {other.title}</a></>} · <a href="/katas/delegate-and-review">Lead a builder and reviewer</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .content { max-width: 72rem; }
+  .outcome { background: var(--paper-raised); }
+  .kicker { color: var(--rust-text); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .kata-index { columns: 2 16rem; }
+</style>

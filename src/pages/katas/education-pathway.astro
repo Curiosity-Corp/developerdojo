@@ -57,7 +57,7 @@ const outcomeLabel = (outcome: string) => outcome.charAt(0).toUpperCase() + outc
       <li><a href={`${EX}/inputs/act-rules/testcases.json`}>The W3C test case index</a> with the {referenceChecks.checks.length} approved test cases used, and <a href={`${EX}/inputs/language-subtag-registry.txt`}>the IANA Language Subtag Registry</a> (File-Date {referenceChecks.languageSubtagRegistry}).</li>
       <li><a href={`${GEN}/inspection.json`}>The page inspection</a>, <a href={`${GEN}/rules.json`}>the rule outcomes</a> and <a href={`${GEN}/report.json`}>the WCAG report</a> (JSON).</li>
       <li><a href={`${GEN}/summary.md`}>The result summary</a> (Markdown) and every result under <a href={`${GEN}/manifest.json`}>the manifest</a>, with the method and every input hash.</li>
-      <li><a href={`${EX}/tools/education_pathway.py`}>The pathway script</a> (Python 3.12, standard library only, MIT), so you can rerun every result yourself.</li>
+      <li><a href={`${EX}/tools/education_pathway.py`}>The pathway script</a> (Python {manifest.python}, standard library only, MIT), so you can rerun every result yourself.</li>
       <li><a href={`${EX}/README.md`}>README</a>: sources, terms, how to rerun the checks, and what they do not cover.</li>
     </ul>
   </div></section>
@@ -131,7 +131,7 @@ const outcomeLabel = (outcome: string) => outcome.charAt(0).toUpperCase() + outc
   <section class="section" aria-labelledby="tools-title"><div class="container narrow">
     <p class="eyebrow">04 / The tools and sources</p>
     <h2 id="tools-title">No packages, public sources</h2>
-    <p>The script uses only the Python 3.12 standard library, so it runs offline with nothing to install. Any browser opens the page, and any text editor shows its source. The Armory lists the stack recipe <a href="/armory/registry#recipe-python-standard-library">Python standard library</a>.</p>
+    <p>The script uses only the Python {manifest.python} standard library, so it runs offline with nothing to install. Any browser opens the page, and any text editor shows its source. The Armory lists the stack recipe <a href="/armory/registry#recipe-python-standard-library">Python standard library</a>.</p>
     <ul class="links">
       <li><a href={sources.wcag22}>Web Content Accessibility Guidelines (WCAG) 2.2</a>, W3C Recommendation, 12 December 2024: success criteria 1.4.4 Resize text, 2.4.2 Page Titled and 3.1.1 Language of Page.</li>
       <li><a href={sources.actRules}>W3C ACT Rules</a>: 2779a5 HTML page has non-empty title, b5c3f8 HTML page has lang attribute, bf051a HTML page lang attribute has valid language tag and b4f0c3 Meta viewport allows for zoom, with their outcome mapping, and <a href={sources.testcases}>their test cases</a>.</li>

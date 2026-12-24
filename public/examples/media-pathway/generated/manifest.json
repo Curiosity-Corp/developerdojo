@@ -1,6 +1,6 @@
 {
   "script": "tools/media_pathway.py",
-  "python": "3.12",
+  "python": "3.15",
   "inputs": {
     "inputs/artemis-ii-launch-pad-camera-site-4.wav": "18b1c6c1dae385f4f9e69b36377d41399ec50c50ce532dfbf1041962e838410d"
   },

@@ -15,7 +15,7 @@ is a clinical assessment, a diagnosis or medical advice.
 | `inputs/bmiagerev.csv` | CDC's BMI-for-age data file of the CDC 2000 growth charts, byte for byte | US government work, public domain (see below) |
 | `inputs/bmi-age-2022.csv` | CDC's data file of the 2022 Extended BMI-for-age growth charts, byte for byte | US government work, public domain (see below) |
 | `scenario/children.csv` | Six fictional children: sex, age in years and months, height and weight. Written by the Dojo | MIT, Developer Dojo |
-| `tools/health_pathway.py` | The script: reference checks against CDC's worked examples and both tables, the table inspection, the scores and the Randori cards. Python 3.12 standard library only | MIT, Developer Dojo |
+| `tools/health_pathway.py` | The script: reference checks against CDC's worked examples and both tables, the table inspection, the scores and the Randori cards. Python 3.15 standard library only | MIT, Developer Dojo |
 | `tools/fetch_input.py` | Downloads the two CDC files for a maintainer and prints their SHA-256. CI never runs it | MIT, Developer Dojo |
 | `generated/reference-checks.json` | The values CDC prints in its worked examples, the script's values, and the recomputation of every column of both tables | MIT, Developer Dojo |
 | `generated/inspection.json` | What the two tables hold, how age is listed, and where they differ (HLT-001) | MIT, Developer Dojo |
@@ -75,9 +75,9 @@ is a clinical assessment, a diagnosis or medical advice.
 
 ## Rerun the checks
 
-Python 3.12 (the CI image is `python:3.12-slim`); nothing to install:
+Python 3.15 (the CI image is `python:3.15-slim`); nothing to install:
 
-    python3.12 -I tools/health_pathway.py . my-output
+    python3.15 -I tools/health_pathway.py . my-output
     diff -r my-output generated
 
 Run it from this folder. The script removes and recreates the output folder you name, so give it a new one. It
