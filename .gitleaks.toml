@@ -1,0 +1,28 @@
+# Read by the secret_scan job (developerdojo#143). The default gitleaks rules, less the false positives below.
+# Each waiver names one file and the text that is not a secret. Never add one for a real secret: remove it and rotate.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Public CAPTCHA site key inside a saved Wikipedia page, pinned by hash as a lesson input. Review by 2027-06-30."
+condition = "AND"
+paths = ['''^public/examples/education-pathway/inputs/matrices\.html$''']
+regexTarget = "match"
+regexes = ['''aptchaSiteKey"''']
+
+[[rules.allowlists]]
+description = "SHA-256 checksum of a design-tokens file in a generated manifest, not a credential. Review by 2027-06-30."
+condition = "AND"
+paths = ['''^public/examples/ux-pathway/generated/manifest\.json$''']
+regexTarget = "match"
+regexes = ['''invoice-tokens\.json": ''']
+
+[[rules.allowlists]]
+description = "The public GitLab API address used as a fallback value. Review by 2027-06-30."
+condition = "AND"
+paths = ['''^scripts/production-e2e\.mjs$''']
+regexTarget = "line"
+regexes = ['''env\.CI_API_V4_URL \|\| 'https://git\.developerdojo\.org/api/v4';''']

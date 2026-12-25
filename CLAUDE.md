@@ -14,7 +14,8 @@ Owner: Curiosity Corp (cmd-curiosity). Fleet standards are not copied here: `~/.
 
 ## Pipeline
 
-- `.gitlab-ci.yml` does not include launch-sequence: `static-site.yml` was evaluated and rejected (header, line 15). Do not "fix" that.
+- `.gitlab-ci.yml` does not use a launch-sequence pipeline: `static-site.yml` was evaluated and rejected (header). Do not "fix" that. It includes two job templates only (#143).
+- security, supply-chain: `secret_scan` (gitleaks blocks, Semgrep reports; waivers in `.gitleaks.toml`) and `dependency_audit` (MEDIUM and above, dev packages too; exceptions with an end date in `.trivyignore`). The deploy jobs' `needs` do not list them: the MR pipeline is what blocks.
 - validate: `check`, `test`, and 11 `*_pathway` jobs that rerun `public/examples/<pathway>/tools/` and diff against `generated/`.
 - build: `build` asserts `dist/CNAME`, `dist/.nojekyll`, the published-name gate, and the search index.
 - e2e: `e2e`, `links`, `external_links`, `stale_resources`, `catalog_lifecycle`. `PRODUCTION_E2E=true` runs only `e2e:production`.
