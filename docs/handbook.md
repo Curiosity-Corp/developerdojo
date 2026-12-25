@@ -45,7 +45,7 @@ The source of truth is the GitLab project **Curiosity-Corp/developerdojo**, bran
 from there to the public in this order:
 
 1. **You change files** on a branch in GitLab (usually in the Web IDE) and open a **merge request** (MR).
-2. **GitLab CI runs the pipeline** on the MR: `check`, `test`, `build`, `links`, `e2e` (see
+2. **GitLab CI runs the pipeline** on the MR: `check`, `test`, `secret_scan`, `dependency_audit`, `build`, `links`, `e2e` (see
    [CONTRIBUTING.md](../CONTRIBUTING.md#reading-the-pipeline)). Green means the site builds, the links inside
    it work and it passes the accessibility scan. The pipeline is the gate: nothing is merged on red.
 3. **You press Merge** (the button may say **Add to merge train**). The project uses **merged results
@@ -318,7 +318,11 @@ Steps:
    Actions tab, they open the latest "Deploy static site to GitHub Pages" run and press **Re-run failed
    jobs** (it re-runs only the deploy, on the files already uploaded). When that run is green, press Retry
    on `publish_github_pages` in GitLab.
-7. **Red on a scheduled pipeline** is the weekly link check (section 6). It is not a broken site.
+   **Red on `secret_scan`:** a password or key is in the files. Take it out of your branch, and treat it as
+   leaked (section 12) even if the MR never merged.
+   **Red on `dependency_audit`:** a package the site is built with has a known flaw. Ask a developer to update
+   it. An exception needs a reason and an end date in `.trivyignore`.
+7. **Red on the weekly link check schedule** at `external_links` (section 6) is not a broken site.
 8. **Two jobs red at once, and fixing one breaks the other:** do not undo anything. Ask a developer to ship
    one combined fix in one MR.
 9. Once green, merge. After a `master` pipeline, confirm the page is live.

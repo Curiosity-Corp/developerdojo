@@ -1,5 +1,5 @@
 # developerdojo.org pipeline.
-#   Merge requests: check, test, build, e2e.
+#   Merge requests: check, test, secret scan, dependency audit, build, e2e.
 #   PRODUCTION_E2E=true (ship-window schedules, hand runs): e2e:production only, against the live site.
 #   master and the nightly schedule (02:00 UTC, so date-filtered event lists stay current):
 #                   the same gates, then the publish of the BUILT site (dist, with CNAME + .nojekyll)
@@ -28,8 +28,19 @@ workflow:
     # (api), with PRODUCTION_E2E=true.
     - if: '$CI_PIPELINE_SOURCE =~ /^(web|api)$/ && $PRODUCTION_E2E == "true"'
 
+# Secret scan and dependency audit (#143): the shared launch-sequence jobs, made blocking below (secret_scan,
+# dependency_audit). Pinned to a release tag.
+include:
+  - project: DroidOpsInc/launch-sequence
+    ref: v0.18.0
+    file:
+      - /jobs/sast.yml
+      - /jobs/dependency-scan.yml
+
 stages:
   - validate
+  - security
+  - supply-chain
   - build
   - e2e
   - deploy
@@ -96,6 +107,33 @@ build:
       - dist
       - search-index.sha256
     expire_in: 7 days
+
+# Blocking: secrets in the checked-out tree (#143). gitleaks fails the job on any finding; Semgrep runs in the same
+# job and only reports. An accepted finding goes in .gitleaks.toml with its reason and end date. The rules replace
+# the template's so it also runs on the preview branches and never in a production e2e pipeline.
+secret_scan:
+  extends: .sast:scan
+  needs: []
+  rules:
+    - !reference [.skip-in-production-e2e, rules]
+    - when: on_success
+  variables:
+    IMAGE_REGISTRY: harbor.focuscell.org
+    GITLEAKS_STRICT: "true"
+
+# Blocking: known flaws in the locked packages (#143), MEDIUM and above, dev packages included because they run
+# during the build that publishes the site. An exception goes in .trivyignore with its reason and an end date
+# (`<CVE> exp:YYYY-MM-DD`).
+dependency_audit:
+  extends: .dependency:scan
+  needs: []
+  rules:
+    - !reference [.skip-in-production-e2e, rules]
+    - when: on_success
+  variables:
+    IMAGE_REGISTRY: harbor.focuscell.org
+    DEP_SCAN_SEVERITY: MEDIUM
+    TRIVY_INCLUDE_DEV_DEPS: "true"
 
 # Blocking: the BIM pathway (#92). Installs the pinned IfcOpenShell and IfcTester by hash, reruns the edit and
 # every check on the published IFC and IDS files, and fails if any output differs from
