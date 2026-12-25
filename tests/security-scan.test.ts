@@ -47,6 +47,20 @@ describe('security scans in CI', () => {
     expect(job('secret_scan').variables).toMatchObject({ GITLEAKS_STRICT: 'true' });
   });
 
+  it('keeps the default secret rules and ties every waiver to one file, a match, a reason and an end date', () => {
+    const toml = readFileSync('.gitleaks.toml', 'utf8');
+    expect(toml).toMatch(/^\[extend\]\nuseDefault = true$/m);
+    expect(toml, 'no global allowlist').not.toMatch(/^\[\[?allowlists?\]\]?$/m);
+    const waivers = toml.split('[[rules.allowlists]]').slice(1);
+    expect(waivers.length).toBeGreaterThan(0);
+    for (const waiver of waivers) {
+      expect(waiver).toMatch(/^description = ".+Review by \d{4}-\d{2}-\d{2}\."$/m);
+      expect(waiver).toMatch(/^condition = "AND"$/m);
+      expect(waiver).toMatch(/^paths = \['''\^[^*,]+\$'''\]$/m);
+      expect(waiver).toMatch(/^regexes = \['''.+'''\]$/m);
+    }
+  });
+
   it('fails on a medium or worse flaw in runtime and build packages', () => {
     expect(job('dependency_audit').variables).toMatchObject({ DEP_SCAN_SEVERITY: 'MEDIUM', TRIVY_INCLUDE_DEV_DEPS: 'true' });
   });
