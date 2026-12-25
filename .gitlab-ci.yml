@@ -466,16 +466,20 @@ e2e:production:
 # The demo preview (#132): the demo branch's built site is this project's GitLab Pages, which
 # FocusApiary/infrastructure serves at demo.developerdojo.org (sites/junior-branding-sites.yaml) behind
 # Pages access control and Ziti. master no longer deploys here: production is GitHub Pages.
+# It publishes dist itself. Never move dist to public: this checkout has Astro's source folder public/, so the
+# site would land in public/dist and the host would answer 404 while the job is green (#142).
 pages:
   stage: deploy
   needs: [check, test, ux_pathway, bim_pathway, agriculture_pathway, science_pathway, finance_pathway, manufacturing_pathway, media_pathway, education_pathway, health_pathway, robotics_pathway, biotechnology_pathway, build, e2e, links]
   interruptible: false
   script:
     - sha256sum -c search-index.sha256
-    - mv dist public
+    - test -f dist/index.html
+  pages:
+    publish: dist
   artifacts:
     paths:
-      - public
+      - dist
   environment:
     name: demo
     url: https://demo.developerdojo.org
