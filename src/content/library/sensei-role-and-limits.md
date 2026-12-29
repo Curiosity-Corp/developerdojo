@@ -15,7 +15,7 @@ resources:
 prerequisites:
   - the-2030-product-development-manager
   - product-package-rubric
-updated: 2026-11-03
+updated: 2026-12-29
 ---
 
 ## Why this matters
@@ -53,7 +53,7 @@ This handbook is for a new Sensei. It is seven short pages. If you read them in 
 | **Promise or discuss rewards.** Rewards for tiers are being finalised. Nothing is promised until they are announced. | "The Sensei page shows points and tiers. Rewards are not decided yet." |
 | **Write the learner's epics or roadmap.** People write epics and roadmaps ([Rule 1](/library/people-write-epics)). | "Tell me the problem in your own words, and I will tell you where it is unclear." |
 | **Do the learner's work with an agent and hand it back.** | "Show me your brief. What did the agent do, and how did you check it?" |
-| **Say the Dojo is accredited.** It is not. CRC's 501(c)(3) application is pending. | "The Dojo is a free training academy. It has no outside accreditation." |
+| **Say the Dojo is accredited.** It is not. CRC has not applied for and does not have federal tax exemption. | "The Dojo is a free training academy. It has no outside accreditation." |
 | **Share a learner's work, scores or story** without the learner's clear yes. | See [page 5](/library/sensei-privacy-and-conduct). |
 | **Give visa, work permit or immigration advice.** | "I cannot advise on that. Please ask a qualified professional." |
 
@@ -101,7 +101,7 @@ Take the TrailMug example (reusable cups for cafes; an example product, not a re
 ## Checklist
 
 - [ ] I can say what a Sensei does and never does.
-- [ ] I know the CRC and accreditation wording: the Dojo is not accredited, and CRC's 501(c)(3) application is pending.
+- [ ] I know the CRC and accreditation wording: the Dojo is not accredited, and CRC has not applied for and does not have federal tax exemption.
 - [ ] I will not promise jobs, pay, certificates or rewards.
 - [ ] I read the Product Package rubric and the weekly checklist.
 - [ ] I know the four questions and the four rungs of the ladder.

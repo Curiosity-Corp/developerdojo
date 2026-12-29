@@ -121,7 +121,7 @@ test.describe('footer pages', () => {
     await expect(page.locator('h1')).toContainText('About CRC');
     await expect(page.getByText('education nonprofit').first()).toBeVisible();
     await expect(page.getByText('The orchestrator is the developer.')).toBeVisible();
-    await expect(page.getByText('That application is pending.')).toBeVisible();
+    await expect(page.getByText('It has not applied for and does not have federal tax exemption.')).toBeVisible();
     await expect(page.locator('main')).not.toContainText('foundation stub');
     await noOverflow(page);
   });

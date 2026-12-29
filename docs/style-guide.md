@@ -131,8 +131,8 @@ These are not optional. The site is public.
 - No made-up events, dates, viewer counts, testimonials, statistics or people. If you do not have a real
   source, leave the number out.
 - No real staff or real learners' names or photos. Use placeholder people.
-- CRC's 501(c)(3) application is **pending**. Never write that CRC is approved, tax-exempt or that donations are
-  deductible. Never claim accreditation.
+- CRC has not applied for and does not have federal tax exemption. Gifts are not tax-deductible as gifts to a 501(c)(3).
+  Never write that CRC has applied, is approved or tax-exempt, or that donations are deductible. Never claim accreditation.
 - Sensei rewards: show points and tiers; say rewards are being finalised. No dollar amounts, no "cash" promises.
 - No internal hostnames, internal repository paths, service accounts, cluster details, tool configurations or
   secrets. If you are not sure whether something is internal, leave it out and ask a Maintainer.
@@ -191,6 +191,6 @@ when one breaks. Fix those in a small MR: new `url` and new `verifiedOn`, or rem
 - [ ] No `#` heading in the body; the first heading is `##`.
 - [ ] 3 to 8 verified resources, each opened today.
 - [ ] TrailMug used consistently, with no real-looking numbers.
-- [ ] No invented people, dates, statistics, prices or promises. CRC status stated as pending where mentioned.
+- [ ] No invented people, dates, statistics, prices or promises. CRC tax status stated as not applied for where mentioned.
 - [ ] No internal names. Disclosed that AI helped, where relevant.
 - [ ] The MR description says what changed and ends with `Closes #N` if it finishes an issue.
