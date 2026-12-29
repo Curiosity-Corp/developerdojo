@@ -18,7 +18,7 @@ Owner: Curiosity Corp (cmd-curiosity). Fleet standards are not copied here: `~/.
 - security, supply-chain: `secret_scan` (gitleaks blocks, Semgrep reports; waivers in `.gitleaks.toml`) and `dependency_audit` (MEDIUM and above, dev packages too; exceptions with an end date in `.trivyignore`). `publish_github_pages` waits for both; the preview jobs (`pages`, `dev_pages`) do not.
 - validate: `check`, `test`, and 11 `*_pathway` jobs that rerun `public/examples/<pathway>/tools/` and diff against `generated/`.
 - build: `build` asserts `dist/CNAME`, `dist/.nojekyll`, the published-name gate, and the search index.
-- e2e: `e2e`, `links`, `external_links`, `stale_resources`, `catalog_lifecycle`. `PRODUCTION_E2E=true` runs only `e2e:production`.
+- e2e: `e2e`, `links`, `external_links`, `stale_resources`, `catalog_lifecycle`. `PRODUCTION_E2E=true` runs only `e2e:production`, which also runs after each `publish_github_pages`.
 - deploy: `pages` (protected `demo` → demo.developerdojo.org); `dev_pages` (protected `dev` → project `Curiosity-Corp/developerdojo-dev` → dev.developerdojo.org); `publish_github_pages` (master and the 02:00 UTC nightly → GitHub gh-pages → developerdojo.org).
 - The gh-pages workflow is `.gitlab/ci/gh-pages-workflow.yml`, written out by the publish script. Edit it here, never on gh-pages.
 
