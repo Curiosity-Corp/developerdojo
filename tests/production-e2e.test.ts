@@ -3,10 +3,11 @@ import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 
 // The customer view (hypervoid/admiral#123): every publish is followed by the read-only suite on the live site.
-const ci = parse(readFileSync('.gitlab-ci.yml', 'utf8'), { logLevel: 'error' }) as Record<
-  string,
-  { stage: string; needs: unknown; rules: { if?: string }[]; allow_failure?: boolean }
->;
+type Job = { stage: string; needs: unknown; rules: { if?: string }[]; allow_failure?: boolean };
+const ci = parse(readFileSync('.gitlab-ci.yml', 'utf8'), { logLevel: 'error' }) as {
+  'e2e:production': Job;
+  publish_github_pages: Job;
+};
 
 describe('production e2e in CI', () => {
   const live = ci['e2e:production'];
