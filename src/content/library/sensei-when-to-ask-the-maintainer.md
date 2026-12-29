@@ -13,7 +13,7 @@ resources:
   - gitlab/handbook-building-trust
 prerequisites:
   - sensei-role-and-limits
-updated: 2026-11-03
+updated: 2026-12-29
 ---
 
 ## Why this matters
@@ -58,7 +58,7 @@ Send these at once. If you can use a phone or a call, do. Use the route you were
 3. **A learner asks for a certificate, a job reference or a promise.** You cannot give these. Tell the learner, then tell the Maintainer so the answer is the same for everyone.
 4. **You have a conflict of interest.** For example, you are related to the learner, work with them, or have a business with them. Say so, and ask for a different reviewer.
 5. **The rubric or checklist is unclear,** or two pages say different things.
-6. **A learner asks about money, tax, accreditation or CRC's status.** The answer is: the Dojo is free, it has no outside accreditation, and CRC's 501(c)(3) application is pending. Send anything more to the Maintainer.
+6. **A learner asks about money, tax, accreditation or CRC's status.** The answer is: the Dojo is free, it has no outside accreditation, and CRC has not applied for and does not have federal tax exemption. Send anything more to the Maintainer.
 7. **You cannot run a booked session.** Say as early as you can, so the learner is not left waiting.
 
 ### Ask when you have a moment

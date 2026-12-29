@@ -35,7 +35,7 @@ change goes through a merge request.
 
 Facts that must stay true in every sentence we publish:
 
-- CRC's 501(c)(3) application is **pending**. Never write "approved", "tax-exempt" or "accredited".
+- CRC has not applied for and does not have federal tax exemption. Never write that it has applied, or is "approved", "tax-exempt" or "accredited".
 - No made-up people, events, dates, numbers, testimonials or courses.
 - No money promises. Sensei rewards show points and tiers only; "rewards are being finalised".
 
@@ -395,7 +395,7 @@ Not on the site, not in an issue that could be copied to the site, not in a less
   orchestration lessons teach the **shape and philosophy**, not the internals.
 - Money: no dollar amounts or cash promises for Sensei rewards; no promise of jobs, pay or certificates.
   The wording rules for certificates are in [docs/certificates.md](certificates.md#2-wording-rules).
-- Claims about CRC: never "approved", "tax-exempt" or "accredited" (the 501(c)(3) application is pending).
+- Claims about CRC: never "approved", "tax-exempt" or "accredited" (CRC has not applied for and does not have federal tax exemption).
 - Made-up things: events, dates, viewer counts, testimonials, statistics, courses, course durations, prices.
   If you cannot open it, do not write it.
 - Pictures, text or video you do not have the right to use.

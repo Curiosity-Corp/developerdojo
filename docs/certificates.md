@@ -21,7 +21,7 @@ a written standard.** There are three ranks: Developer, Master Developer and Sen
 on the public [Certificates page](https://developerdojo.org/certificates).
 
 A certificate is the Dojo's own. It is **not** an accredited qualification, a degree, a licence or a promise of
-anything. CRC's 501(c)(3) application is **pending**. The proof that a certificate is real is one thing only: it
+anything. CRC has not applied for and does not have federal tax exemption. The proof that a certificate is real is one thing only: it
 appears in the public list on the Certificates page. A document, a picture or a message without a matching entry in
 that list is unverified.
 
@@ -33,7 +33,7 @@ text a learner is given about their certificate.
 | Never write | Why | Write instead |
 | --- | --- | --- |
 | "accredited", "accreditation", "recognised by [a body]" | The Dojo has no outside accreditation. | "The Dojo's own certificate." "The Dojo has no outside accreditation." |
-| "tax-exempt", "tax-deductible", "approved as a charity" | CRC's 501(c)(3) application is pending. | "CRC's 501(c)(3) application is pending." Say it only when asked, and say no more. |
+| "tax-exempt", "tax-deductible", "approved as a charity" | CRC has not applied for and does not have federal tax exemption. | "CRC has not applied for and does not have federal tax exemption." Say it only when asked, and say no more. |
 | A job, pay, hiring or career promise ("you will get hired", "employers value this") | We cannot know what an employer does. | "A certificate shows the work you did and that people checked it." |
 | "guaranteed", "you will pass", "a certificate is assured" | A Sensei review is one input. The Dojo team decides. | "I can tell you what I saw in the work." |
 | "official", "licensed", "degree", "diploma", "qualification" | These words suggest an outside authority. | "certificate" |

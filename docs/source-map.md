@@ -32,7 +32,7 @@ These apply everywhere. The details are in [handbook section 11](handbook.md#11-
 - Agent instruction files (`AGENTS.md`, `CLAUDE.md`) and tool configuration files: they describe how we run our
   own agents. Teach the shape of the idea, not the file.
 - Client details, cloud accounts, cost figures and organisation charts of any real company.
-- Any claim that CRC or a program is accredited, approved or tax-exempt. All such work is pending.
+- Any claim that CRC or a program is accredited, approved or tax-exempt, or has applied for exemption.
 
 ## Repositories with real material
 
