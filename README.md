@@ -60,7 +60,7 @@ nightly schedule (02:00 UTC), which re-runs `master` so that date-filtered event
   - `catalog_a11y_profile`: a manual diagnostic for #113; it never replaces `e2e`.
   - `event_initialization_profile`: a manual diagnostic on MRs and `master`
     ([docs/ci-event-initialization.md](docs/ci-event-initialization.md)).
-- **Production e2e:** `e2e:production` runs alone when `PRODUCTION_E2E=true` (see below).
+- **Production e2e:** `e2e:production` runs after each publish on `master`, and alone when `PRODUCTION_E2E=true` (see below).
 
 ## Layout
 
@@ -148,8 +148,8 @@ things mislead a check from a fleet machine:
 
 Job `e2e:production` (hypervoid/admiral#123) runs the read-only production subset of the Playwright suite against https://developerdojo.org at desktop and mobile width. The subset is `PRODUCTION_SPECS` in `playwright.config.ts`: routes, navigation, menus, and the landing page with its images and console. Setting `E2E_BASE_URL` points the suite at that URL and turns off the local server.
 
-- Three pipeline schedules on master set `PRODUCTION_E2E=true` at 08:10, 14:10 and 20:10 UTC, after the 07:00, 13:00 and 19:00 ship windows. `bash scripts/ensure-production-e2e-schedules.sh` creates or updates them, and is safe to re-run. A production e2e pipeline runs that job and nothing else: no build, no publish. For a hand run, use **Run pipeline** on any branch with `PRODUCTION_E2E=true`.
-- `scripts/production-e2e.mjs` first checks that the pod resolves the site to a public address, not the Ziti ingress described above. It then runs the suite and writes `production-e2e/note.md` with pass or fail and the full-page landing screenshot. When the masked CI variable `CURIOSITY_OVERVIEW_NOTE_TOKEN` is set (Azure Key Vault `omlab-secrets`: `curiosity-overview-note-token`), it also posts that note on Curiosity-Corp/overview#6. A red result is the unit's first job.
+- It runs in every `master` pipeline after `publish_github_pages`, which ends only when the live site serves the new build. For a hand run, use **Run pipeline** on any branch with `PRODUCTION_E2E=true`: that pipeline runs this job and nothing else.
+- `scripts/production-e2e.mjs` first checks that the pod resolves the site to a public address, not the Ziti ingress described above. It then runs the suite and writes `production-e2e/note.md` with pass or fail and the full-page landing screenshot. The hourly MASTER walk (hypervoid/admiral) reads the job, posts the result on Curiosity-Corp/overview#9 and files a red run as the unit's first job.
 
 ## License
 

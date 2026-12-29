@@ -1,9 +1,9 @@
 # developerdojo.org pipeline.
 #   Merge requests: check, test, secret scan, dependency audit, build, e2e.
-#   PRODUCTION_E2E=true (ship-window schedules, hand runs): e2e:production only, against the live site.
+#   PRODUCTION_E2E=true (hand runs): e2e:production only, against the live site.
 #   master and the nightly schedule (02:00 UTC, so date-filtered event lists stay current):
 #                   the same gates, then the publish of the BUILT site (dist, with CNAME + .nojekyll)
-#                   to GitHub Curiosity-Corp/developerdojo gh-pages.
+#                   to GitHub Curiosity-Corp/developerdojo gh-pages, then e2e:production against the live site.
 #   demo and dev (#132, docs/decisions/0002-demo-and-dev-preview-branches.md): the same gates, then
 #                   demo -> this project's GitLab Pages, served at demo.developerdojo.org;
 #                   dev  -> the Pages of the pages-only project Curiosity-Corp/developerdojo-dev,
@@ -55,7 +55,7 @@ variables:
   npm_config_cache: "$CI_PROJECT_DIR/.npm"
   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
 
-# A production e2e pipeline (PRODUCTION_E2E=true: the ship-window schedules, or a hand run) runs
+# A production e2e pipeline (PRODUCTION_E2E=true: a hand run) runs
 # e2e:production and nothing else: no build, no Pages, no publish. Every other job starts its rules here.
 .skip-in-production-e2e:
   rules:
@@ -474,20 +474,23 @@ e2e:report:
     expire_in: 7 days
 
 # Production e2e (hypervoid/admiral#123): the read-only production subset of the suite (playwright.config.ts
-# PRODUCTION_SPECS) against https://developerdojo.org at desktop and mobile width, after each ship window.
-# Pipeline schedules on master set PRODUCTION_E2E=true at 08:10, 14:10 and 20:10 UTC (the 07:00, 13:00 and
-# 19:00 windows plus 70 minutes; scripts/ensure-production-e2e-schedules.sh keeps them). A hand run is
-# "Run pipeline" on any branch with PRODUCTION_E2E=true. scripts/production-e2e.mjs checks that the pod
-# reaches the public site (not the Ziti ingress), runs the suite, and posts pass or fail with the landing
-# page screenshot on Curiosity-Corp/overview#6 when the masked CI variable CURIOSITY_OVERVIEW_NOTE_TOKEN is
-# set (Azure Key Vault omlab-secrets: curiosity-overview-note-token). The note and report are artifacts.
+# PRODUCTION_SPECS) against https://developerdojo.org at desktop and mobile width, after each publish:
+# publish_github_pages ends only when the live site serves this pipeline's build. A hand run is "Run pipeline"
+# on any branch with PRODUCTION_E2E=true. scripts/production-e2e.mjs checks that the pod reaches the public site
+# (not the Ziti ingress) and runs the suite; the landing page screenshots and the report are artifacts.
+# The hourly MASTER walk (hypervoid/admiral) reads this job, posts the result on Curiosity-Corp/overview#9 and
+# files a red run as the unit's first job.
 e2e:production:
   extends: .node
-  stage: e2e
-  needs: []
+  stage: deploy
+  needs:
+    - job: publish_github_pages
+      optional: true
+      artifacts: false
   interruptible: false
   rules:
     - if: '$PRODUCTION_E2E == "true"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true"'
   variables:
     E2E_BASE_URL: https://developerdojo.org
     PRODUCTION_E2E_SITE: developerdojo.org
