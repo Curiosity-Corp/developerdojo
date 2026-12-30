@@ -226,7 +226,7 @@
 <p><strong>Verify:</strong> each limit by trying to break it; the agent’s claims against scanner output and tests; that logs name the agent identity; that no check was loosened.</p>
 <p><strong>Never delegate:</strong> widening an agent’s permissions, changing protected branch settings, accepting a security risk, or approving a production change.</p>
 <p><strong>Prompt to draft limits:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Here is the task we want an agent to do and the systems it will touch. Draft a limits</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Here is the task we want an agent to do and the systems it will touch. Draft a limits</span></span>
 <span class="line"><span>table: what it may read, what it may write, what it may run, what needs a person, and</span></span>
 <span class="line"><span>what is forbidden. For each limit, say how it would be enforced in the platform</span></span>
 <span class="line"><span>(protected branch, approval rule, code owner, hook, token scope, network rule) and</span></span>
@@ -234,7 +234,7 @@
 <span class="line"><span>be a request in a prompt, because those are the weak ones.</span></span>
 <span class="line"><span>&lt;paste task and systems&gt;</span></span></code></pre>
 <p><strong>Prompt for a security review in a fresh session:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>You did not write this change. Review it for security weaknesses: access control,</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>You did not write this change. Review it for security weaknesses: access control,</span></span>
 <span class="line"><span>injection, secrets, dependencies, and anything that expands what an agent could do.</span></span>
 <span class="line"><span>Cite file and line. State which tools or checks you ran and their output. State what</span></span>
 <span class="line"><span>you did not check. Do not say "secure"; say what you found and what you could not</span></span>

@@ -118,91 +118,91 @@
 </ol>
 <h2 id="4-worked-example-trailmug">4. Worked example: TrailMug</h2>
 <p>TrailMug has three Node products. Maya’s shared pipeline lives in its own project, owned by <code>cmd-ops</code>. Here is the whole file:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#8B949E"># One pipeline for every TrailMug product. Products include it; they do not copy it.</span></span>
-<span class="line"><span style="color:#7EE787">workflow</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">if</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">$CI_PIPELINE_SOURCE == "merge_request_event"</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">if</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">$CI_COMMIT_BRANCH &amp;&amp; $CI_OPEN_MERGE_REQUESTS</span></span>
-<span class="line"><span style="color:#7EE787">      when</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">never</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">if</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#9198A1"># One pipeline for every TrailMug product. Products include it; they do not copy it.</span></span>
+<span class="line"><span style="color:#7EE787">workflow</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#7EE787">if</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">$CI_PIPELINE_SOURCE == "merge_request_event"</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#7EE787">if</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">$CI_COMMIT_BRANCH &amp;&amp; $CI_OPEN_MERGE_REQUESTS</span></span>
+<span class="line"><span style="color:#7EE787">      when</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">never</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#7EE787">if</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#7EE787">stages</span><span style="color:#E6EDF3">: [</span><span style="color:#A5D6FF">preflight</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">source-security</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">supply-chain</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">build</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">policy</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">release</span><span style="color:#E6EDF3">]</span></span>
+<span class="line"><span style="color:#7EE787">stages</span><span style="color:#F0F6FC">: [</span><span style="color:#A5D6FF">preflight</span><span style="color:#F0F6FC">, </span><span style="color:#A5D6FF">source-security</span><span style="color:#F0F6FC">, </span><span style="color:#A5D6FF">supply-chain</span><span style="color:#F0F6FC">, </span><span style="color:#A5D6FF">build</span><span style="color:#F0F6FC">, </span><span style="color:#A5D6FF">policy</span><span style="color:#F0F6FC">, </span><span style="color:#A5D6FF">release</span><span style="color:#F0F6FC">]</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#7EE787">default</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  image</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">node:24-alpine</span></span>
-<span class="line"><span style="color:#7EE787">  interruptible</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#7EE787">default</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  image</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">node:24-alpine</span></span>
+<span class="line"><span style="color:#7EE787">  interruptible</span><span style="color:#F0F6FC">: </span><span style="color:#79C0FF">true</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#7EE787">include</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">template</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Jobs/SAST.gitlab-ci.yml</span></span>
-<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">template</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Jobs/Secret-Detection.gitlab-ci.yml</span></span>
+<span class="line"><span style="color:#7EE787">include</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">  - </span><span style="color:#7EE787">template</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">Jobs/SAST.gitlab-ci.yml</span></span>
+<span class="line"><span style="color:#F0F6FC">  - </span><span style="color:#7EE787">template</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">Jobs/Secret-Detection.gitlab-ci.yml</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#8B949E"># Gate 1, source assurance: does the code do what it should, and is it clean?</span></span>
-<span class="line"><span style="color:#7EE787">test</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">preflight</span></span>
-<span class="line"><span style="color:#7EE787">  script</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">npm ci</span><span style="color:#8B949E">            # fails if package-lock.json and package.json disagree</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">npm test</span></span>
+<span class="line"><span style="color:#9198A1"># Gate 1, source assurance: does the code do what it should, and is it clean?</span></span>
+<span class="line"><span style="color:#7EE787">test</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">preflight</span></span>
+<span class="line"><span style="color:#7EE787">  script</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">npm ci</span><span style="color:#9198A1">            # fails if package-lock.json and package.json disagree</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">npm test</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#7EE787">sast</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">source-security</span></span>
+<span class="line"><span style="color:#7EE787">sast</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">source-security</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#7EE787">secret_detection</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">source-security</span></span>
+<span class="line"><span style="color:#7EE787">secret_detection</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">source-security</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#8B949E"># Gate 2, supply chain: free substitute for dependency scanning, which needs a higher plan.</span></span>
-<span class="line"><span style="color:#7EE787">dependency-audit</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">supply-chain</span></span>
-<span class="line"><span style="color:#7EE787">  script</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">npm ci</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">npm audit --audit-level=high</span></span>
+<span class="line"><span style="color:#9198A1"># Gate 2, supply chain: free substitute for dependency scanning, which needs a higher plan.</span></span>
+<span class="line"><span style="color:#7EE787">dependency-audit</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">supply-chain</span></span>
+<span class="line"><span style="color:#7EE787">  script</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">npm ci</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">npm audit --audit-level=high</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#8B949E"># Gate 3, artifact: does it build, and is what we ship exactly what we tested?</span></span>
-<span class="line"><span style="color:#7EE787">build</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">build</span></span>
-<span class="line"><span style="color:#7EE787">  script</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">npm ci</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">npm run build</span></span>
-<span class="line"><span style="color:#7EE787">  artifacts</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">    paths</span><span style="color:#E6EDF3">: [</span><span style="color:#A5D6FF">dist/</span><span style="color:#E6EDF3">]</span></span>
-<span class="line"><span style="color:#7EE787">    expire_in</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">1 week</span></span>
+<span class="line"><span style="color:#9198A1"># Gate 3, artifact: does it build, and is what we ship exactly what we tested?</span></span>
+<span class="line"><span style="color:#7EE787">build</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">build</span></span>
+<span class="line"><span style="color:#7EE787">  script</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">npm ci</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">npm run build</span></span>
+<span class="line"><span style="color:#7EE787">  artifacts</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">    paths</span><span style="color:#F0F6FC">: [</span><span style="color:#A5D6FF">dist/</span><span style="color:#F0F6FC">]</span></span>
+<span class="line"><span style="color:#7EE787">    expire_in</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">1 week</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#8B949E"># Gate 4, governance: do the written policies still hold?</span></span>
-<span class="line"><span style="color:#7EE787">policy-check</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">policy</span></span>
-<span class="line"><span style="color:#7EE787">  image</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">    name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">openpolicyagent/conftest:v0.71.1</span></span>
-<span class="line"><span style="color:#7EE787">    entrypoint</span><span style="color:#E6EDF3">: [</span><span style="color:#A5D6FF">""</span><span style="color:#E6EDF3">]</span></span>
-<span class="line"><span style="color:#7EE787">  script</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">conftest test policy/standing-policies.yaml --policy policy --namespace policyformat</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">conftest test org/org-map.yaml --policy policy --namespace orgmap</span></span>
-<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">exists</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#A5D6FF">policy/standing-policies.yaml</span></span>
+<span class="line"><span style="color:#9198A1"># Gate 4, governance: do the written policies still hold?</span></span>
+<span class="line"><span style="color:#7EE787">policy-check</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">policy</span></span>
+<span class="line"><span style="color:#7EE787">  image</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">    name</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">openpolicyagent/conftest:v0.71.1</span></span>
+<span class="line"><span style="color:#7EE787">    entrypoint</span><span style="color:#F0F6FC">: [</span><span style="color:#A5D6FF">""</span><span style="color:#F0F6FC">]</span></span>
+<span class="line"><span style="color:#7EE787">  script</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">conftest test policy/standing-policies.yaml --policy policy --namespace policyformat</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">conftest test org/org-map.yaml --policy policy --namespace orgmap</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#7EE787">exists</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">        - </span><span style="color:#A5D6FF">policy/standing-policies.yaml</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#8B949E"># Gate 5, release: default branch only, after every gate above, and a person presses the button.</span></span>
-<span class="line"><span style="color:#7EE787">pages</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">release</span></span>
-<span class="line"><span style="color:#7EE787">  script</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">mv dist public</span></span>
-<span class="line"><span style="color:#7EE787">  artifacts</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">    paths</span><span style="color:#E6EDF3">: [</span><span style="color:#A5D6FF">public</span><span style="color:#E6EDF3">]</span></span>
-<span class="line"><span style="color:#7EE787">  environment</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">    name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">production</span></span>
-<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">if</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</span></span>
-<span class="line"><span style="color:#7EE787">      when</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">manual</span></span></code></pre>
+<span class="line"><span style="color:#9198A1"># Gate 5, release: default branch only, after every gate above, and a person presses the button.</span></span>
+<span class="line"><span style="color:#7EE787">pages</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">release</span></span>
+<span class="line"><span style="color:#7EE787">  script</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">mv dist public</span></span>
+<span class="line"><span style="color:#7EE787">  artifacts</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">    paths</span><span style="color:#F0F6FC">: [</span><span style="color:#A5D6FF">public</span><span style="color:#F0F6FC">]</span></span>
+<span class="line"><span style="color:#7EE787">  environment</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">    name</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">production</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#7EE787">if</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</span></span>
+<span class="line"><span style="color:#7EE787">      when</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">manual</span></span></code></pre>
 <p>Each product then has a tiny <code>.gitlab-ci.yml</code>:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">include</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">project</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">trailmug/pipeline</span></span>
-<span class="line"><span style="color:#7EE787">    ref</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">v1</span></span>
-<span class="line"><span style="color:#7EE787">    file</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">node-site.yml</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">include</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">  - </span><span style="color:#7EE787">project</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">trailmug/pipeline</span></span>
+<span class="line"><span style="color:#7EE787">    ref</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">v1</span></span>
+<span class="line"><span style="color:#7EE787">    file</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">node-site.yml</span></span></code></pre>
 <p>Three things are visible in this setup. The pipeline begins with the cheapest jobs. The <code>policy-check</code> job runs the same Conftest checks as lessons 2 and 3, so the org map and standing policies cannot rot unnoticed. And the release job is <strong>manual on the default branch</strong>: the pipeline has proven the build, and a person (or a Commander with that autonomy level) decides to ship.</p>
 <p>On GitHub Actions, the same shape is a reusable workflow in a shared repository, called from each product with <code>uses: trailmug/pipeline/.github/workflows/node-site.yml@v1</code> and a required status check on the protected branch.</p>
 <p>Maya’s first rollout: she changed the audit level from <code>high</code> to <code>moderate</code>, tagged <code>v2</code>, pointed the least important product at it, watched it for two days, and moved the others after. One product failed with a known issue in a dependency. The fix was forward: a new tag with an exception that recorded why and when it would be removed.</p>
 <h2 id="5-working-with-ai-agents-on-this">5. Working with AI agents on this</h2>
 <p>What to delegate: drafting the pipeline from your gate list, fixing failing jobs, writing the tests a gate needs, and writing the rollout checklist. What you must do yourself: decide which gates are mandatory, what blocks release, who presses the button, and which exceptions are acceptable.</p>
 <p>A prompt you can adapt:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Here is my shared pipeline file and my list of mandatory gates. For each gate, say whether</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Here is my shared pipeline file and my list of mandatory gates. For each gate, say whether</span></span>
 <span class="line"><span>a failing change would really be stopped, quoting the line. Then list three bad changes a</span></span>
 <span class="line"><span>product could make that no gate here would catch. Do not edit the file.</span></span></code></pre>
 <p>Check: try each bad change it names. Run the whole pipeline on a branch with a deliberate failure and see the exact job that stops it.</p>

@@ -278,14 +278,14 @@
 <p><strong>Delegate:</strong> choosing among services, drawing the picture as text, translating names between providers, writing the setup as code (see the Infrastructure as code track), explaining a firewall rule.</p>
 <p><strong>Verify:</strong> run the six-line review in section 3 yourself. Ask for the failure stories. Check every rule that says “allow from anywhere”. Ask for a restore test for any data you cannot recreate.</p>
 <p><strong>Prompt for a four-block review:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Review this design. For each of compute, storage, database and network, state:</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Review this design. For each of compute, storage, database and network, state:</span></span>
 <span class="line"><span>what option was chosen, the more-managed alternative, who can reach it from the</span></span>
 <span class="line"><span>internet, and what the failure story is. List every firewall rule that allows</span></span>
 <span class="line"><span>traffic from anywhere. List anything that is public. Do not change the design;</span></span>
 <span class="line"><span>only report, and mark what you are unsure about.</span></span>
 <span class="line"><span>&lt;paste design&gt;</span></span></code></pre>
 <p><strong>Prompt for a cross-provider translation:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Translate each component of this design to its closest equivalent on &lt;provider&gt;.</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Translate each component of this design to its closest equivalent on &lt;provider&gt;.</span></span>
 <span class="line"><span>Note where behaviour, limits or pricing models differ in ways that affect the</span></span>
 <span class="line"><span>design. Say where you are not sure. Do not create any resources.</span></span></code></pre>
 <p><strong>Disclose</strong> the agent’s role in the design and which checks you ran yourself.</p>

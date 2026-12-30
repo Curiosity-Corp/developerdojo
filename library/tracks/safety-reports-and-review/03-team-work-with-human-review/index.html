@@ -100,64 +100,64 @@
 </ol>
 <h3 id="the-merge-request-template">The merge request template</h3>
 <p>Save as <code>.gitlab/merge_request_templates/Safety-relevant-change.md</code>:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#79C0FF;font-weight:bold">## What changes, in one sentence</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#79C0FF;font-weight:bold">## What changes, in one sentence</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#79C0FF;font-weight:bold">## Safety-relevant?</span></span>
-<span class="line"><span style="color:#E6EDF3">Yes or no, and why. A yes means every box below must be ticked.</span></span>
+<span class="line"><span style="color:#F0F6FC">Yes or no, and why. A yes means every box below must be ticked.</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> [ ] No limit, threshold or stop condition changed, or the reason is written in a decision record</span></span>
-<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> [ ] I ran the stop-condition tests in simulation and linked the log</span></span>
-<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> [ ] No test was removed, loosened or skipped</span></span>
-<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> [ ] A second person, who did not write this change, has read the diff</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#F0F6FC"> [ ] No limit, threshold or stop condition changed, or the reason is written in a decision record</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#F0F6FC"> [ ] I ran the stop-condition tests in simulation and linked the log</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#F0F6FC"> [ ] No test was removed, loosened or skipped</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#F0F6FC"> [ ] A second person, who did not write this change, has read the diff</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#E6EDF3">Safety sign-off by:</span></span>
+<span class="line"><span style="color:#F0F6FC">Safety sign-off by:</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#79C0FF;font-weight:bold">## AI use</span></span>
-<span class="line"><span style="color:#E6EDF3">What an agent did, and what I checked.</span></span></code></pre>
+<span class="line"><span style="color:#F0F6FC">What an agent did, and what I checked.</span></span></code></pre>
 <h3 id="the-pipeline-check">The pipeline check</h3>
 <p>GitLab sets <code>CI_MERGE_REQUEST_DESCRIPTION</code> in merge request pipelines. It keeps only the first 2,700 characters and sets <code>CI_MERGE_REQUEST_DESCRIPTION_IS_TRUNCATED</code> to <code>true</code> when it cuts. Save as <code>scripts/check_signoff.py</code>:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> os</span></span>
-<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> re</span></span>
-<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> sys</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> os</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> re</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> sys</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#79C0FF">REQUIRED_TICKS</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> 4</span><span style="color:#8B949E">  # the template has four boxes that must all be ticked</span></span>
-<span class="line"></span>
-<span class="line"></span>
-<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> check</span><span style="color:#E6EDF3">(description: </span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">, truncated: </span><span style="color:#79C0FF">bool</span><span style="color:#E6EDF3">) -&gt; list[</span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">]:</span></span>
-<span class="line"><span style="color:#E6EDF3">    problems </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> []</span></span>
-<span class="line"><span style="color:#FF7B72">    if</span><span style="color:#E6EDF3"> truncated:</span></span>
-<span class="line"><span style="color:#E6EDF3">        problems.append(</span><span style="color:#A5D6FF">"The description is too long to check. Shorten it."</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#E6EDF3">    ticked </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> len</span><span style="color:#E6EDF3">(re.findall(</span><span style="color:#FF7B72">r</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF">^</span><span style="color:#A5D6FF">- </span><span style="color:#7EE787;font-weight:bold">\[</span><span style="color:#A5D6FF">x</span><span style="color:#7EE787;font-weight:bold">\]</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">, description, </span><span style="color:#FFA657">flags</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">re.</span><span style="color:#79C0FF">MULTILINE</span><span style="color:#FF7B72"> |</span><span style="color:#E6EDF3"> re.</span><span style="color:#79C0FF">IGNORECASE</span><span style="color:#E6EDF3">))</span></span>
-<span class="line"><span style="color:#FF7B72">    if</span><span style="color:#E6EDF3"> ticked </span><span style="color:#FF7B72">&lt;</span><span style="color:#79C0FF"> REQUIRED_TICKS</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">        problems.append(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"Tick all </span><span style="color:#FF7B72">{</span><span style="color:#79C0FF">REQUIRED_TICKS</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF"> checklist boxes (</span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">ticked</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF"> ticked)."</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#E6EDF3">    match </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> re.search(</span><span style="color:#FF7B72">r</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF">^</span><span style="color:#A5D6FF">Safety sign-off by:</span><span style="color:#79C0FF">[</span><span style="color:#7EE787;font-weight:bold"> \t</span><span style="color:#79C0FF">]</span><span style="color:#FF7B72">*</span><span style="color:#79C0FF">(\S.</span><span style="color:#FF7B72">*</span><span style="color:#79C0FF">)$</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">, description, </span><span style="color:#FFA657">flags</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">re.</span><span style="color:#79C0FF">MULTILINE</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#FF7B72">    if</span><span style="color:#FF7B72"> not</span><span style="color:#E6EDF3"> match:</span></span>
-<span class="line"><span style="color:#E6EDF3">        problems.append(</span><span style="color:#A5D6FF">"Add a line 'Safety sign-off by: &lt;name&gt;'."</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#E6EDF3"> problems</span></span>
+<span class="line"><span style="color:#79C0FF">REQUIRED_TICKS</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> 4</span><span style="color:#9198A1">  # the template has four boxes that must all be ticked</span></span>
 <span class="line"></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">if</span><span style="color:#79C0FF"> __name__</span><span style="color:#FF7B72"> ==</span><span style="color:#A5D6FF"> "__main__"</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    description </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> os.environ.get(</span><span style="color:#A5D6FF">"CI_MERGE_REQUEST_DESCRIPTION"</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">""</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#E6EDF3">    truncated </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> os.environ.get(</span><span style="color:#A5D6FF">"CI_MERGE_REQUEST_DESCRIPTION_IS_TRUNCATED"</span><span style="color:#E6EDF3">) </span><span style="color:#FF7B72">==</span><span style="color:#A5D6FF"> "true"</span></span>
-<span class="line"><span style="color:#E6EDF3">    problems </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> check(description, truncated)</span></span>
-<span class="line"><span style="color:#FF7B72">    for</span><span style="color:#E6EDF3"> problem </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> problems:</span></span>
-<span class="line"><span style="color:#79C0FF">        print</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"sign-off check failed: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">problem</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#E6EDF3">    sys.exit(</span><span style="color:#79C0FF">1</span><span style="color:#FF7B72"> if</span><span style="color:#E6EDF3"> problems </span><span style="color:#FF7B72">else</span><span style="color:#79C0FF"> 0</span><span style="color:#E6EDF3">)</span></span></code></pre>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> check</span><span style="color:#F0F6FC">(description: </span><span style="color:#79C0FF">str</span><span style="color:#F0F6FC">, truncated: </span><span style="color:#79C0FF">bool</span><span style="color:#F0F6FC">) -&gt; list[</span><span style="color:#79C0FF">str</span><span style="color:#F0F6FC">]:</span></span>
+<span class="line"><span style="color:#F0F6FC">    problems </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> []</span></span>
+<span class="line"><span style="color:#FF7B72">    if</span><span style="color:#F0F6FC"> truncated:</span></span>
+<span class="line"><span style="color:#F0F6FC">        problems.append(</span><span style="color:#A5D6FF">"The description is too long to check. Shorten it."</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#F0F6FC">    ticked </span><span style="color:#FF7B72">=</span><span style="color:#D2A8FF"> len</span><span style="color:#F0F6FC">(re.findall(</span><span style="color:#FF7B72">r</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF">^</span><span style="color:#A5D6FF">- </span><span style="color:#7EE787;font-weight:bold">\[</span><span style="color:#A5D6FF">x</span><span style="color:#7EE787;font-weight:bold">\]</span><span style="color:#A5D6FF">"</span><span style="color:#F0F6FC">, description, </span><span style="color:#FFA657">flags</span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC">re.</span><span style="color:#79C0FF">MULTILINE</span><span style="color:#FF7B72"> |</span><span style="color:#F0F6FC"> re.</span><span style="color:#79C0FF">IGNORECASE</span><span style="color:#F0F6FC">))</span></span>
+<span class="line"><span style="color:#FF7B72">    if</span><span style="color:#F0F6FC"> ticked </span><span style="color:#FF7B72">&lt;</span><span style="color:#79C0FF"> REQUIRED_TICKS</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">        problems.append(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"Tick all </span><span style="color:#FF7B72">{</span><span style="color:#79C0FF">REQUIRED_TICKS</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF"> checklist boxes (</span><span style="color:#FF7B72">{</span><span style="color:#F0F6FC">ticked</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF"> ticked)."</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#F0F6FC">    match </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> re.search(</span><span style="color:#FF7B72">r</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF">^</span><span style="color:#A5D6FF">Safety sign-off by:</span><span style="color:#79C0FF">[</span><span style="color:#7EE787;font-weight:bold"> \t</span><span style="color:#79C0FF">]</span><span style="color:#FF7B72">*</span><span style="color:#79C0FF">(\S.</span><span style="color:#FF7B72">*</span><span style="color:#79C0FF">)$</span><span style="color:#A5D6FF">"</span><span style="color:#F0F6FC">, description, </span><span style="color:#FFA657">flags</span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC">re.</span><span style="color:#79C0FF">MULTILINE</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#FF7B72">    if</span><span style="color:#FF7B72"> not</span><span style="color:#F0F6FC"> match:</span></span>
+<span class="line"><span style="color:#F0F6FC">        problems.append(</span><span style="color:#A5D6FF">"Add a line 'Safety sign-off by: &lt;name&gt;'."</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#F0F6FC"> problems</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">if</span><span style="color:#79C0FF"> __name__</span><span style="color:#FF7B72"> ==</span><span style="color:#A5D6FF"> "__main__"</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    description </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> os.environ.get(</span><span style="color:#A5D6FF">"CI_MERGE_REQUEST_DESCRIPTION"</span><span style="color:#F0F6FC">, </span><span style="color:#A5D6FF">""</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#F0F6FC">    truncated </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> os.environ.get(</span><span style="color:#A5D6FF">"CI_MERGE_REQUEST_DESCRIPTION_IS_TRUNCATED"</span><span style="color:#F0F6FC">) </span><span style="color:#FF7B72">==</span><span style="color:#A5D6FF"> "true"</span></span>
+<span class="line"><span style="color:#F0F6FC">    problems </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> check(description, truncated)</span></span>
+<span class="line"><span style="color:#FF7B72">    for</span><span style="color:#F0F6FC"> problem </span><span style="color:#FF7B72">in</span><span style="color:#F0F6FC"> problems:</span></span>
+<span class="line"><span style="color:#D2A8FF">        print</span><span style="color:#F0F6FC">(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"sign-off check failed: </span><span style="color:#FF7B72">{</span><span style="color:#F0F6FC">problem</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">"</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#F0F6FC">    sys.exit(</span><span style="color:#79C0FF">1</span><span style="color:#FF7B72"> if</span><span style="color:#F0F6FC"> problems </span><span style="color:#FF7B72">else</span><span style="color:#79C0FF"> 0</span><span style="color:#F0F6FC">)</span></span></code></pre>
 <p>Run the job only when a merge request touches the safety folders. In <code>.gitlab-ci.yml</code>:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">signoff-check</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">test</span></span>
-<span class="line"><span style="color:#7EE787">  image</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">python:3</span></span>
-<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">if</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">$CI_PIPELINE_SOURCE == "merge_request_event"</span></span>
-<span class="line"><span style="color:#7EE787">      changes</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#A5D6FF">safety/**/*</span></span>
-<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#A5D6FF">limits/**/*</span></span>
-<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#A5D6FF">hardware/**/*</span></span>
-<span class="line"><span style="color:#7EE787">  script</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">python3 scripts/check_signoff.py</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">signoff-check</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">test</span></span>
+<span class="line"><span style="color:#7EE787">  image</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">python:3</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#7EE787">if</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">$CI_PIPELINE_SOURCE == "merge_request_event"</span></span>
+<span class="line"><span style="color:#7EE787">      changes</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">        - </span><span style="color:#A5D6FF">safety/**/*</span></span>
+<span class="line"><span style="color:#F0F6FC">        - </span><span style="color:#A5D6FF">limits/**/*</span></span>
+<span class="line"><span style="color:#F0F6FC">        - </span><span style="color:#A5D6FF">hardware/**/*</span></span>
+<span class="line"><span style="color:#7EE787">  script</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">python3 scripts/check_signoff.py</span></span></code></pre>
 <p>Pin the image tag to the Python version your project uses.</p>
 <h3 id="code-owners-paid-plans">Code owners (paid plans)</h3>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>[Safety][1] @safety-owner</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>[Safety][1] @safety-owner</span></span>
 <span class="line"><span>/safety/</span></span>
 <span class="line"><span>/limits/</span></span>
 <span class="line"><span>/hardware/</span></span></code></pre>
@@ -178,7 +178,7 @@
 <h2 id="5-working-with-ai-agents-on-this">5. Working with AI agents on this</h2>
 <p><strong>What the PDM decides.</strong> What counts as safety-relevant, who reviews, who signs, and what an agent may touch. This is a policy, and it belongs to you.</p>
 <p><strong>What you delegate, and the exact brief.</strong> Agents are useful as a first reviewer. They are not a replacement for the human one.</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Review the diff in this merge request. You are a first-pass reviewer.</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Review the diff in this merge request. You are a first-pass reviewer.</span></span>
 <span class="line"><span>A person will review after you and will own the decision.</span></span>
 <span class="line"><span>Do not approve or reject. Report only.</span></span>
 <span class="line"><span>Task 1: list every changed number in limits/, safety/ and hardware/, with</span></span>

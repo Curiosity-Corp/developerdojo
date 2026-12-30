@@ -150,7 +150,7 @@
 </ol>
 <h2 id="4-worked-example-trailmug">4. Worked example: TrailMug</h2>
 <p>Maya has three actors: herself, the deploy pipeline and a coding agent that drafts the infrastructure code. She writes the access plan:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Issue 41: access plan for TrailMug cloud accounts</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Issue 41: access plan for TrailMug cloud accounts</span></span>
 <span class="line"><span>Actors and rules</span></span>
 <span class="line"><span>1. Maya: named account, multi-factor on, no daily use of the owner account.</span></span>
 <span class="line"><span>2. Deploy pipeline: its own identity, may update the sign-up function and the site bucket only; short-lived credentials.</span></span>
@@ -172,7 +172,7 @@
 <p><strong>Verify:</strong> you try actions that should be refused. You read the actual permissions in the console or in the code. You look for stars (<code>*</code>), “owner”, “administrator” and “editor” roles, and for access keys.</p>
 <p><strong>Never delegate:</strong> accepting a risk, giving production access to an agent, changing who is the owner of the account.</p>
 <p><strong>Prompt to draft access:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write the access policies as code for the plan below, for &lt;provider&gt;. Use the</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write the access policies as code for the plan below, for &lt;provider&gt;. Use the</span></span>
 <span class="line"><span>least privilege that lets each actor do only the listed tasks, at the narrowest</span></span>
 <span class="line"><span>scope. Do not use wildcard actions or wildcard resources. Do not create long-lived</span></span>
 <span class="line"><span>access keys; use the platform's short-lived mechanism and tell me which one. After</span></span>
@@ -180,7 +180,7 @@
 <span class="line"><span>Do not apply anything.</span></span>
 <span class="line"><span>&lt;paste plan&gt;</span></span></code></pre>
 <p><strong>Prompt to audit current access:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Here is the list of identities and their roles exported from the account. Flag:</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Here is the list of identities and their roles exported from the account. Flag:</span></span>
 <span class="line"><span>administrator or owner roles, roles at account scope, identities with no recent</span></span>
 <span class="line"><span>use, long-lived keys, shared identities, and anything an agent holds that could</span></span>
 <span class="line"><span>change production. Output a table with identity, risk, and the smallest fix.</span></span>

@@ -136,7 +136,7 @@
 <h2 id="4-worked-example-trailmug">4. Worked example: TrailMug</h2>
 <p>The order tracker is growing. Maya’s agent proposes a new shared package, <code>packages/orders</code>, holding the order types and the status rules, so both the API and the web page can use them.</p>
 <p>Maya reads the proposal as a dependency drawing:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>packages/orders  &lt;-  apps/api</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>packages/orders  &lt;-  apps/api</span></span>
 <span class="line"><span>packages/orders  &lt;-  apps/web</span></span>
 <span class="line"><span>packages/db      &lt;-  apps/api</span></span></code></pre>
 <p>It is sensible: the rules live in one place, and neither app depends on the other. She asks one question: “Could the order rules ever need the database?” The agent says no, they are pure rules. Good. Packages with no dependencies on stateful things are easy to test and cache.</p>

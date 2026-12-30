@@ -195,13 +195,13 @@
 <p><strong>Delegate:</strong> drafting designs, listing services, explaining unfamiliar service names, comparing the same building block across providers, drafting the decision record from your notes.</p>
 <p><strong>Verify:</strong> run the question list yourself. Ask the agent for <strong>what it does not know</strong> and <strong>what it assumed</strong>. Ask a security reviewer to check anything that holds customer data.</p>
 <p><strong>Prompt for a design draft:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Propose a minimal cloud design for &lt;product&gt; on &lt;provider&gt;. Use plain words.</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Propose a minimal cloud design for &lt;product&gt; on &lt;provider&gt;. Use plain words.</span></span>
 <span class="line"><span>For each component say: what it does, the service model (IaaS, PaaS, SaaS or</span></span>
 <span class="line"><span>serverless), the region, whether it is reachable from the internet, and where</span></span>
 <span class="line"><span>customer data is stored. State every assumption. Do not write code and do not</span></span>
 <span class="line"><span>create any resources. Region rule: &lt;your rule and reason&gt;.</span></span></code></pre>
 <p><strong>Prompt to explain a service name:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Explain the cloud service "&lt;name&gt;" to a product manager in five lines: what it</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Explain the cloud service "&lt;name&gt;" to a product manager in five lines: what it</span></span>
 <span class="line"><span>is for, the nearest equivalents on the other two big providers, what can go wrong</span></span>
 <span class="line"><span>when it is set up badly, and what drives its cost. Say if you are unsure.</span></span></code></pre>
 <p><strong>Disclose</strong> AI help in the merge request that holds the design, and write which parts you checked yourself.</p>

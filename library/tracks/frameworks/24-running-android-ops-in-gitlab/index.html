@@ -116,13 +116,13 @@
 </table>
 <p>On a paid plan write them as <code>focus::advance</code>, <code>type::feature</code>, <code>status::needs-review</code>. On a free plan write <code>focus-advance</code> and so on.</p>
 <p>Create them from the command line with <code>glab</code>, so the setup is repeatable and reviewable:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> f </span><span style="color:#FF7B72">in</span><span style="color:#A5D6FF"> advance</span><span style="color:#A5D6FF"> network</span><span style="color:#A5D6FF"> design</span><span style="color:#A5D6FF"> research</span><span style="color:#A5D6FF"> optimize</span><span style="color:#A5D6FF"> implement</span><span style="color:#A5D6FF"> deliver</span><span style="color:#E6EDF3">; </span><span style="color:#FF7B72">do</span></span>
-<span class="line"><span style="color:#FFA657">  glab</span><span style="color:#A5D6FF"> label</span><span style="color:#A5D6FF"> create</span><span style="color:#79C0FF"> --name</span><span style="color:#A5D6FF"> "focus::</span><span style="color:#E6EDF3">$f</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF"> --color</span><span style="color:#A5D6FF"> "#6B8E23"</span><span style="color:#FF7B72"> \</span></span>
-<span class="line"><span style="color:#79C0FF">    --description</span><span style="color:#A5D6FF"> "ANDROID Ops focus area: </span><span style="color:#E6EDF3">$f</span><span style="color:#A5D6FF">"</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FF7B72">for</span><span style="color:#F0F6FC"> f </span><span style="color:#FF7B72">in</span><span style="color:#A5D6FF"> advance</span><span style="color:#A5D6FF"> network</span><span style="color:#A5D6FF"> design</span><span style="color:#A5D6FF"> research</span><span style="color:#A5D6FF"> optimize</span><span style="color:#A5D6FF"> implement</span><span style="color:#A5D6FF"> deliver</span><span style="color:#F0F6FC">; </span><span style="color:#FF7B72">do</span></span>
+<span class="line"><span style="color:#FFA657">  glab</span><span style="color:#A5D6FF"> label</span><span style="color:#A5D6FF"> create</span><span style="color:#79C0FF"> --name</span><span style="color:#A5D6FF"> "focus::</span><span style="color:#F0F6FC">$f</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF"> --color</span><span style="color:#A5D6FF"> "#6B8E23"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">    --description</span><span style="color:#A5D6FF"> "ANDROID Ops focus area: </span><span style="color:#F0F6FC">$f</span><span style="color:#A5D6FF">"</span></span>
 <span class="line"><span style="color:#FF7B72">done</span></span>
-<span class="line"><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> s </span><span style="color:#FF7B72">in</span><span style="color:#A5D6FF"> ready</span><span style="color:#A5D6FF"> in-progress</span><span style="color:#A5D6FF"> needs-review</span><span style="color:#A5D6FF"> blocked</span><span style="color:#E6EDF3">; </span><span style="color:#FF7B72">do</span></span>
-<span class="line"><span style="color:#FFA657">  glab</span><span style="color:#A5D6FF"> label</span><span style="color:#A5D6FF"> create</span><span style="color:#79C0FF"> --name</span><span style="color:#A5D6FF"> "status::</span><span style="color:#E6EDF3">$s</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF"> --color</span><span style="color:#A5D6FF"> "#8B5A2B"</span><span style="color:#FF7B72"> \</span></span>
-<span class="line"><span style="color:#79C0FF">    --description</span><span style="color:#A5D6FF"> "Work status: </span><span style="color:#E6EDF3">$s</span><span style="color:#A5D6FF">"</span></span>
+<span class="line"><span style="color:#FF7B72">for</span><span style="color:#F0F6FC"> s </span><span style="color:#FF7B72">in</span><span style="color:#A5D6FF"> ready</span><span style="color:#A5D6FF"> in-progress</span><span style="color:#A5D6FF"> needs-review</span><span style="color:#A5D6FF"> blocked</span><span style="color:#F0F6FC">; </span><span style="color:#FF7B72">do</span></span>
+<span class="line"><span style="color:#FFA657">  glab</span><span style="color:#A5D6FF"> label</span><span style="color:#A5D6FF"> create</span><span style="color:#79C0FF"> --name</span><span style="color:#A5D6FF"> "status::</span><span style="color:#F0F6FC">$s</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF"> --color</span><span style="color:#A5D6FF"> "#8B5A2B"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">    --description</span><span style="color:#A5D6FF"> "Work status: </span><span style="color:#F0F6FC">$s</span><span style="color:#A5D6FF">"</span></span>
 <span class="line"><span style="color:#FF7B72">done</span></span></code></pre>
 <p>Keep the label list short. Ten labels you use beat forty you ignore.</p>
 <h3 id="24-milestones-and-epics">2.4 Milestones and epics</h3>
@@ -141,27 +141,27 @@
 <li>For <strong>Deliver</strong>, run the release steps from the main branch: build, test again, publish, deploy to a small group first, run smoke tests after deployment.</li>
 </ul>
 <p>A minimal pipeline file, <code>.gitlab-ci.yml</code>:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">stages</span><span style="color:#E6EDF3">: [</span><span style="color:#A5D6FF">check</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">test</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">build</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">release</span><span style="color:#E6EDF3">]</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">stages</span><span style="color:#F0F6FC">: [</span><span style="color:#A5D6FF">check</span><span style="color:#F0F6FC">, </span><span style="color:#A5D6FF">test</span><span style="color:#F0F6FC">, </span><span style="color:#A5D6FF">build</span><span style="color:#F0F6FC">, </span><span style="color:#A5D6FF">release</span><span style="color:#F0F6FC">]</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#7EE787">lint</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">check</span></span>
-<span class="line"><span style="color:#7EE787">  image</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">node:22</span></span>
-<span class="line"><span style="color:#7EE787">  script</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">npm ci</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">npm run lint</span></span>
-<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">if</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">$CI_PIPELINE_SOURCE == "merge_request_event"</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">if</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</span></span>
+<span class="line"><span style="color:#7EE787">lint</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">check</span></span>
+<span class="line"><span style="color:#7EE787">  image</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">node:22</span></span>
+<span class="line"><span style="color:#7EE787">  script</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">npm ci</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">npm run lint</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#7EE787">if</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">$CI_PIPELINE_SOURCE == "merge_request_event"</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#7EE787">if</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#7EE787">unit-tests</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">test</span></span>
-<span class="line"><span style="color:#7EE787">  image</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">node:22</span></span>
-<span class="line"><span style="color:#7EE787">  script</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">npm ci</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">npm test</span></span>
-<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">if</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">$CI_PIPELINE_SOURCE == "merge_request_event"</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">if</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</span></span></code></pre>
+<span class="line"><span style="color:#7EE787">unit-tests</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">test</span></span>
+<span class="line"><span style="color:#7EE787">  image</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">node:22</span></span>
+<span class="line"><span style="color:#7EE787">  script</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">npm ci</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">npm test</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#7EE787">if</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">$CI_PIPELINE_SOURCE == "merge_request_event"</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#7EE787">if</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</span></span></code></pre>
 <p>This is a teaching sketch. Your stack and runner decide the real commands. Read the <a href="https://docs.gitlab.com/ci/pipelines/">pipeline documentation</a> and do the <a href="https://docs.gitlab.com/ci/quick_start/">first pipeline tutorial</a> once by hand. You will not write most pipeline files from memory in 2030. You must be able to read one and say what it proves and what it does not. Lessons 25 to 28 build on this.</p>
 <h3 id="27-merge-requests-as-change-records">2.7 Merge requests as change records</h3>
 <p>A <strong>change record</strong> is a short written record of a change: what, why, how risky, how to undo it, who approved. Old IT service management kept these in separate tools. In ANDROID Ops the merge request <strong>is</strong> the record, because it already links to the issue, the diff, the review and the pipeline.</p>
@@ -182,32 +182,32 @@
 <li><strong>Decide who may approve</strong> and set the rule: the author of a change (human or agent) is never its only approver.</li>
 </ol>
 <h3 id="the-agent-task-issue-template">The agent task issue template</h3>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#79C0FF;font-weight:bold">## Task</span></span>
-<span class="line"><span style="color:#E6EDF3">&lt;One sentence. What must exist when this is done?&gt;</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#79C0FF;font-weight:bold">## Task</span></span>
+<span class="line"><span style="color:#F0F6FC">&lt;One sentence. What must exist when this is done?&gt;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#79C0FF;font-weight:bold">## Focus area</span></span>
-<span class="line"><span style="color:#E6EDF3">&lt;advance | network | design | research | optimize | implement | deliver&gt;</span></span>
+<span class="line"><span style="color:#F0F6FC">&lt;advance | network | design | research | optimize | implement | deliver&gt;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#79C0FF;font-weight:bold">## Context</span></span>
-<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> Epic / roadmap item: &lt;link&gt;</span></span>
-<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> Evidence: &lt;links&gt;</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#F0F6FC"> Epic / roadmap item: &lt;link&gt;</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#F0F6FC"> Evidence: &lt;links&gt;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#79C0FF;font-weight:bold">## Acceptance criteria</span></span>
-<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> [ ] Given ..., when ..., then ...</span></span>
-<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> [ ] ...</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#F0F6FC"> [ ] Given ..., when ..., then ...</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#F0F6FC"> [ ] ...</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#79C0FF;font-weight:bold">## Scope</span></span>
-<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> May change: &lt;paths&gt;</span></span>
-<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> Must not change: &lt;paths&gt;</span></span>
-<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> Dependencies: no new dependencies without asking</span></span>
-<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> Data: no personal data, no secrets in output</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#F0F6FC"> May change: &lt;paths&gt;</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#F0F6FC"> Must not change: &lt;paths&gt;</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#F0F6FC"> Dependencies: no new dependencies without asking</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#F0F6FC"> Data: no personal data, no secrets in output</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#79C0FF;font-weight:bold">## Output</span></span>
-<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> Branch name: &lt;name&gt;</span></span>
-<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> Merge request description: what changed, how to test, what you are unsure about</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#F0F6FC"> Branch name: &lt;name&gt;</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#F0F6FC"> Merge request description: what changed, how to test, what you are unsure about</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#79C0FF;font-weight:bold">## Human review</span></span>
-<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> Reviewer: &lt;name&gt;   (the agent may not approve)</span></span></code></pre>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#F0F6FC"> Reviewer: &lt;name&gt;   (the agent may not approve)</span></span></code></pre>
 <p>An agent that works from an issue like this has everything it needs, and you have a record of what you asked for.</p>
 <h2 id="4-worked-example-trailmug-epic-4-in-gitlab">4. Worked example: TrailMug epic 4 in GitLab</h2>
 <p>Maya sets up the TrailMug planning project.</p>
@@ -297,7 +297,7 @@
 <li>Keep a record of which agent did what, in the merge request.</li>
 </ul>
 <p><strong>A brief you can adapt:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Read roadmap/epics.md, epic 4. For each acceptance criterion, draft one</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Read roadmap/epics.md, epic 4. For each acceptance criterion, draft one</span></span>
 <span class="line"><span>GitLab issue using the Agent-task template. Do not create the issues;</span></span>
 <span class="line"><span>output them as markdown so I can review. Do not change the epic. Mark</span></span>
 <span class="line"><span>any criterion that is not testable as NOT TESTABLE and explain why.</span></span></code></pre>

@@ -108,34 +108,34 @@
 <p>In GitLab, the pipeline is defined in a file at the root of the repository called <code>.gitlab-ci.yml</code>. Because it is a file in git, it is reviewed like code and changes through merge requests. GitHub Actions uses workflow files in a folder, with the same ideas; GitHub’s <a href="https://docs.github.com/en/actions/get-started/understand-github-actions">Understanding GitHub Actions</a> describes them.</p>
 <h3 id="reading-a-pipeline-file">Reading a pipeline file</h3>
 <p>Here is a small, realistic pipeline for a website:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">stages</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#A5D6FF">lint</span></span>
-<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#A5D6FF">test</span></span>
-<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#A5D6FF">build</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">stages</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">  - </span><span style="color:#A5D6FF">lint</span></span>
+<span class="line"><span style="color:#F0F6FC">  - </span><span style="color:#A5D6FF">test</span></span>
+<span class="line"><span style="color:#F0F6FC">  - </span><span style="color:#A5D6FF">build</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#7EE787">lint</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">lint</span></span>
-<span class="line"><span style="color:#7EE787">  image</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">node:22</span></span>
-<span class="line"><span style="color:#7EE787">  script</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">npm ci</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">npm run lint</span></span>
+<span class="line"><span style="color:#7EE787">lint</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">lint</span></span>
+<span class="line"><span style="color:#7EE787">  image</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">node:22</span></span>
+<span class="line"><span style="color:#7EE787">  script</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">npm ci</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">npm run lint</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#7EE787">unit-tests</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">test</span></span>
-<span class="line"><span style="color:#7EE787">  image</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">node:22</span></span>
-<span class="line"><span style="color:#7EE787">  script</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">npm ci</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">npm test</span></span>
+<span class="line"><span style="color:#7EE787">unit-tests</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">test</span></span>
+<span class="line"><span style="color:#7EE787">  image</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">node:22</span></span>
+<span class="line"><span style="color:#7EE787">  script</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">npm ci</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">npm test</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#7EE787">build-site</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">build</span></span>
-<span class="line"><span style="color:#7EE787">  image</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">node:22</span></span>
-<span class="line"><span style="color:#7EE787">  script</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">npm ci</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">npm run build</span></span>
-<span class="line"><span style="color:#7EE787">  artifacts</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">    paths</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#A5D6FF">dist/</span></span></code></pre>
+<span class="line"><span style="color:#7EE787">build-site</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  stage</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">build</span></span>
+<span class="line"><span style="color:#7EE787">  image</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">node:22</span></span>
+<span class="line"><span style="color:#7EE787">  script</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">npm ci</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">npm run build</span></span>
+<span class="line"><span style="color:#7EE787">  artifacts</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">    paths</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">      - </span><span style="color:#A5D6FF">dist/</span></span></code></pre>
 <p>You can read this without knowing YAML in depth. Ask these questions.</p>
 <ol>
 <li><strong>What are the stages, in order?</strong> lint, test, build.</li>
@@ -169,7 +169,7 @@
 <h2 id="4-worked-example-trailmug">4. Worked example: TrailMug</h2>
 <p>Maya’s <code>trailmug-site</code> has a pipeline with only <code>build-site</code>. She reads it: one stage, one job, produces <code>dist/</code>. Her notes: “This proves the site assembles. It proves nothing about behaviour. A broken phone check would still be green.”</p>
 <p>She writes a spec:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Issue 18: add lint and unit tests to the pipeline</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Issue 18: add lint and unit tests to the pipeline</span></span>
 <span class="line"><span>Acceptance criteria</span></span>
 <span class="line"><span>1. A job `lint` runs `npm run lint`, and a job `unit-tests` runs `npm test`.</span></span>
 <span class="line"><span>2. Both run on every merge request and on the default branch.</span></span>
@@ -184,13 +184,13 @@
 <p><strong>Delegate:</strong> writing the pipeline file, adding jobs, explaining keywords, reading a failing job log and proposing a fix.</p>
 <p><strong>Verify:</strong> make the check fail on purpose and watch the pipeline respond. Look for <code>allow_failure</code>, deleted jobs, skipped rules, or tests that cannot fail.</p>
 <p><strong>Prompt to add a stage:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Edit only .gitlab-ci.yml on the current branch. Add a job "unit-tests" in stage</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Edit only .gitlab-ci.yml on the current branch. Add a job "unit-tests" in stage</span></span>
 <span class="line"><span>"test" that runs `npm ci` and `npm test`, and a job "lint" that runs `npm run lint`.</span></span>
 <span class="line"><span>Run on merge requests and on the default branch. Do not use allow_failure.</span></span>
 <span class="line"><span>Pin the Node image to major version 22. After the diff, explain each keyword in</span></span>
 <span class="line"><span>one line, and list anything you assumed. Do not change application code.</span></span></code></pre>
 <p><strong>Prompt to explain a failing job:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Here is the log of a failed job. Explain in plain words what failed and the most</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Here is the log of a failed job. Explain in plain words what failed and the most</span></span>
 <span class="line"><span>likely cause. Propose the smallest fix. Say what you are unsure about, and what I</span></span>
 <span class="line"><span>should check before accepting the fix. Do not edit the tests to make it pass.</span></span>
 <span class="line"><span>&lt;paste log tail&gt;</span></span></code></pre>

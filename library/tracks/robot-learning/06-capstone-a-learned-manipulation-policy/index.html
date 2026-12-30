@@ -73,7 +73,7 @@
 <li><strong>Peer run.</strong> One other person ran your README in a fresh environment, and their note is in the repository.</li>
 </ol>
 <h3 id="repository-layout">Repository layout</h3>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>robot-learning-capstone/</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>robot-learning-capstone/</span></span>
 <span class="line"><span>  README.md             what, how to run, criteria checklist, versions, AI use</span></span>
 <span class="line"><span>  PROTOCOL.md           committed before the final run</span></span>
 <span class="line"><span>  DATASET_NOTE.md</span></span>
@@ -104,7 +104,7 @@
 <li>
 <p><strong>Train.</strong> For Path A, run <code>python -m pusht_bc.train</code> twice with two <code>--out</code> paths, once for each version, and keep both logs. Your change to the code is part of the commit history.</p>
 <p>For Path B, this is the shape of the commands. Options change between LeRobot releases, so check <code>lerobot-train --help</code> for your installed version, and check the LeRobot documentation. Measure the speed over the first hundred steps, then set <code>--steps</code> to fit the time you have.</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">lerobot-train</span><span style="color:#FF7B72"> \</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">lerobot-train</span><span style="color:#FF7B72"> \</span></span>
 <span class="line"><span style="color:#79C0FF">  --policy.type=diffusion</span><span style="color:#FF7B72"> \</span></span>
 <span class="line"><span style="color:#79C0FF">  --dataset.repo_id=lerobot/pusht</span><span style="color:#FF7B72"> \</span></span>
 <span class="line"><span style="color:#79C0FF">  --env.type=pusht</span><span style="color:#FF7B72"> \</span></span>
@@ -116,7 +116,7 @@
 <span class="line"><span style="color:#79C0FF">  --output_dir=outputs/dp_pusht</span><span style="color:#FF7B72"> \</span></span>
 <span class="line"><span style="color:#79C0FF">  --job_name=dp_pusht</span></span></code></pre>
 <p>Then evaluate the saved checkpoint with the same tool. It runs the policy in the PushT simulator, and its own seed, set with <code>--seed</code>, decides the starting positions. Write that seed in the protocol.</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">lerobot-eval</span><span style="color:#FF7B72"> \</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">lerobot-eval</span><span style="color:#FF7B72"> \</span></span>
 <span class="line"><span style="color:#79C0FF">  --policy.path=outputs/dp_pusht/checkpoints/last/pretrained_model</span><span style="color:#FF7B72"> \</span></span>
 <span class="line"><span style="color:#79C0FF">  --env.type=pusht</span><span style="color:#FF7B72"> \</span></span>
 <span class="line"><span style="color:#79C0FF">  --eval.n_episodes=50</span><span style="color:#FF7B72"> \</span></span>
@@ -132,20 +132,20 @@
 </li>
 <li>
 <p><strong>Make the GIF.</strong> This script joins MP4 files into one GIF. It keeps every second frame so the file stays small.</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> sys</span></span>
-<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> pathlib </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> Path</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> sys</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#F0F6FC"> pathlib </span><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> Path</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> imageio.v2 </span><span style="color:#FF7B72">as</span><span style="color:#E6EDF3"> imageio</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> imageio.v2 </span><span style="color:#FF7B72">as</span><span style="color:#F0F6FC"> imageio</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#E6EDF3">out, </span><span style="color:#FF7B72">*</span><span style="color:#E6EDF3">videos </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> sys.argv[</span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">:]</span></span>
-<span class="line"><span style="color:#E6EDF3">frames </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> []</span></span>
-<span class="line"><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> video </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> videos:</span></span>
-<span class="line"><span style="color:#E6EDF3">    reader </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> imageio.get_reader(video)</span></span>
-<span class="line"><span style="color:#E6EDF3">    frames.extend(frame </span><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> i, frame </span><span style="color:#FF7B72">in</span><span style="color:#79C0FF"> enumerate</span><span style="color:#E6EDF3">(reader) </span><span style="color:#FF7B72">if</span><span style="color:#E6EDF3"> i </span><span style="color:#FF7B72">%</span><span style="color:#79C0FF"> 2</span><span style="color:#FF7B72"> ==</span><span style="color:#79C0FF"> 0</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#E6EDF3">    reader.close()</span></span>
-<span class="line"><span style="color:#E6EDF3">imageio.mimsave(out, frames, </span><span style="color:#FFA657">duration</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">100</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">loop</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">0</span><span style="color:#E6EDF3">)  </span><span style="color:#8B949E"># milliseconds per frame</span></span>
-<span class="line"><span style="color:#79C0FF">print</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"wrote </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">out</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">: </span><span style="color:#FF7B72">{</span><span style="color:#79C0FF">len</span><span style="color:#E6EDF3">(frames)</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF"> frames, </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">Path(out).stat().st_size </span><span style="color:#FF7B72">/</span><span style="color:#79C0FF"> 1e6</span><span style="color:#FF7B72">:.1f}</span><span style="color:#A5D6FF"> MB"</span><span style="color:#E6EDF3">)</span></span></code></pre>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">python</span><span style="color:#A5D6FF"> make_gif.py</span><span style="color:#A5D6FF"> media/demo.gif</span><span style="color:#A5D6FF"> results/best/videos/seed10000.mp4</span><span style="color:#A5D6FF"> results/best/videos/seed10001.mp4</span></span></code></pre>
+<span class="line"><span style="color:#F0F6FC">out, </span><span style="color:#FF7B72">*</span><span style="color:#F0F6FC">videos </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> sys.argv[</span><span style="color:#79C0FF">1</span><span style="color:#F0F6FC">:]</span></span>
+<span class="line"><span style="color:#F0F6FC">frames </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> []</span></span>
+<span class="line"><span style="color:#FF7B72">for</span><span style="color:#F0F6FC"> video </span><span style="color:#FF7B72">in</span><span style="color:#F0F6FC"> videos:</span></span>
+<span class="line"><span style="color:#F0F6FC">    reader </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> imageio.get_reader(video)</span></span>
+<span class="line"><span style="color:#F0F6FC">    frames.extend(frame </span><span style="color:#FF7B72">for</span><span style="color:#F0F6FC"> i, frame </span><span style="color:#FF7B72">in</span><span style="color:#D2A8FF"> enumerate</span><span style="color:#F0F6FC">(reader) </span><span style="color:#FF7B72">if</span><span style="color:#F0F6FC"> i </span><span style="color:#FF7B72">%</span><span style="color:#79C0FF"> 2</span><span style="color:#FF7B72"> ==</span><span style="color:#79C0FF"> 0</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#F0F6FC">    reader.close()</span></span>
+<span class="line"><span style="color:#F0F6FC">imageio.mimsave(out, frames, </span><span style="color:#FFA657">duration</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">100</span><span style="color:#F0F6FC">, </span><span style="color:#FFA657">loop</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">0</span><span style="color:#F0F6FC">)  </span><span style="color:#9198A1"># milliseconds per frame</span></span>
+<span class="line"><span style="color:#D2A8FF">print</span><span style="color:#F0F6FC">(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"wrote </span><span style="color:#FF7B72">{</span><span style="color:#F0F6FC">out</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">: </span><span style="color:#FF7B72">{</span><span style="color:#D2A8FF">len</span><span style="color:#F0F6FC">(frames)</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF"> frames, </span><span style="color:#FF7B72">{</span><span style="color:#F0F6FC">Path(out).stat().st_size </span><span style="color:#FF7B72">/</span><span style="color:#79C0FF"> 1e6</span><span style="color:#FF7B72">:.1f}</span><span style="color:#A5D6FF"> MB"</span><span style="color:#F0F6FC">)</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">python</span><span style="color:#A5D6FF"> make_gif.py</span><span style="color:#A5D6FF"> media/demo.gif</span><span style="color:#A5D6FF"> results/best/videos/seed10000.mp4</span><span style="color:#A5D6FF"> results/best/videos/seed10001.mp4</span></span></code></pre>
 <p>Do not cut frames to hide a failure. Say in the README which seeds are shown.</p>
 </li>
 <li>
@@ -200,7 +200,7 @@
 <h2 id="5-working-with-ai-agents-on-this">5. Working with AI agents on this</h2>
 <p><strong>What the PDM decides.</strong> The task, the protocol, the one change, the claims the report may make and the point at which you stop training. You also decide the budget: how many GPU hours a trial may use.</p>
 <p><strong>What you delegate, and the exact brief.</strong> An agent can build the repository, run the evaluation, write tests and draft the README and report. This is the <strong>delegate</strong> rung. It becomes <strong>orchestrate</strong> when several agents train variants at once while you hold the results table. Adapt this brief:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Task: build the robot-learning capstone repository from my lesson-05 folder.</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Task: build the robot-learning capstone repository from my lesson-05 folder.</span></span>
 <span class="line"><span>Task and protocol: see PROTOCOL.md. It is fixed. Do not edit it. Do not change seeds.</span></span>
 <span class="line"><span>Deliver: the criteria checklist in README.md, results/summary.txt, results/tests.txt, failures.csv files, media/demo.gif and a draft REPORT.md.</span></span>
 <span class="line"><span>Rules:</span></span>

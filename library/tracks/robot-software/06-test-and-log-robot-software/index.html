@@ -85,75 +85,75 @@
 <h2 id="3-step-by-step">3. Step by step</h2>
 <h3 id="step-1-run-the-unit-tests-with-colcon">Step 1: Run the unit tests with colcon</h3>
 <p><code>colcon</code> builds and tests every package in the workspace. Make sure <code>setup.py</code> has <code>extras_require={'test': ['pytest']}</code>, or <code>colcon test</code> finds nothing and still reports success.</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">colcon</span><span style="color:#A5D6FF"> build</span><span style="color:#79C0FF"> --packages-select</span><span style="color:#A5D6FF"> cuprunner_interfaces</span><span style="color:#A5D6FF"> cuprunner_tasks</span></span>
-<span class="line"><span style="color:#79C0FF">source</span><span style="color:#A5D6FF"> install/setup.bash</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">colcon</span><span style="color:#A5D6FF"> build</span><span style="color:#79C0FF"> --packages-select</span><span style="color:#A5D6FF"> cuprunner_interfaces</span><span style="color:#A5D6FF"> cuprunner_tasks</span></span>
+<span class="line"><span style="color:#D2A8FF">source</span><span style="color:#A5D6FF"> install/setup.bash</span></span>
 <span class="line"><span style="color:#FFA657">colcon</span><span style="color:#A5D6FF"> test</span><span style="color:#79C0FF"> --packages-select</span><span style="color:#A5D6FF"> cuprunner_tasks</span></span>
 <span class="line"><span style="color:#FFA657">colcon</span><span style="color:#A5D6FF"> test-result</span><span style="color:#79C0FF"> --verbose</span></span></code></pre>
 <p><code>colcon test-result</code> prints the summary. In the checked workspace, which had a few more tests than this lesson shows, twelve passed. Read the numbers. Zero tests passed means zero tests ran.</p>
 <h3 id="step-2-write-an-integration-test-with-launch_pytest">Step 2: Write an integration test with launch_pytest</h3>
 <p>This test starts the real <code>cup_counter</code> node, reads what it publishes and asserts on it. Add <code>launch_pytest</code> to the test dependencies in <code>package.xml</code>. <code>test/test_counter_launch.py</code>:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A5D6FF">"""Integration test: start the real cup_counter node and read what it publishes."""</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A5D6FF">"""Integration test: start the real cup_counter node and read what it publishes."""</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> time</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> time</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> launch</span></span>
-<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> launch_pytest</span></span>
-<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> launch_ros.actions</span></span>
-<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> pytest</span></span>
-<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> rclpy</span></span>
-<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> launch_pytest.actions </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> ReadyToTest</span></span>
-<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> std_msgs.msg </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> Int32</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> launch</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> launch_pytest</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> launch_ros.actions</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> pytest</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> rclpy</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#F0F6FC"> launch_pytest.actions </span><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> ReadyToTest</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#F0F6FC"> std_msgs.msg </span><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> Int32</span></span>
 <span class="line"></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D2A8FF">@launch_pytest.fixture</span></span>
-<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> counter_launch</span><span style="color:#E6EDF3">():</span></span>
-<span class="line"><span style="color:#E6EDF3">    counter </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> launch_ros.actions.Node(</span></span>
-<span class="line"><span style="color:#FFA657">        package</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'cuprunner_tasks'</span><span style="color:#E6EDF3">,</span></span>
-<span class="line"><span style="color:#FFA657">        executable</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'cup_counter'</span><span style="color:#E6EDF3">,</span></span>
-<span class="line"><span style="color:#FFA657">        parameters</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">[{</span><span style="color:#A5D6FF">'start'</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">5</span><span style="color:#E6EDF3">}],</span></span>
-<span class="line"><span style="color:#E6EDF3">    )</span></span>
-<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#E6EDF3"> launch.LaunchDescription([counter, ReadyToTest()])</span></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> counter_launch</span><span style="color:#F0F6FC">():</span></span>
+<span class="line"><span style="color:#F0F6FC">    counter </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> launch_ros.actions.Node(</span></span>
+<span class="line"><span style="color:#FFA657">        package</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'cuprunner_tasks'</span><span style="color:#F0F6FC">,</span></span>
+<span class="line"><span style="color:#FFA657">        executable</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'cup_counter'</span><span style="color:#F0F6FC">,</span></span>
+<span class="line"><span style="color:#FFA657">        parameters</span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC">[{</span><span style="color:#A5D6FF">'start'</span><span style="color:#F0F6FC">: </span><span style="color:#79C0FF">5</span><span style="color:#F0F6FC">}],</span></span>
+<span class="line"><span style="color:#F0F6FC">    )</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#F0F6FC"> launch.LaunchDescription([counter, ReadyToTest()])</span></span>
 <span class="line"></span>
 <span class="line"></span>
-<span class="line"><span style="color:#D2A8FF">@pytest.mark.launch</span><span style="color:#E6EDF3">(</span><span style="color:#FFA657">fixture</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">counter_launch)</span></span>
-<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> test_counter_publishes_start_value</span><span style="color:#E6EDF3">():</span></span>
-<span class="line"><span style="color:#E6EDF3">    rclpy.init()</span></span>
-<span class="line"><span style="color:#E6EDF3">    node </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> rclpy.create_node(</span><span style="color:#A5D6FF">'counter_listener'</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#E6EDF3">    received: list[</span><span style="color:#79C0FF">int</span><span style="color:#E6EDF3">] </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> []</span></span>
-<span class="line"><span style="color:#E6EDF3">    node.create_subscription(Int32, </span><span style="color:#A5D6FF">'/cafe/returned_cups'</span><span style="color:#E6EDF3">, </span><span style="color:#FF7B72">lambda</span><span style="color:#E6EDF3"> m: received.append(m.data), </span><span style="color:#79C0FF">10</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#FF7B72">    try</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">        deadline </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> time.monotonic() </span><span style="color:#FF7B72">+</span><span style="color:#79C0FF"> 10.0</span></span>
-<span class="line"><span style="color:#FF7B72">        while</span><span style="color:#FF7B72"> not</span><span style="color:#E6EDF3"> received </span><span style="color:#FF7B72">and</span><span style="color:#E6EDF3"> time.monotonic() </span><span style="color:#FF7B72">&lt;</span><span style="color:#E6EDF3"> deadline:</span></span>
-<span class="line"><span style="color:#E6EDF3">            rclpy.spin_once(node, </span><span style="color:#FFA657">timeout_sec</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">0.5</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#FF7B72">    finally</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">        node.destroy_node()</span></span>
-<span class="line"><span style="color:#E6EDF3">        rclpy.shutdown()</span></span>
-<span class="line"><span style="color:#FF7B72">    assert</span><span style="color:#E6EDF3"> received, </span><span style="color:#A5D6FF">'no message on /cafe/returned_cups within 10 s'</span></span>
-<span class="line"><span style="color:#FF7B72">    assert</span><span style="color:#E6EDF3"> received[</span><span style="color:#79C0FF">0</span><span style="color:#E6EDF3">] </span><span style="color:#FF7B72">&gt;=</span><span style="color:#79C0FF"> 5</span></span></code></pre>
+<span class="line"><span style="color:#D2A8FF">@pytest.mark.launch</span><span style="color:#F0F6FC">(</span><span style="color:#FFA657">fixture</span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC">counter_launch)</span></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> test_counter_publishes_start_value</span><span style="color:#F0F6FC">():</span></span>
+<span class="line"><span style="color:#F0F6FC">    rclpy.init()</span></span>
+<span class="line"><span style="color:#F0F6FC">    node </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> rclpy.create_node(</span><span style="color:#A5D6FF">'counter_listener'</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#F0F6FC">    received: list[</span><span style="color:#79C0FF">int</span><span style="color:#F0F6FC">] </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> []</span></span>
+<span class="line"><span style="color:#F0F6FC">    node.create_subscription(Int32, </span><span style="color:#A5D6FF">'/cafe/returned_cups'</span><span style="color:#F0F6FC">, </span><span style="color:#FF7B72">lambda</span><span style="color:#F0F6FC"> m: received.append(m.data), </span><span style="color:#79C0FF">10</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#FF7B72">    try</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">        deadline </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> time.monotonic() </span><span style="color:#FF7B72">+</span><span style="color:#79C0FF"> 10.0</span></span>
+<span class="line"><span style="color:#FF7B72">        while</span><span style="color:#FF7B72"> not</span><span style="color:#F0F6FC"> received </span><span style="color:#FF7B72">and</span><span style="color:#F0F6FC"> time.monotonic() </span><span style="color:#FF7B72">&lt;</span><span style="color:#F0F6FC"> deadline:</span></span>
+<span class="line"><span style="color:#F0F6FC">            rclpy.spin_once(node, </span><span style="color:#FFA657">timeout_sec</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">0.5</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#FF7B72">    finally</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">        node.destroy_node()</span></span>
+<span class="line"><span style="color:#F0F6FC">        rclpy.shutdown()</span></span>
+<span class="line"><span style="color:#FF7B72">    assert</span><span style="color:#F0F6FC"> received, </span><span style="color:#A5D6FF">'no message on /cafe/returned_cups within 10 s'</span></span>
+<span class="line"><span style="color:#FF7B72">    assert</span><span style="color:#F0F6FC"> received[</span><span style="color:#79C0FF">0</span><span style="color:#F0F6FC">] </span><span style="color:#FF7B72">&gt;=</span><span style="color:#79C0FF"> 5</span></span></code></pre>
 <p>Read the shape. The fixture says what to launch and when it is ready. The test waits with a deadline, not a fixed sleep, so a slow machine does not fail it by luck. In the checked run it passed in about two seconds. Run it with <code>colcon test</code> as before. If the plain <code>launch_testing</code> unittest style from older tutorials fails to collect, use this <code>launch_pytest</code> form.</p>
 <h3 id="step-3-prove-the-test-can-fail">Step 3: Prove the test can fail</h3>
 <p>Change the assertion to <code>received[0] &gt;= 500</code> and run again. It must fail. Change it back. Do this for every test an agent writes.</p>
 <h3 id="step-4-record-a-run">Step 4: Record a run</h3>
 <p>Start the counter, then record for a few seconds:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">ros2</span><span style="color:#A5D6FF"> run</span><span style="color:#A5D6FF"> cuprunner_tasks</span><span style="color:#A5D6FF"> cup_counter</span><span style="color:#E6EDF3"> &amp;</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">ros2</span><span style="color:#A5D6FF"> run</span><span style="color:#A5D6FF"> cuprunner_tasks</span><span style="color:#A5D6FF"> cup_counter</span><span style="color:#F0F6FC"> &amp;</span></span>
 <span class="line"><span style="color:#FFA657">ros2</span><span style="color:#A5D6FF"> bag</span><span style="color:#A5D6FF"> record</span><span style="color:#79C0FF"> -o</span><span style="color:#A5D6FF"> run1</span><span style="color:#79C0FF"> -s</span><span style="color:#A5D6FF"> mcap</span><span style="color:#79C0FF"> --topics</span><span style="color:#A5D6FF"> /cafe/returned_cups</span></span></code></pre>
 <p>Stop the recording with Ctrl+C. In the checked run, five seconds gave six messages. Then:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">ros2</span><span style="color:#A5D6FF"> bag</span><span style="color:#A5D6FF"> info</span><span style="color:#A5D6FF"> run1</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">ros2</span><span style="color:#A5D6FF"> bag</span><span style="color:#A5D6FF"> info</span><span style="color:#A5D6FF"> run1</span></span></code></pre>
 <p>The summary shows the storage id <code>mcap</code>, the ROS distribution <code>lyrical</code>, the duration, and a count per topic. To play it back, stop the live node first so only the recording publishes:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#79C0FF">kill</span><span style="color:#A5D6FF"> %1</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#D2A8FF">kill</span><span style="color:#A5D6FF"> %1</span></span>
 <span class="line"><span style="color:#FFA657">ros2</span><span style="color:#A5D6FF"> bag</span><span style="color:#A5D6FF"> play</span><span style="color:#A5D6FF"> run1</span></span></code></pre>
 <p>Add <code>run1/</code> to <code>.gitignore</code>. Note the size with <code>du -sh run1</code>. For a real mission with a camera, a recording of one run can be many megabytes, so decide what you keep and for how long.</p>
 <h3 id="step-5-a-pipeline-sketch">Step 5: A pipeline sketch</h3>
 <p>A pipeline runs your tests on every push. This is a <strong>sketch</strong>. It was written from the CI documentation and the container’s setup files and was not run on a real runner, so expect to adjust it.</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">unit-and-launch-tests</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  image</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ros:lyrical</span></span>
-<span class="line"><span style="color:#7EE787">  script</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">apt-get update</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">apt-get install -y --no-install-recommends python3-pytest python3-numpy ros-lyrical-launch-pytest</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">. /opt/ros/lyrical/setup.sh</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">colcon build --packages-select cuprunner_interfaces cuprunner_tasks</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">colcon test --packages-select cuprunner_tasks</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">colcon test-result --verbose</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">unit-and-launch-tests</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  image</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">ros:lyrical</span></span>
+<span class="line"><span style="color:#7EE787">  script</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">apt-get update</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">apt-get install -y --no-install-recommends python3-pytest python3-numpy ros-lyrical-launch-pytest</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">. /opt/ros/lyrical/setup.sh</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">colcon build --packages-select cuprunner_interfaces cuprunner_tasks</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">colcon test --packages-select cuprunner_tasks</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#A5D6FF">colcon test-result --verbose</span></span></code></pre>
 <p>It covers the unit and integration layers. It does <strong>not</strong> run the simulation. That layer is slow and heavy, so run it by hand, or on a schedule, and keep its evidence in git as text and a short recording. Say so in the README. A green pipeline that does not run the system test must not be described as “the robot works”.</p>
 <h2 id="4-worked-example-trailmug">4. Worked example: TrailMug</h2>
 <p>TrailMug is fictional, and so is CupRunner. The numbers are invented.</p>
@@ -163,7 +163,7 @@
 <h2 id="5-working-with-ai-agents-on-this">5. Working with AI agents on this</h2>
 <p><strong>What the PDM decides.</strong> Which behaviours must have a test, which tests gate a merge, and what evidence a release needs. Those are your rules, and they come from the risk, not from the code.</p>
 <p><strong>What you delegate, and the exact brief.</strong> Writing the tests, the recording commands and the pipeline file. Adapt this:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write pytest tests for the package cuprunner_tasks (ROS 2 Lyrical, Python).</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write pytest tests for the package cuprunner_tasks (ROS 2 Lyrical, Python).</span></span>
 <span class="line"><span>Behaviour to test, each as its own test:</span></span>
 <span class="line"><span>1. normalise_angle wraps 3*pi/2 to -pi/2.</span></span>
 <span class="line"><span>2. The fetch_cup action server rejects an empty cup_id.</span></span>

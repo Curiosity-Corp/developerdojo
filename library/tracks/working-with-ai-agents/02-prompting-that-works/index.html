@@ -92,7 +92,7 @@
 <p>An <strong>example</strong> is often worth more than a paragraph of description. If you want output in a certain style, show one or two samples. This is called <strong>few-shot prompting</strong> (“shot” means example). Put the examples in a clear block, and say they are examples. Make them varied, because the model copies what it sees. If all three of your examples start with “Check that”, every answer will too.</p>
 <h3 id="use-structure-to-separate-parts">Use structure to separate parts</h3>
 <p>A long prompt mixes instructions, data and examples. The model can confuse them. Use clear labels or tags so each part is easy to find:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>&lt;task&gt;</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>&lt;task&gt;</span></span>
 <span class="line"><span>Summarise the customer notes below in five bullet points for a product owner.</span></span>
 <span class="line"><span>&lt;/task&gt;</span></span>
 <span class="line"><span></span></span>
@@ -137,7 +137,7 @@
 <p><strong>Problem 3: too many cases.</strong> She adds a constraint: “At most eight cases. Include spaces, brackets, a leading plus sign and a leading zero. Include two that must be rejected.”</p>
 <p><strong>Problem 4: it invents.</strong> She adds: “Do not change <code>isValidPhone</code>. If a case would fail with the current code, mark it with a comment <code>// currently fails</code> instead of changing the code.”</p>
 <p>Her final prompt:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>&lt;task&gt;</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>&lt;task&gt;</span></span>
 <span class="line"><span>Draft Vitest test cases for isValidPhone in src/forms/signup.js.</span></span>
 <span class="line"><span>&lt;/task&gt;</span></span>
 <span class="line"><span></span></span>
@@ -164,7 +164,7 @@
 <p><strong>Delegate:</strong> turning your clear instructions into drafts, tests, summaries, translations and reformatting.</p>
 <p><strong>Keep:</strong> the goal, the constraints, the examples (choose them carefully), and the decision about whether the output is good. If you cannot write the prompt clearly, you do not yet know what you want. That is a sign to think first, and perhaps to talk to a customer or a colleague.</p>
 <p><strong>A meta-prompt you can adapt.</strong> You may ask an assistant to help you improve your own prompt:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Here is a prompt I wrote and the answer I got.</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Here is a prompt I wrote and the answer I got.</span></span>
 <span class="line"><span>Prompt: &lt;paste&gt;</span></span>
 <span class="line"><span>Answer: &lt;paste&gt;</span></span>
 <span class="line"><span>What I wanted: &lt;one sentence&gt;</span></span>

@@ -132,7 +132,7 @@
 <p><strong>Implement.</strong> The agent adds the tests first and shows two failing. It changes the function. All tests pass. It reports: “Changed signup.js and signup.test.js. Ran npm test and npm run lint. I did not test in a browser.”</p>
 <p><strong>Verify.</strong> Maya runs <code>npm test</code> herself. She reads the diff: 14 lines in the function, 40 lines of tests. One test name is unclear, and she renames it. She opens the form on the preview site and types the three numbers. They work.</p>
 <p><strong>Merge request.</strong> Description:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Closes #14</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Closes #14</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>What changed: phone check now accepts spaces, brackets and dashes.</span></span>
 <span class="line"><span>AI use: coding agent drafted the fix and six tests on branch issue-14-phone-check.</span></span>
@@ -143,11 +143,11 @@
 <p><strong>Delegate:</strong> exploring code, drafting a plan, writing the change and tests for a clear issue, running the checks, drafting the merge request text.</p>
 <p><strong>Keep:</strong> the issue (what and why), the definition of done, approval of the plan, the review of the diff, the merge decision, and everything above issue level. Epics and the roadmap are not agent work. A good agent can break a milestone that you wrote into issues, and you review them. It cannot decide the milestone.</p>
 <p><strong>Prompts you can adapt:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Explore only. Read &lt;files&gt;. Explain how &lt;feature&gt; works and list anything</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Explore only. Read &lt;files&gt;. Explain how &lt;feature&gt; works and list anything</span></span>
 <span class="line"><span>confusing. Do not edit any file.</span></span></code></pre>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Plan only. For issue &lt;number&gt; (text below), list: steps, files to change, tests</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Plan only. For issue &lt;number&gt; (text below), list: steps, files to change, tests</span></span>
 <span class="line"><span>to add, risks, and what you will NOT change. Wait for my approval.</span></span></code></pre>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Implement the approved plan in small commits. After each step run &lt;test command&gt;.</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Implement the approved plan in small commits. After each step run &lt;test command&gt;.</span></span>
 <span class="line"><span>Stop and ask if you need to change anything outside the plan.</span></span>
 <span class="line"><span>End with: files changed, tests run, what you did not check.</span></span></code></pre>
 <p><strong>How to check:</strong> the tests, the diff, and the running feature. Three separate checks, because each catches different mistakes.</p>

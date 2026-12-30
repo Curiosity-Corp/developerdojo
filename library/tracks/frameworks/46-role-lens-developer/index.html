@@ -109,7 +109,7 @@
 <h2 id="5-working-with-ai-agents-on-this">5. Working with AI agents on this</h2>
 <p><strong>What the PDM decides.</strong> What gets built; the specification; policy; gate levels; what to merge; what to release; when to slow down.</p>
 <p><strong>What is delegated, with the exact brief.</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Goal: add input validation to POST /cafes/:id/reports so that reports</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Goal: add input validation to POST /cafes/:id/reports so that reports</span></span>
 <span class="line"><span>longer than 500 characters are rejected with a clear 400 message.</span></span>
 <span class="line"><span>In scope: src/routes/reports.ts, its tests. Out of scope: everything else,</span></span>
 <span class="line"><span>especially .gitlab-ci.yml, policy/, secrets and the database schema.</span></span>
@@ -117,11 +117,11 @@
 <span class="line"><span>the full test suite pass; the merge request lists the commands you ran.</span></span>
 <span class="line"><span>Rules: follow AGENTS.md. Add no new dependencies. If a decision is</span></span>
 <span class="line"><span>needed, stop and write BLOCKED.md. Add a manifest entry.</span></span></code></pre>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Review merge request !N against issue #M. List every changed file and say</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Review merge request !N against issue #M. List every changed file and say</span></span>
 <span class="line"><span>IN SCOPE or OUT OF SCOPE. List each acceptance criterion with PASS, FAIL</span></span>
 <span class="line"><span>or UNKNOWN and the evidence. List new dependencies and their licences. Do</span></span>
 <span class="line"><span>not approve, merge or change anything.</span></span></code></pre>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Read the last 20 merged merge requests and their manifests. For each,</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Read the last 20 merged merge requests and their manifests. For each,</span></span>
 <span class="line"><span>say which gate (if any) caught a problem and which problems were found</span></span>
 <span class="line"><span>after merge. Output a table. Do not suggest fixes.</span></span></code></pre>
 <p><strong>How to verify.</strong> Read the diff yourself for the first several merges. Run the new tests and one manual check. Open the manifest. Compare the review summary with the real diff. Sample the post-merge table against the incident and bug records.</p>

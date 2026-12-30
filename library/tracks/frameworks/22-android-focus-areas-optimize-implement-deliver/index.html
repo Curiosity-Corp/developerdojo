@@ -70,7 +70,7 @@
 <p><strong>If your product uses AI.</strong> Add a fourth: <strong>quality of the AI part</strong>. You need a fixed set of test cases with known good answers, a score, and a rule such as “no release if the score drops”. This is the MLOps habit. Microsoft’s <a href="https://learn.microsoft.com/en-us/azure/machine-learning/concept-model-management-and-deployment">MLOps overview</a> explains it.</p>
 <p><strong>The PDM’s part.</strong> You pick the measure <strong>before</strong> the build and write it into the epic. Otherwise people pick the number that makes the work look good. You decide what you will do if the measure is bad. You decide when “good enough” is reached and stop.</p>
 <p><strong>The agent’s part.</strong> Agents can pull data from reports, write queries, draw charts, and propose experiments. They can run a test set against a prompt and compare scores. They should not decide which measure matters, and they should not be graded by a measure they can edit.</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Read docs/measures.md. For each measure, write the query or script that</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Read docs/measures.md. For each measure, write the query or script that</span></span>
 <span class="line"><span>computes it from the data in ./data/sample/. Put each script in</span></span>
 <span class="line"><span>scripts/measures/. Add a test with a hand-computed expected value. Do</span></span>
 <span class="line"><span>not change the measure definitions. If a definition is unclear, stop and</span></span>
@@ -135,7 +135,7 @@
 <li><strong>Decide to merge.</strong> Only when the pipeline is green and the review is done.</li>
 </ol>
 <p><strong>The agent’s part.</strong> Write code and tests to the specification, update documents, propose refactors, answer questions about the code, run the checks, and report what it did. The standard operating rule is that an agent works in a <strong>branch</strong>, changes <strong>only what its task names</strong>, and <strong>explains its changes in the merge request</strong>.</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Task: implement acceptance criteria AC-1 to AC-4 in issue #41</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Task: implement acceptance criteria AC-1 to AC-4 in issue #41</span></span>
 <span class="line"><span>(cup return scan). Work on branch feat/return-scan.</span></span>
 <span class="line"><span>Rules:</span></span>
 <span class="line"><span>- Change only files under src/returns/ and tests/returns/.</span></span>
@@ -193,7 +193,7 @@
 </table>
 <p><strong>The PDM’s part.</strong> You own the <strong>go or no-go</strong>. A small, frequent, reversible release is almost always better than a large one. You decide who sees it first (one café, ten percent of users, staff only). You write down how to undo it before you do it. You decide what feedback counts and who reads it. The <a href="/library/fix-forward">fix forward</a> rule applies: when something is wrong, you repair it with a new change, and keep a clear record. You do not hide the old one.</p>
 <p><strong>The agent’s part.</strong> Run the release steps, produce release notes from merged changes, draft customer announcements for your review, group support messages by theme, and draft fixes for reported bugs. Keep a human in the approval step for production, for money and for messages to customers.</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>From the merge requests merged since tag v0.3.0, write release notes</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>From the merge requests merged since tag v0.3.0, write release notes</span></span>
 <span class="line"><span>for customers in plain words, grouped as New, Better, Fixed. Do not</span></span>
 <span class="line"><span>mention internal tools or ticket numbers. Then list, separately, the</span></span>
 <span class="line"><span>three changes with the highest risk and why. Output two sections.</span></span></code></pre>

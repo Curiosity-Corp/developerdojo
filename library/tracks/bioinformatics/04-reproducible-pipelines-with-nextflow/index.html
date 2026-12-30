@@ -63,7 +63,7 @@
 <h2 id="3-step-by-step">3. Step by step</h2>
 <p>You will turn the commands of lesson 3 into a pipeline. Install Nextflow from the official page, and check <code>nextflow -version</code>. You need Java 17 or newer and Docker.</p>
 <h3 id="step-1-make-the-project-layout">Step 1: Make the project layout</h3>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>ecoli-pipeline/</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>ecoli-pipeline/</span></span>
 <span class="line"><span>  main.nf</span></span>
 <span class="line"><span>  nextflow.config</span></span>
 <span class="line"><span>  modules/</span></span>
@@ -75,200 +75,200 @@
 <span class="line"><span>    make_test_data.sh  cut_window.py</span></span></code></pre>
 <h3 id="step-2-write-one-process-per-tool">Step 2: Write one process per tool</h3>
 <p>One process in full. It runs the alignment step from lesson 3. Save this as <code>modules/bwamem2.nf</code>.</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="groovy"><code><span class="line"><span style="color:#E6EDF3">process </span><span style="color:#79C0FF">BWAMEM2_INDEX</span><span style="color:#E6EDF3"> {</span></span>
-<span class="line"><span style="color:#E6EDF3">    container </span><span style="color:#A5D6FF">'quay.io/biocontainers/bwa-mem2:2.3--he70b90d_0'</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="groovy"><code><span class="line"><span style="color:#F0F6FC">process </span><span style="color:#79C0FF">BWAMEM2_INDEX</span><span style="color:#F0F6FC"> {</span></span>
+<span class="line"><span style="color:#F0F6FC">    container </span><span style="color:#A5D6FF">'quay.io/biocontainers/bwa-mem2:2.3--he70b90d_0'</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#79C0FF">    input</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    path fasta</span></span>
+<span class="line"><span style="color:#79C0FF">    input</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    path fasta</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#79C0FF">    output</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    path </span><span style="color:#A5D6FF">"bwamem2"</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">emit</span><span style="color:#E6EDF3">: index</span></span>
+<span class="line"><span style="color:#79C0FF">    output</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    path </span><span style="color:#A5D6FF">"bwamem2"</span><span style="color:#F0F6FC">, </span><span style="color:#79C0FF">emit</span><span style="color:#F0F6FC">: index</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#79C0FF">    script</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#79C0FF">    script</span><span style="color:#F0F6FC">:</span></span>
 <span class="line"><span style="color:#A5D6FF">    """</span></span>
 <span class="line"><span style="color:#A5D6FF">    mkdir bwamem2</span></span>
 <span class="line"><span style="color:#A5D6FF">    bwa-mem2 index -p bwamem2/ref </span><span style="color:#FF7B72">${</span><span style="color:#A5D6FF">fasta</span><span style="color:#FF7B72">}</span></span>
 <span class="line"><span style="color:#A5D6FF">    """</span></span>
-<span class="line"><span style="color:#E6EDF3">}</span></span>
+<span class="line"><span style="color:#F0F6FC">}</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#E6EDF3">process </span><span style="color:#79C0FF">BWAMEM2_MEM</span><span style="color:#E6EDF3"> {</span></span>
-<span class="line"><span style="color:#E6EDF3">    tag </span><span style="color:#A5D6FF">"</span><span style="color:#FF7B72">${</span><span style="color:#A5D6FF">sample</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">"</span></span>
-<span class="line"><span style="color:#E6EDF3">    container </span><span style="color:#A5D6FF">'quay.io/biocontainers/bwa-mem2:2.3--he70b90d_0'</span></span>
+<span class="line"><span style="color:#F0F6FC">process </span><span style="color:#79C0FF">BWAMEM2_MEM</span><span style="color:#F0F6FC"> {</span></span>
+<span class="line"><span style="color:#F0F6FC">    tag </span><span style="color:#A5D6FF">"</span><span style="color:#FF7B72">${</span><span style="color:#A5D6FF">sample</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">"</span></span>
+<span class="line"><span style="color:#F0F6FC">    container </span><span style="color:#A5D6FF">'quay.io/biocontainers/bwa-mem2:2.3--he70b90d_0'</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#79C0FF">    input</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    tuple val(sample), path(reads)</span></span>
-<span class="line"><span style="color:#E6EDF3">    path index</span></span>
+<span class="line"><span style="color:#79C0FF">    input</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    tuple val(sample), path(reads)</span></span>
+<span class="line"><span style="color:#F0F6FC">    path index</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#79C0FF">    output</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    tuple val(sample), path(</span><span style="color:#A5D6FF">"</span><span style="color:#FF7B72">${</span><span style="color:#A5D6FF">sample</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">.sam"</span><span style="color:#E6EDF3">), </span><span style="color:#79C0FF">emit</span><span style="color:#E6EDF3">: sam</span></span>
+<span class="line"><span style="color:#79C0FF">    output</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    tuple val(sample), path(</span><span style="color:#A5D6FF">"</span><span style="color:#FF7B72">${</span><span style="color:#A5D6FF">sample</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">.sam"</span><span style="color:#F0F6FC">), </span><span style="color:#79C0FF">emit</span><span style="color:#F0F6FC">: sam</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#79C0FF">    script</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#79C0FF">    script</span><span style="color:#F0F6FC">:</span></span>
 <span class="line"><span style="color:#A5D6FF">    """</span></span>
 <span class="line"><span style="color:#A5D6FF">    bwa-mem2 mem -t </span><span style="color:#FF7B72">${</span><span style="color:#A5D6FF">task.cpus</span><span style="color:#FF7B72">}</span><span style="color:#FF7B72"> \\</span></span>
 <span class="line"><span style="color:#A5D6FF">        -R '@RG</span><span style="color:#FF7B72">\\</span><span style="color:#A5D6FF">tID:</span><span style="color:#FF7B72">${</span><span style="color:#A5D6FF">sample</span><span style="color:#FF7B72">}\\</span><span style="color:#A5D6FF">tSM:</span><span style="color:#FF7B72">${</span><span style="color:#A5D6FF">sample</span><span style="color:#FF7B72">}\\</span><span style="color:#A5D6FF">tPL:ILLUMINA' </span><span style="color:#FF7B72">\\</span></span>
 <span class="line"><span style="color:#FF7B72">        ${</span><span style="color:#A5D6FF">index</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">/ref </span><span style="color:#FF7B72">${</span><span style="color:#A5D6FF">reads</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF"> &gt; </span><span style="color:#FF7B72">${</span><span style="color:#A5D6FF">sample</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">.sam</span></span>
 <span class="line"><span style="color:#A5D6FF">    """</span></span>
-<span class="line"><span style="color:#E6EDF3">}</span></span></code></pre>
+<span class="line"><span style="color:#F0F6FC">}</span></span></code></pre>
 <p>Write the other modules the same way, with the pinned tags from lesson 3: FastQC, fastp, samtools (sort, and stats with flagstat), bcftools (mpileup, call and filter in one process) and MultiQC 1.35. The bcftools process takes the quality and depth limits as inputs, so they are not buried in a script.</p>
 <h3 id="step-3-connect-them-in-mainnf">Step 3: Connect them in <code>main.nf</code></h3>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="groovy"><code><span class="line"><span style="color:#E6EDF3">include { </span><span style="color:#79C0FF">FASTQC</span><span style="color:#E6EDF3">          } from </span><span style="color:#A5D6FF">'./modules/fastqc.nf'</span></span>
-<span class="line"><span style="color:#E6EDF3">include { </span><span style="color:#79C0FF">FASTP</span><span style="color:#E6EDF3">           } from </span><span style="color:#A5D6FF">'./modules/fastp.nf'</span></span>
-<span class="line"><span style="color:#E6EDF3">include { </span><span style="color:#79C0FF">BWAMEM2_INDEX</span><span style="color:#E6EDF3">   } from </span><span style="color:#A5D6FF">'./modules/bwamem2.nf'</span></span>
-<span class="line"><span style="color:#E6EDF3">include { </span><span style="color:#79C0FF">BWAMEM2_MEM</span><span style="color:#E6EDF3">     } from </span><span style="color:#A5D6FF">'./modules/bwamem2.nf'</span></span>
-<span class="line"><span style="color:#E6EDF3">include { </span><span style="color:#79C0FF">SAMTOOLS_SORT</span><span style="color:#E6EDF3">   } from </span><span style="color:#A5D6FF">'./modules/samtools.nf'</span></span>
-<span class="line"><span style="color:#E6EDF3">include { </span><span style="color:#79C0FF">SAMTOOLS_STATS</span><span style="color:#E6EDF3">  } from </span><span style="color:#A5D6FF">'./modules/samtools.nf'</span></span>
-<span class="line"><span style="color:#E6EDF3">include { </span><span style="color:#79C0FF">BCFTOOLS_CALL</span><span style="color:#E6EDF3">   } from </span><span style="color:#A5D6FF">'./modules/bcftools.nf'</span></span>
-<span class="line"><span style="color:#E6EDF3">include { </span><span style="color:#79C0FF">MULTIQC</span><span style="color:#E6EDF3">         } from </span><span style="color:#A5D6FF">'./modules/multiqc.nf'</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="groovy"><code><span class="line"><span style="color:#F0F6FC">include { </span><span style="color:#79C0FF">FASTQC</span><span style="color:#F0F6FC">          } from </span><span style="color:#A5D6FF">'./modules/fastqc.nf'</span></span>
+<span class="line"><span style="color:#F0F6FC">include { </span><span style="color:#79C0FF">FASTP</span><span style="color:#F0F6FC">           } from </span><span style="color:#A5D6FF">'./modules/fastp.nf'</span></span>
+<span class="line"><span style="color:#F0F6FC">include { </span><span style="color:#79C0FF">BWAMEM2_INDEX</span><span style="color:#F0F6FC">   } from </span><span style="color:#A5D6FF">'./modules/bwamem2.nf'</span></span>
+<span class="line"><span style="color:#F0F6FC">include { </span><span style="color:#79C0FF">BWAMEM2_MEM</span><span style="color:#F0F6FC">     } from </span><span style="color:#A5D6FF">'./modules/bwamem2.nf'</span></span>
+<span class="line"><span style="color:#F0F6FC">include { </span><span style="color:#79C0FF">SAMTOOLS_SORT</span><span style="color:#F0F6FC">   } from </span><span style="color:#A5D6FF">'./modules/samtools.nf'</span></span>
+<span class="line"><span style="color:#F0F6FC">include { </span><span style="color:#79C0FF">SAMTOOLS_STATS</span><span style="color:#F0F6FC">  } from </span><span style="color:#A5D6FF">'./modules/samtools.nf'</span></span>
+<span class="line"><span style="color:#F0F6FC">include { </span><span style="color:#79C0FF">BCFTOOLS_CALL</span><span style="color:#F0F6FC">   } from </span><span style="color:#A5D6FF">'./modules/bcftools.nf'</span></span>
+<span class="line"><span style="color:#F0F6FC">include { </span><span style="color:#79C0FF">MULTIQC</span><span style="color:#F0F6FC">         } from </span><span style="color:#A5D6FF">'./modules/multiqc.nf'</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#E6EDF3">params {</span></span>
-<span class="line"><span style="color:#8B949E">    // CSV with the columns: sample,fastq_1,fastq_2</span></span>
-<span class="line"><span style="color:#79C0FF">    input</span><span style="color:#E6EDF3">: </span><span style="color:#FF7B72">Path</span></span>
-<span class="line"><span style="color:#8B949E">    // Reference genome, FASTA (plain or gzipped)</span></span>
-<span class="line"><span style="color:#79C0FF">    fasta</span><span style="color:#E6EDF3">: </span><span style="color:#FF7B72">Path</span></span>
-<span class="line"><span style="color:#8B949E">    // Minimum variant quality (phred scale) and read depth to keep a call</span></span>
-<span class="line"><span style="color:#79C0FF">    min_qual</span><span style="color:#E6EDF3">: </span><span style="color:#FF7B72">Integer</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> 30</span></span>
-<span class="line"><span style="color:#79C0FF">    min_depth</span><span style="color:#E6EDF3">: </span><span style="color:#FF7B72">Integer</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> 10</span></span>
-<span class="line"><span style="color:#E6EDF3">}</span></span>
+<span class="line"><span style="color:#F0F6FC">params {</span></span>
+<span class="line"><span style="color:#9198A1">    // CSV with the columns: sample,fastq_1,fastq_2</span></span>
+<span class="line"><span style="color:#79C0FF">    input</span><span style="color:#F0F6FC">: </span><span style="color:#FF7B72">Path</span></span>
+<span class="line"><span style="color:#9198A1">    // Reference genome, FASTA (plain or gzipped)</span></span>
+<span class="line"><span style="color:#79C0FF">    fasta</span><span style="color:#F0F6FC">: </span><span style="color:#FF7B72">Path</span></span>
+<span class="line"><span style="color:#9198A1">    // Minimum variant quality (phred scale) and read depth to keep a call</span></span>
+<span class="line"><span style="color:#79C0FF">    min_qual</span><span style="color:#F0F6FC">: </span><span style="color:#FF7B72">Integer</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> 30</span></span>
+<span class="line"><span style="color:#79C0FF">    min_depth</span><span style="color:#F0F6FC">: </span><span style="color:#FF7B72">Integer</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> 10</span></span>
+<span class="line"><span style="color:#F0F6FC">}</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#E6EDF3">workflow {</span></span>
-<span class="line"><span style="color:#79C0FF">    main</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#8B949E">    // Relative paths in the samplesheet count from the folder that holds the samplesheet.</span></span>
-<span class="line"><span style="color:#E6EDF3">    sheet_dir </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> params</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">input</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">parent</span></span>
-<span class="line"><span style="color:#E6EDF3">    ch_reads </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> channel</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">fromPath(params</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">input)</span></span>
-<span class="line"><span style="color:#E6EDF3">        .splitCsv(</span><span style="color:#79C0FF">header</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#E6EDF3">        .map { </span><span style="color:#FFA657">row</span><span style="color:#FF7B72"> -&gt;</span></span>
-<span class="line"><span style="color:#E6EDF3">            tuple(</span></span>
-<span class="line"><span style="color:#E6EDF3">                row</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">sample,</span></span>
-<span class="line"><span style="color:#E6EDF3">                file(sheet_dir</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">resolve(row</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">fastq_1), </span><span style="color:#79C0FF">checkIfExists</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span><span style="color:#E6EDF3">),</span></span>
-<span class="line"><span style="color:#E6EDF3">                file(sheet_dir</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">resolve(row</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">fastq_2), </span><span style="color:#79C0FF">checkIfExists</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#E6EDF3">            )</span></span>
-<span class="line"><span style="color:#E6EDF3">        }</span></span>
+<span class="line"><span style="color:#F0F6FC">workflow {</span></span>
+<span class="line"><span style="color:#79C0FF">    main</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#9198A1">    // Relative paths in the samplesheet count from the folder that holds the samplesheet.</span></span>
+<span class="line"><span style="color:#F0F6FC">    sheet_dir </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> params</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">input</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">parent</span></span>
+<span class="line"><span style="color:#F0F6FC">    ch_reads </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> channel</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">fromPath(params</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">input)</span></span>
+<span class="line"><span style="color:#F0F6FC">        .splitCsv(</span><span style="color:#79C0FF">header</span><span style="color:#F0F6FC">: </span><span style="color:#79C0FF">true</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#F0F6FC">        .map { </span><span style="color:#FFA657">row</span><span style="color:#FF7B72"> -&gt;</span></span>
+<span class="line"><span style="color:#F0F6FC">            tuple(</span></span>
+<span class="line"><span style="color:#F0F6FC">                row</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">sample,</span></span>
+<span class="line"><span style="color:#F0F6FC">                file(sheet_dir</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">resolve(row</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">fastq_1), </span><span style="color:#79C0FF">checkIfExists</span><span style="color:#F0F6FC">: </span><span style="color:#79C0FF">true</span><span style="color:#F0F6FC">),</span></span>
+<span class="line"><span style="color:#F0F6FC">                file(sheet_dir</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">resolve(row</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">fastq_2), </span><span style="color:#79C0FF">checkIfExists</span><span style="color:#F0F6FC">: </span><span style="color:#79C0FF">true</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#F0F6FC">            )</span></span>
+<span class="line"><span style="color:#F0F6FC">        }</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#E6EDF3">    ch_fasta </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> channel</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">value(params</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">fasta)</span></span>
+<span class="line"><span style="color:#F0F6FC">    ch_fasta </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> channel</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">value(params</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">fasta)</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#79C0FF">    FASTQC</span><span style="color:#E6EDF3">(ch_reads)</span></span>
-<span class="line"><span style="color:#79C0FF">    FASTP</span><span style="color:#E6EDF3">(ch_reads)</span></span>
+<span class="line"><span style="color:#79C0FF">    FASTQC</span><span style="color:#F0F6FC">(ch_reads)</span></span>
+<span class="line"><span style="color:#79C0FF">    FASTP</span><span style="color:#F0F6FC">(ch_reads)</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#79C0FF">    BWAMEM2_INDEX</span><span style="color:#E6EDF3">(ch_fasta)</span></span>
-<span class="line"><span style="color:#79C0FF">    BWAMEM2_MEM</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">FASTP</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">out</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">reads, </span><span style="color:#79C0FF">BWAMEM2_INDEX</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">out</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">index)</span></span>
-<span class="line"><span style="color:#79C0FF">    SAMTOOLS_SORT</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">BWAMEM2_MEM</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">out</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">sam)</span></span>
+<span class="line"><span style="color:#79C0FF">    BWAMEM2_INDEX</span><span style="color:#F0F6FC">(ch_fasta)</span></span>
+<span class="line"><span style="color:#79C0FF">    BWAMEM2_MEM</span><span style="color:#F0F6FC">(</span><span style="color:#79C0FF">FASTP</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">out</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">reads, </span><span style="color:#79C0FF">BWAMEM2_INDEX</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">out</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">index)</span></span>
+<span class="line"><span style="color:#79C0FF">    SAMTOOLS_SORT</span><span style="color:#F0F6FC">(</span><span style="color:#79C0FF">BWAMEM2_MEM</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">out</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">sam)</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#79C0FF">    SAMTOOLS_STATS</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">SAMTOOLS_SORT</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">out</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">bam)</span></span>
-<span class="line"><span style="color:#79C0FF">    BCFTOOLS_CALL</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">SAMTOOLS_SORT</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">out</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">bam, ch_fasta, params</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">min_qual, params</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">min_depth)</span></span>
+<span class="line"><span style="color:#79C0FF">    SAMTOOLS_STATS</span><span style="color:#F0F6FC">(</span><span style="color:#79C0FF">SAMTOOLS_SORT</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">out</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">bam)</span></span>
+<span class="line"><span style="color:#79C0FF">    BCFTOOLS_CALL</span><span style="color:#F0F6FC">(</span><span style="color:#79C0FF">SAMTOOLS_SORT</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">out</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">bam, ch_fasta, params</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">min_qual, params</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">min_depth)</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#E6EDF3">    ch_multiqc </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> FASTQC</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">out</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">zip</span></span>
-<span class="line"><span style="color:#E6EDF3">        .mix(</span><span style="color:#79C0FF">FASTP</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">out</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">json)</span></span>
-<span class="line"><span style="color:#E6EDF3">        .mix(</span><span style="color:#79C0FF">SAMTOOLS_STATS</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">out</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">stats)</span></span>
-<span class="line"><span style="color:#E6EDF3">        .mix(</span><span style="color:#79C0FF">SAMTOOLS_STATS</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">out</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">flagstat)</span></span>
-<span class="line"><span style="color:#E6EDF3">        .collect()</span></span>
-<span class="line"><span style="color:#79C0FF">    MULTIQC</span><span style="color:#E6EDF3">(ch_multiqc)</span></span>
+<span class="line"><span style="color:#F0F6FC">    ch_multiqc </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> FASTQC</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">out</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">zip</span></span>
+<span class="line"><span style="color:#F0F6FC">        .mix(</span><span style="color:#79C0FF">FASTP</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">out</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">json)</span></span>
+<span class="line"><span style="color:#F0F6FC">        .mix(</span><span style="color:#79C0FF">SAMTOOLS_STATS</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">out</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">stats)</span></span>
+<span class="line"><span style="color:#F0F6FC">        .mix(</span><span style="color:#79C0FF">SAMTOOLS_STATS</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">out</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">flagstat)</span></span>
+<span class="line"><span style="color:#F0F6FC">        .collect()</span></span>
+<span class="line"><span style="color:#79C0FF">    MULTIQC</span><span style="color:#F0F6FC">(ch_multiqc)</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#79C0FF">    publish</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    bams      </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> SAMTOOLS_SORT</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">out</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">bam</span></span>
-<span class="line"><span style="color:#E6EDF3">    variants  </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> BCFTOOLS_CALL</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">out</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">vcf</span></span>
-<span class="line"><span style="color:#E6EDF3">    multiqc   </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> MULTIQC</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">out</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">report</span></span>
-<span class="line"><span style="color:#E6EDF3">}</span></span>
+<span class="line"><span style="color:#79C0FF">    publish</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    bams      </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> SAMTOOLS_SORT</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">out</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">bam</span></span>
+<span class="line"><span style="color:#F0F6FC">    variants  </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> BCFTOOLS_CALL</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">out</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">vcf</span></span>
+<span class="line"><span style="color:#F0F6FC">    multiqc   </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> MULTIQC</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">out</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">report</span></span>
+<span class="line"><span style="color:#F0F6FC">}</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#E6EDF3">output {</span></span>
-<span class="line"><span style="color:#E6EDF3">    bams {</span></span>
-<span class="line"><span style="color:#E6EDF3">        path </span><span style="color:#A5D6FF">'alignments'</span></span>
-<span class="line"><span style="color:#E6EDF3">    }</span></span>
-<span class="line"><span style="color:#E6EDF3">    variants {</span></span>
-<span class="line"><span style="color:#E6EDF3">        path </span><span style="color:#A5D6FF">'variants'</span></span>
-<span class="line"><span style="color:#E6EDF3">    }</span></span>
-<span class="line"><span style="color:#E6EDF3">    multiqc {</span></span>
-<span class="line"><span style="color:#E6EDF3">        path </span><span style="color:#A5D6FF">'multiqc'</span></span>
-<span class="line"><span style="color:#E6EDF3">    }</span></span>
-<span class="line"><span style="color:#E6EDF3">}</span></span></code></pre>
+<span class="line"><span style="color:#F0F6FC">output {</span></span>
+<span class="line"><span style="color:#F0F6FC">    bams {</span></span>
+<span class="line"><span style="color:#F0F6FC">        path </span><span style="color:#A5D6FF">'alignments'</span></span>
+<span class="line"><span style="color:#F0F6FC">    }</span></span>
+<span class="line"><span style="color:#F0F6FC">    variants {</span></span>
+<span class="line"><span style="color:#F0F6FC">        path </span><span style="color:#A5D6FF">'variants'</span></span>
+<span class="line"><span style="color:#F0F6FC">    }</span></span>
+<span class="line"><span style="color:#F0F6FC">    multiqc {</span></span>
+<span class="line"><span style="color:#F0F6FC">        path </span><span style="color:#A5D6FF">'multiqc'</span></span>
+<span class="line"><span style="color:#F0F6FC">    }</span></span>
+<span class="line"><span style="color:#F0F6FC">}</span></span></code></pre>
 <p>Read it as a recipe. The reads go to FastQC and fastp. The trimmed reads are aligned against the indexed reference, then sorted. The sorted BAM feeds the statistics and the variant caller. MultiQC gathers every report. The <code>publish:</code> section names what leaves the pipeline, and the <code>output</code> block says where each goes.</p>
 <h3 id="step-4-write-the-config">Step 4: Write the config</h3>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="groovy"><code><span class="line"><span style="color:#E6EDF3">manifest {</span></span>
-<span class="line"><span style="color:#E6EDF3">    name </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> 'ecoli-reads-to-report'</span></span>
-<span class="line"><span style="color:#E6EDF3">    description </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> 'Raw Illumina reads to QC, alignments, variants and a MultiQC report'</span></span>
-<span class="line"><span style="color:#E6EDF3">    nextflowVersion </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> '!&gt;=26.10.0'</span></span>
-<span class="line"><span style="color:#E6EDF3">}</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="groovy"><code><span class="line"><span style="color:#F0F6FC">manifest {</span></span>
+<span class="line"><span style="color:#F0F6FC">    name </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> 'ecoli-reads-to-report'</span></span>
+<span class="line"><span style="color:#F0F6FC">    description </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> 'Raw Illumina reads to QC, alignments, variants and a MultiQC report'</span></span>
+<span class="line"><span style="color:#F0F6FC">    nextflowVersion </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> '!&gt;=26.10.0'</span></span>
+<span class="line"><span style="color:#F0F6FC">}</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#8B949E">// Copy published files instead of linking them, so deleting the work folder is safe.</span></span>
-<span class="line"><span style="color:#E6EDF3">workflow</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">output</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">mode </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> 'copy'</span></span>
+<span class="line"><span style="color:#9198A1">// Copy published files instead of linking them, so deleting the work folder is safe.</span></span>
+<span class="line"><span style="color:#F0F6FC">workflow</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">output</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">mode </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> 'copy'</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#E6EDF3">process {</span></span>
-<span class="line"><span style="color:#E6EDF3">    cpus </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> 2</span></span>
-<span class="line"><span style="color:#E6EDF3">    memory </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> '4 GB'</span></span>
-<span class="line"><span style="color:#E6EDF3">    errorStrategy </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> 'terminate'</span></span>
-<span class="line"><span style="color:#E6EDF3">}</span></span>
+<span class="line"><span style="color:#F0F6FC">process {</span></span>
+<span class="line"><span style="color:#F0F6FC">    cpus </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> 2</span></span>
+<span class="line"><span style="color:#F0F6FC">    memory </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> '4 GB'</span></span>
+<span class="line"><span style="color:#F0F6FC">    errorStrategy </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> 'terminate'</span></span>
+<span class="line"><span style="color:#F0F6FC">}</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#E6EDF3">profiles {</span></span>
-<span class="line"><span style="color:#E6EDF3">    docker {</span></span>
-<span class="line"><span style="color:#E6EDF3">        docker</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">enabled </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> true</span></span>
-<span class="line"><span style="color:#E6EDF3">    }</span></span>
-<span class="line"><span style="color:#E6EDF3">    apptainer {</span></span>
-<span class="line"><span style="color:#E6EDF3">        apptainer</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">enabled </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> true</span></span>
-<span class="line"><span style="color:#E6EDF3">        apptainer</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">autoMounts </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> true</span></span>
-<span class="line"><span style="color:#E6EDF3">    }</span></span>
-<span class="line"><span style="color:#E6EDF3">    test {</span></span>
-<span class="line"><span style="color:#E6EDF3">        params</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">input </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> "</span><span style="color:#FF7B72">${</span><span style="color:#A5D6FF">projectDir</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">/tests/samplesheet.csv"</span></span>
-<span class="line"><span style="color:#E6EDF3">        params</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">fasta </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> "</span><span style="color:#FF7B72">${</span><span style="color:#A5D6FF">projectDir</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">/tests/data/ref_25kb.fa"</span></span>
-<span class="line"><span style="color:#E6EDF3">        params</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">min_depth </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> 5</span></span>
-<span class="line"><span style="color:#E6EDF3">    }</span></span>
-<span class="line"><span style="color:#E6EDF3">}</span></span></code></pre>
+<span class="line"><span style="color:#F0F6FC">profiles {</span></span>
+<span class="line"><span style="color:#F0F6FC">    docker {</span></span>
+<span class="line"><span style="color:#F0F6FC">        docker</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">enabled </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> true</span></span>
+<span class="line"><span style="color:#F0F6FC">    }</span></span>
+<span class="line"><span style="color:#F0F6FC">    apptainer {</span></span>
+<span class="line"><span style="color:#F0F6FC">        apptainer</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">enabled </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> true</span></span>
+<span class="line"><span style="color:#F0F6FC">        apptainer</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">autoMounts </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> true</span></span>
+<span class="line"><span style="color:#F0F6FC">    }</span></span>
+<span class="line"><span style="color:#F0F6FC">    test {</span></span>
+<span class="line"><span style="color:#F0F6FC">        params</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">input </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> "</span><span style="color:#FF7B72">${</span><span style="color:#A5D6FF">projectDir</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">/tests/samplesheet.csv"</span></span>
+<span class="line"><span style="color:#F0F6FC">        params</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">fasta </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> "</span><span style="color:#FF7B72">${</span><span style="color:#A5D6FF">projectDir</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">/tests/data/ref_25kb.fa"</span></span>
+<span class="line"><span style="color:#F0F6FC">        params</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">min_depth </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> 5</span></span>
+<span class="line"><span style="color:#F0F6FC">    }</span></span>
+<span class="line"><span style="color:#F0F6FC">}</span></span></code></pre>
 <p>The <code>!&gt;=</code> in <code>nextflowVersion</code> makes the pipeline refuse to start on an older Nextflow. The <code>copy</code> output mode matters. By default, published files are links into the <code>work</code> folder, so deleting <code>work</code> would break them.</p>
 <h3 id="step-5-cut-a-tiny-test-dataset-out-of-real-reads">Step 5: Cut a tiny test dataset out of real reads</h3>
 <p>Use the 500,000-pair slice and BAM from lesson 3. The script takes a window of 25,000 bases of the reference and every read pair that lies fully inside it. Save the two files below in <code>scripts/</code>. This gives about 2,000 real pairs, which is under 1 MB of reads and small enough for git.</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#8B949E">#!/usr/bin/env bash</span></span>
-<span class="line"><span style="color:#8B949E"># Cut a tiny, real test dataset out of a bigger run:</span></span>
-<span class="line"><span style="color:#8B949E"># a 25 kb window of the reference and every read pair that lies fully inside it.</span></span>
-<span class="line"><span style="color:#79C0FF">set</span><span style="color:#79C0FF"> -euo</span><span style="color:#A5D6FF"> pipefail</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#9198A1">#!/usr/bin/env bash</span></span>
+<span class="line"><span style="color:#9198A1"># Cut a tiny, real test dataset out of a bigger run:</span></span>
+<span class="line"><span style="color:#9198A1"># a 25 kb window of the reference and every read pair that lies fully inside it.</span></span>
+<span class="line"><span style="color:#D2A8FF">set</span><span style="color:#79C0FF"> -euo</span><span style="color:#A5D6FF"> pipefail</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#E6EDF3">CONTIG</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">NC_012967.1</span></span>
-<span class="line"><span style="color:#E6EDF3">START</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">3890001</span><span style="color:#8B949E">     # 1-based, inclusive</span></span>
-<span class="line"><span style="color:#E6EDF3">END</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">3915000</span><span style="color:#8B949E">       # 25,000 bases</span></span>
-<span class="line"><span style="color:#E6EDF3">OUT</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">tests/data</span></span>
-<span class="line"><span style="color:#FFA657">mkdir</span><span style="color:#79C0FF"> -p</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$OUT</span><span style="color:#A5D6FF">"</span></span>
+<span class="line"><span style="color:#F0F6FC">CONTIG</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">NC_012967.1</span></span>
+<span class="line"><span style="color:#F0F6FC">START</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">3890001</span><span style="color:#9198A1">     # 1-based, inclusive</span></span>
+<span class="line"><span style="color:#F0F6FC">END</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">3915000</span><span style="color:#9198A1">       # 25,000 bases</span></span>
+<span class="line"><span style="color:#F0F6FC">OUT</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">tests/data</span></span>
+<span class="line"><span style="color:#FFA657">mkdir</span><span style="color:#79C0FF"> -p</span><span style="color:#A5D6FF"> "</span><span style="color:#F0F6FC">$OUT</span><span style="color:#A5D6FF">"</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#E6EDF3">SAMTOOLS</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">quay.io/biocontainers/samtools:1.25--h9dcdb79_0</span></span>
+<span class="line"><span style="color:#F0F6FC">SAMTOOLS</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">quay.io/biocontainers/samtools:1.25--h9dcdb79_0</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#8B949E"># 1. Names of read pairs whose two mates both map inside the window.</span></span>
-<span class="line"><span style="color:#FFA657">docker</span><span style="color:#A5D6FF"> run</span><span style="color:#79C0FF"> --rm</span><span style="color:#79C0FF"> --user</span><span style="color:#A5D6FF"> "$(</span><span style="color:#FFA657">id</span><span style="color:#79C0FF"> -u</span><span style="color:#A5D6FF">):$(</span><span style="color:#FFA657">id</span><span style="color:#79C0FF"> -g</span><span style="color:#A5D6FF">)"</span><span style="color:#79C0FF"> -v</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$PWD</span><span style="color:#A5D6FF">":/work</span><span style="color:#79C0FF"> -w</span><span style="color:#A5D6FF"> /work</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$SAMTOOLS</span><span style="color:#A5D6FF">"</span><span style="color:#FF7B72"> \</span></span>
-<span class="line"><span style="color:#A5D6FF">  samtools</span><span style="color:#A5D6FF"> view</span><span style="color:#A5D6FF"> aln/sub.sorted.bam</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$CONTIG</span><span style="color:#A5D6FF">:</span><span style="color:#E6EDF3">$START</span><span style="color:#A5D6FF">-</span><span style="color:#E6EDF3">$END</span><span style="color:#A5D6FF">"</span><span style="color:#FF7B72"> \</span></span>
-<span class="line"><span style="color:#FF7B72">  |</span><span style="color:#FFA657"> awk</span><span style="color:#79C0FF"> -v</span><span style="color:#A5D6FF"> s="</span><span style="color:#E6EDF3">$START</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF"> -v</span><span style="color:#A5D6FF"> e="</span><span style="color:#E6EDF3">$END</span><span style="color:#A5D6FF">"</span><span style="color:#A5D6FF"> '$9 != 0 &amp;&amp; $4 &gt;= s &amp;&amp; $8 &gt;= s &amp;&amp; $4 &lt;= e &amp;&amp; $8 &lt;= e { print $1 }'</span><span style="color:#FF7B72"> \</span></span>
-<span class="line"><span style="color:#FF7B72">  |</span><span style="color:#FFA657"> sort</span><span style="color:#79C0FF"> -u</span><span style="color:#FF7B72"> &gt;</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$OUT</span><span style="color:#A5D6FF">/pair_names.txt"</span></span>
-<span class="line"><span style="color:#79C0FF">echo</span><span style="color:#A5D6FF"> "pairs inside the window: $(</span><span style="color:#FFA657">wc</span><span style="color:#79C0FF"> -l</span><span style="color:#FF7B72"> &lt;</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$OUT</span><span style="color:#A5D6FF">/pair_names.txt")"</span></span>
+<span class="line"><span style="color:#9198A1"># 1. Names of read pairs whose two mates both map inside the window.</span></span>
+<span class="line"><span style="color:#FFA657">docker</span><span style="color:#A5D6FF"> run</span><span style="color:#79C0FF"> --rm</span><span style="color:#79C0FF"> --user</span><span style="color:#A5D6FF"> "$(</span><span style="color:#FFA657">id</span><span style="color:#79C0FF"> -u</span><span style="color:#A5D6FF">):$(</span><span style="color:#FFA657">id</span><span style="color:#79C0FF"> -g</span><span style="color:#A5D6FF">)"</span><span style="color:#79C0FF"> -v</span><span style="color:#A5D6FF"> "</span><span style="color:#F0F6FC">$PWD</span><span style="color:#A5D6FF">":/work</span><span style="color:#79C0FF"> -w</span><span style="color:#A5D6FF"> /work</span><span style="color:#A5D6FF"> "</span><span style="color:#F0F6FC">$SAMTOOLS</span><span style="color:#A5D6FF">"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#A5D6FF">  samtools</span><span style="color:#A5D6FF"> view</span><span style="color:#A5D6FF"> aln/sub.sorted.bam</span><span style="color:#A5D6FF"> "</span><span style="color:#F0F6FC">$CONTIG</span><span style="color:#A5D6FF">:</span><span style="color:#F0F6FC">$START</span><span style="color:#A5D6FF">-</span><span style="color:#F0F6FC">$END</span><span style="color:#A5D6FF">"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#FF7B72">  |</span><span style="color:#FFA657"> awk</span><span style="color:#79C0FF"> -v</span><span style="color:#A5D6FF"> s="</span><span style="color:#F0F6FC">$START</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF"> -v</span><span style="color:#A5D6FF"> e="</span><span style="color:#F0F6FC">$END</span><span style="color:#A5D6FF">"</span><span style="color:#A5D6FF"> '$9 != 0 &amp;&amp; $4 &gt;= s &amp;&amp; $8 &gt;= s &amp;&amp; $4 &lt;= e &amp;&amp; $8 &lt;= e { print $1 }'</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#FF7B72">  |</span><span style="color:#FFA657"> sort</span><span style="color:#79C0FF"> -u</span><span style="color:#FF7B72"> &gt;</span><span style="color:#A5D6FF"> "</span><span style="color:#F0F6FC">$OUT</span><span style="color:#A5D6FF">/pair_names.txt"</span></span>
+<span class="line"><span style="color:#D2A8FF">echo</span><span style="color:#A5D6FF"> "pairs inside the window: $(</span><span style="color:#FFA657">wc</span><span style="color:#79C0FF"> -l</span><span style="color:#FF7B72"> &lt;</span><span style="color:#A5D6FF"> "</span><span style="color:#F0F6FC">$OUT</span><span style="color:#A5D6FF">/pair_names.txt")"</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#8B949E"># 2. The reference window, and the reads of those pairs, cut with Biopython.</span></span>
-<span class="line"><span style="color:#FFA657">python3</span><span style="color:#A5D6FF"> scripts/cut_window.py</span><span style="color:#A5D6FF"> data/REL606.fa</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$CONTIG</span><span style="color:#A5D6FF">"</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$START</span><span style="color:#A5D6FF">"</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$END</span><span style="color:#A5D6FF">"</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$OUT</span><span style="color:#A5D6FF">/pair_names.txt"</span><span style="color:#FF7B72"> \</span></span>
-<span class="line"><span style="color:#A5D6FF">  data/sub_1.fastq.gz</span><span style="color:#A5D6FF"> data/sub_2.fastq.gz</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$OUT</span><span style="color:#A5D6FF">"</span></span>
-<span class="line"><span style="color:#FFA657">rm</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$OUT</span><span style="color:#A5D6FF">/pair_names.txt"</span></span></code></pre>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A5D6FF">"""Write a reference window and the reads whose names are listed in a file."""</span></span>
-<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> gzip</span></span>
-<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> sys</span></span>
+<span class="line"><span style="color:#9198A1"># 2. The reference window, and the reads of those pairs, cut with Biopython.</span></span>
+<span class="line"><span style="color:#FFA657">python3</span><span style="color:#A5D6FF"> scripts/cut_window.py</span><span style="color:#A5D6FF"> data/REL606.fa</span><span style="color:#A5D6FF"> "</span><span style="color:#F0F6FC">$CONTIG</span><span style="color:#A5D6FF">"</span><span style="color:#A5D6FF"> "</span><span style="color:#F0F6FC">$START</span><span style="color:#A5D6FF">"</span><span style="color:#A5D6FF"> "</span><span style="color:#F0F6FC">$END</span><span style="color:#A5D6FF">"</span><span style="color:#A5D6FF"> "</span><span style="color:#F0F6FC">$OUT</span><span style="color:#A5D6FF">/pair_names.txt"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#A5D6FF">  data/sub_1.fastq.gz</span><span style="color:#A5D6FF"> data/sub_2.fastq.gz</span><span style="color:#A5D6FF"> "</span><span style="color:#F0F6FC">$OUT</span><span style="color:#A5D6FF">"</span></span>
+<span class="line"><span style="color:#FFA657">rm</span><span style="color:#A5D6FF"> "</span><span style="color:#F0F6FC">$OUT</span><span style="color:#A5D6FF">/pair_names.txt"</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A5D6FF">"""Write a reference window and the reads whose names are listed in a file."""</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> gzip</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> sys</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> Bio </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> SeqIO</span></span>
-<span class="line"></span>
-<span class="line"></span>
-<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> main</span><span style="color:#E6EDF3">(reference: </span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">, contig: </span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">, start: </span><span style="color:#79C0FF">int</span><span style="color:#E6EDF3">, end: </span><span style="color:#79C0FF">int</span><span style="color:#E6EDF3">, names_file: </span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">,</span></span>
-<span class="line"><span style="color:#E6EDF3">         reads1: </span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">, reads2: </span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">, outdir: </span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">) -&gt; </span><span style="color:#79C0FF">None</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    record </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> next</span><span style="color:#E6EDF3">(r </span><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> r </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> SeqIO.parse(reference, </span><span style="color:#A5D6FF">"fasta"</span><span style="color:#E6EDF3">) </span><span style="color:#FF7B72">if</span><span style="color:#E6EDF3"> r.id </span><span style="color:#FF7B72">==</span><span style="color:#E6EDF3"> contig)</span></span>
-<span class="line"><span style="color:#E6EDF3">    window </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> record[start </span><span style="color:#FF7B72">-</span><span style="color:#79C0FF"> 1</span><span style="color:#E6EDF3"> : end]               </span><span style="color:#8B949E"># convert 1-based inclusive to a Python slice</span></span>
-<span class="line"><span style="color:#E6EDF3">    window.id, window.description </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> "ref_25kb"</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">""</span></span>
-<span class="line"><span style="color:#E6EDF3">    SeqIO.write(window, </span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"</span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">outdir</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">/ref_25kb.fa"</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">"fasta"</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"></span>
-<span class="line"><span style="color:#FF7B72">    with</span><span style="color:#79C0FF"> open</span><span style="color:#E6EDF3">(names_file) </span><span style="color:#FF7B72">as</span><span style="color:#E6EDF3"> handle:</span></span>
-<span class="line"><span style="color:#E6EDF3">        names </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> {line.strip() </span><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> line </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> handle </span><span style="color:#FF7B72">if</span><span style="color:#E6EDF3"> line.strip()}</span></span>
-<span class="line"><span style="color:#FF7B72">    for</span><span style="color:#E6EDF3"> number, source </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> ((</span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">, reads1), (</span><span style="color:#79C0FF">2</span><span style="color:#E6EDF3">, reads2)):</span></span>
-<span class="line"><span style="color:#FF7B72">        with</span><span style="color:#E6EDF3"> gzip.open(source, </span><span style="color:#A5D6FF">"rt"</span><span style="color:#E6EDF3">) </span><span style="color:#FF7B72">as</span><span style="color:#E6EDF3"> fin, gzip.open(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"</span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">outdir</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">/test_</span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">number</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">.fastq.gz"</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">"wt"</span><span style="color:#E6EDF3">) </span><span style="color:#FF7B72">as</span><span style="color:#E6EDF3"> fout:</span></span>
-<span class="line"><span style="color:#E6EDF3">            kept </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> SeqIO.write((r </span><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> r </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> SeqIO.parse(fin, </span><span style="color:#A5D6FF">"fastq"</span><span style="color:#E6EDF3">) </span><span style="color:#FF7B72">if</span><span style="color:#E6EDF3"> r.id </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> names), fout, </span><span style="color:#A5D6FF">"fastq"</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#79C0FF">        print</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"test_</span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">number</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">.fastq.gz: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">kept</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF"> reads"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#F0F6FC"> Bio </span><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> SeqIO</span></span>
 <span class="line"></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">if</span><span style="color:#79C0FF"> __name__</span><span style="color:#FF7B72"> ==</span><span style="color:#A5D6FF"> "__main__"</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#FF7B72">    if</span><span style="color:#79C0FF"> len</span><span style="color:#E6EDF3">(sys.argv) </span><span style="color:#FF7B72">!=</span><span style="color:#79C0FF"> 9</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">        sys.exit(</span><span style="color:#A5D6FF">"usage: cut_window.py REFERENCE.fa CONTIG START END NAMES.txt READS_1 READS_2 OUTDIR"</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#E6EDF3">    main(sys.argv[</span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">], sys.argv[</span><span style="color:#79C0FF">2</span><span style="color:#E6EDF3">], </span><span style="color:#79C0FF">int</span><span style="color:#E6EDF3">(sys.argv[</span><span style="color:#79C0FF">3</span><span style="color:#E6EDF3">]), </span><span style="color:#79C0FF">int</span><span style="color:#E6EDF3">(sys.argv[</span><span style="color:#79C0FF">4</span><span style="color:#E6EDF3">]), sys.argv[</span><span style="color:#79C0FF">5</span><span style="color:#E6EDF3">], sys.argv[</span><span style="color:#79C0FF">6</span><span style="color:#E6EDF3">], sys.argv[</span><span style="color:#79C0FF">7</span><span style="color:#E6EDF3">], sys.argv[</span><span style="color:#79C0FF">8</span><span style="color:#E6EDF3">])</span></span></code></pre>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> main</span><span style="color:#F0F6FC">(reference: </span><span style="color:#79C0FF">str</span><span style="color:#F0F6FC">, contig: </span><span style="color:#79C0FF">str</span><span style="color:#F0F6FC">, start: </span><span style="color:#79C0FF">int</span><span style="color:#F0F6FC">, end: </span><span style="color:#79C0FF">int</span><span style="color:#F0F6FC">, names_file: </span><span style="color:#79C0FF">str</span><span style="color:#F0F6FC">,</span></span>
+<span class="line"><span style="color:#F0F6FC">         reads1: </span><span style="color:#79C0FF">str</span><span style="color:#F0F6FC">, reads2: </span><span style="color:#79C0FF">str</span><span style="color:#F0F6FC">, outdir: </span><span style="color:#79C0FF">str</span><span style="color:#F0F6FC">) -&gt; </span><span style="color:#79C0FF">None</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    record </span><span style="color:#FF7B72">=</span><span style="color:#D2A8FF"> next</span><span style="color:#F0F6FC">(r </span><span style="color:#FF7B72">for</span><span style="color:#F0F6FC"> r </span><span style="color:#FF7B72">in</span><span style="color:#F0F6FC"> SeqIO.parse(reference, </span><span style="color:#A5D6FF">"fasta"</span><span style="color:#F0F6FC">) </span><span style="color:#FF7B72">if</span><span style="color:#F0F6FC"> r.id </span><span style="color:#FF7B72">==</span><span style="color:#F0F6FC"> contig)</span></span>
+<span class="line"><span style="color:#F0F6FC">    window </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> record[start </span><span style="color:#FF7B72">-</span><span style="color:#79C0FF"> 1</span><span style="color:#F0F6FC"> : end]               </span><span style="color:#9198A1"># convert 1-based inclusive to a Python slice</span></span>
+<span class="line"><span style="color:#F0F6FC">    window.id, window.description </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> "ref_25kb"</span><span style="color:#F0F6FC">, </span><span style="color:#A5D6FF">""</span></span>
+<span class="line"><span style="color:#F0F6FC">    SeqIO.write(window, </span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"</span><span style="color:#FF7B72">{</span><span style="color:#F0F6FC">outdir</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">/ref_25kb.fa"</span><span style="color:#F0F6FC">, </span><span style="color:#A5D6FF">"fasta"</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    with</span><span style="color:#D2A8FF"> open</span><span style="color:#F0F6FC">(names_file) </span><span style="color:#FF7B72">as</span><span style="color:#F0F6FC"> handle:</span></span>
+<span class="line"><span style="color:#F0F6FC">        names </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> {line.strip() </span><span style="color:#FF7B72">for</span><span style="color:#F0F6FC"> line </span><span style="color:#FF7B72">in</span><span style="color:#F0F6FC"> handle </span><span style="color:#FF7B72">if</span><span style="color:#F0F6FC"> line.strip()}</span></span>
+<span class="line"><span style="color:#FF7B72">    for</span><span style="color:#F0F6FC"> number, source </span><span style="color:#FF7B72">in</span><span style="color:#F0F6FC"> ((</span><span style="color:#79C0FF">1</span><span style="color:#F0F6FC">, reads1), (</span><span style="color:#79C0FF">2</span><span style="color:#F0F6FC">, reads2)):</span></span>
+<span class="line"><span style="color:#FF7B72">        with</span><span style="color:#F0F6FC"> gzip.open(source, </span><span style="color:#A5D6FF">"rt"</span><span style="color:#F0F6FC">) </span><span style="color:#FF7B72">as</span><span style="color:#F0F6FC"> fin, gzip.open(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"</span><span style="color:#FF7B72">{</span><span style="color:#F0F6FC">outdir</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">/test_</span><span style="color:#FF7B72">{</span><span style="color:#F0F6FC">number</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">.fastq.gz"</span><span style="color:#F0F6FC">, </span><span style="color:#A5D6FF">"wt"</span><span style="color:#F0F6FC">) </span><span style="color:#FF7B72">as</span><span style="color:#F0F6FC"> fout:</span></span>
+<span class="line"><span style="color:#F0F6FC">            kept </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> SeqIO.write((r </span><span style="color:#FF7B72">for</span><span style="color:#F0F6FC"> r </span><span style="color:#FF7B72">in</span><span style="color:#F0F6FC"> SeqIO.parse(fin, </span><span style="color:#A5D6FF">"fastq"</span><span style="color:#F0F6FC">) </span><span style="color:#FF7B72">if</span><span style="color:#F0F6FC"> r.id </span><span style="color:#FF7B72">in</span><span style="color:#F0F6FC"> names), fout, </span><span style="color:#A5D6FF">"fastq"</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#D2A8FF">        print</span><span style="color:#F0F6FC">(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"test_</span><span style="color:#FF7B72">{</span><span style="color:#F0F6FC">number</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">.fastq.gz: </span><span style="color:#FF7B72">{</span><span style="color:#F0F6FC">kept</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF"> reads"</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">if</span><span style="color:#79C0FF"> __name__</span><span style="color:#FF7B72"> ==</span><span style="color:#A5D6FF"> "__main__"</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#FF7B72">    if</span><span style="color:#D2A8FF"> len</span><span style="color:#F0F6FC">(sys.argv) </span><span style="color:#FF7B72">!=</span><span style="color:#79C0FF"> 9</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">        sys.exit(</span><span style="color:#A5D6FF">"usage: cut_window.py REFERENCE.fa CONTIG START END NAMES.txt READS_1 READS_2 OUTDIR"</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#F0F6FC">    main(sys.argv[</span><span style="color:#79C0FF">1</span><span style="color:#F0F6FC">], sys.argv[</span><span style="color:#79C0FF">2</span><span style="color:#F0F6FC">], </span><span style="color:#79C0FF">int</span><span style="color:#F0F6FC">(sys.argv[</span><span style="color:#79C0FF">3</span><span style="color:#F0F6FC">]), </span><span style="color:#79C0FF">int</span><span style="color:#F0F6FC">(sys.argv[</span><span style="color:#79C0FF">4</span><span style="color:#F0F6FC">]), sys.argv[</span><span style="color:#79C0FF">5</span><span style="color:#F0F6FC">], sys.argv[</span><span style="color:#79C0FF">6</span><span style="color:#F0F6FC">], sys.argv[</span><span style="color:#79C0FF">7</span><span style="color:#F0F6FC">], sys.argv[</span><span style="color:#79C0FF">8</span><span style="color:#F0F6FC">])</span></span></code></pre>
 <p>Then write <code>tests/samplesheet.csv</code>:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>sample,fastq_1,fastq_2</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>sample,fastq_1,fastq_2</span></span>
 <span class="line"><span>subset,data/test_1.fastq.gz,data/test_2.fastq.gz</span></span></code></pre>
 <h3 id="step-6-lint-run-and-run-again">Step 6: Lint, run, and run again</h3>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">nextflow</span><span style="color:#A5D6FF"> lint</span><span style="color:#A5D6FF"> .</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">nextflow</span><span style="color:#A5D6FF"> lint</span><span style="color:#A5D6FF"> .</span></span>
 <span class="line"><span style="color:#FFA657">nextflow</span><span style="color:#A5D6FF"> run</span><span style="color:#A5D6FF"> .</span><span style="color:#79C0FF"> -profile</span><span style="color:#A5D6FF"> test,docker</span><span style="color:#79C0FF"> -output-dir</span><span style="color:#A5D6FF"> results-test</span></span>
 <span class="line"><span style="color:#FFA657">nextflow</span><span style="color:#A5D6FF"> run</span><span style="color:#A5D6FF"> .</span><span style="color:#79C0FF"> -profile</span><span style="color:#A5D6FF"> test,docker</span><span style="color:#79C0FF"> -output-dir</span><span style="color:#A5D6FF"> results-test</span><span style="color:#79C0FF"> -resume</span></span></code></pre>
 <p><code>nextflow lint</code> checks the code against the strict syntax. Outputs go to the folder named by <code>-output-dir</code>, which is <code>results</code> by default.</p>
@@ -276,7 +276,7 @@
 <p>The reference run used the pipeline above with the same pinned tool versions as in lesson 3.</p>
 <p><strong>Lint.</strong> <code>nextflow lint .</code> reported “8 files had no errors”.</p>
 <p><strong>The test run.</strong> On the tiny dataset the run ends with <code>[SUCCESS] completed=8 failed=0 cached=0</code>. Eight tasks ran. They were FastQC, fastp, index, align, sort, statistics, calling and MultiQC. The calls are exactly three:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>ref_25kb  5000   G  T</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>ref_25kb  5000   G  T</span></span>
 <span class="line"><span>ref_25kb  11455  A  AC</span></span>
 <span class="line"><span>ref_25kb  19807  G  T</span></span></code></pre>
 <p>The tiny reads came from the lesson 3 slice, and the same three calls came out of a second tiny set cut from the full dataset. That is a useful sign. It is still a regression check. It says the pipeline gives the same answer as before, not that the answer is true.</p>
@@ -290,7 +290,7 @@
 <h2 id="5-working-with-ai-agents-on-this">5. Working with AI agents on this</h2>
 <p><strong>What the PDM decides.</strong> The Nextflow version the pipeline needs, the tool versions, the test that counts as passing and the outputs that matter. An agent will happily write a pipeline in the style of an old tutorial, with <code>publishDir</code> and no pinned versions.</p>
 <p><strong>What you delegate, and the exact brief.</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write a Nextflow pipeline in this repository. Target Nextflow 26.10 with the</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write a Nextflow pipeline in this repository. Target Nextflow 26.10 with the</span></span>
 <span class="line"><span>strict syntax. Start from my commands in run_by_hand.sh.</span></span>
 <span class="line"><span>Rules:</span></span>
 <span class="line"><span>- One process per tool, in modules/&lt;tool&gt;.nf, one pinned container per</span></span>

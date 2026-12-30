@@ -45,44 +45,44 @@
 <p>HashiCorp’s page <a href="https://developer.hashicorp.com/terraform/intro">What is Terraform</a> gives the standard introduction. The open source fork <a href="https://opentofu.org/docs/">OpenTofu</a> works the same way, with the same language.</p>
 <h3 id="the-pieces-of-a-file">The pieces of a file</h3>
 <p>Here is a small file, annotated:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="hcl"><code><span class="line"><span style="color:#FFA657">terraform</span><span style="color:#E6EDF3"> {</span></span>
-<span class="line"><span style="color:#E6EDF3">  required_version</span><span style="color:#FF7B72"> =</span><span style="color:#A5D6FF"> "&gt;= 1.6"</span></span>
-<span class="line"><span style="color:#FFA657">  required_providers</span><span style="color:#E6EDF3"> {</span></span>
-<span class="line"><span style="color:#E6EDF3">    aws</span><span style="color:#FF7B72"> =</span><span style="color:#E6EDF3"> {</span></span>
-<span class="line"><span style="color:#E6EDF3">      source  </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> "hashicorp/aws"</span></span>
-<span class="line"><span style="color:#E6EDF3">      version </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> "~&gt; 5.0"</span></span>
-<span class="line"><span style="color:#E6EDF3">    }</span></span>
-<span class="line"><span style="color:#E6EDF3">  }</span></span>
-<span class="line"><span style="color:#E6EDF3">}</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="hcl"><code><span class="line"><span style="color:#FFA657">terraform</span><span style="color:#F0F6FC"> {</span></span>
+<span class="line"><span style="color:#F0F6FC">  required_version</span><span style="color:#FF7B72"> =</span><span style="color:#A5D6FF"> "&gt;= 1.6"</span></span>
+<span class="line"><span style="color:#FFA657">  required_providers</span><span style="color:#F0F6FC"> {</span></span>
+<span class="line"><span style="color:#F0F6FC">    aws</span><span style="color:#FF7B72"> =</span><span style="color:#F0F6FC"> {</span></span>
+<span class="line"><span style="color:#F0F6FC">      source  </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> "hashicorp/aws"</span></span>
+<span class="line"><span style="color:#F0F6FC">      version </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> "~&gt; 5.0"</span></span>
+<span class="line"><span style="color:#F0F6FC">    }</span></span>
+<span class="line"><span style="color:#F0F6FC">  }</span></span>
+<span class="line"><span style="color:#F0F6FC">}</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FFA657">provider</span><span style="color:#79C0FF"> "aws"</span><span style="color:#E6EDF3"> {</span></span>
-<span class="line"><span style="color:#E6EDF3">  region</span><span style="color:#FF7B72"> =</span><span style="color:#E6EDF3"> var</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">region</span></span>
-<span class="line"><span style="color:#E6EDF3">}</span></span>
+<span class="line"><span style="color:#FFA657">provider</span><span style="color:#79C0FF"> "aws"</span><span style="color:#F0F6FC"> {</span></span>
+<span class="line"><span style="color:#F0F6FC">  region</span><span style="color:#FF7B72"> =</span><span style="color:#F0F6FC"> var</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">region</span></span>
+<span class="line"><span style="color:#F0F6FC">}</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FFA657">variable</span><span style="color:#79C0FF"> "region"</span><span style="color:#E6EDF3"> {</span></span>
-<span class="line"><span style="color:#E6EDF3">  type</span><span style="color:#FF7B72">    =</span><span style="color:#FF7B72"> string</span></span>
-<span class="line"><span style="color:#E6EDF3">  default</span><span style="color:#FF7B72"> =</span><span style="color:#A5D6FF"> "eu-west-2"</span></span>
-<span class="line"><span style="color:#E6EDF3">}</span></span>
+<span class="line"><span style="color:#FFA657">variable</span><span style="color:#79C0FF"> "region"</span><span style="color:#F0F6FC"> {</span></span>
+<span class="line"><span style="color:#F0F6FC">  type</span><span style="color:#FF7B72">    =</span><span style="color:#FF7B72"> string</span></span>
+<span class="line"><span style="color:#F0F6FC">  default</span><span style="color:#FF7B72"> =</span><span style="color:#A5D6FF"> "eu-west-2"</span></span>
+<span class="line"><span style="color:#F0F6FC">}</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FFA657">resource</span><span style="color:#79C0FF"> "aws_s3_bucket"</span><span style="color:#79C0FF"> "site"</span><span style="color:#E6EDF3"> {</span></span>
-<span class="line"><span style="color:#E6EDF3">  bucket</span><span style="color:#FF7B72"> =</span><span style="color:#A5D6FF"> "trailmug-site-test"</span></span>
-<span class="line"><span style="color:#E6EDF3">  tags</span><span style="color:#FF7B72"> =</span><span style="color:#E6EDF3"> {</span></span>
-<span class="line"><span style="color:#E6EDF3">    owner </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> "maya"</span></span>
-<span class="line"><span style="color:#E6EDF3">    issue </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> "41"</span></span>
-<span class="line"><span style="color:#E6EDF3">  }</span></span>
-<span class="line"><span style="color:#E6EDF3">}</span></span>
+<span class="line"><span style="color:#FFA657">resource</span><span style="color:#79C0FF"> "aws_s3_bucket"</span><span style="color:#79C0FF"> "site"</span><span style="color:#F0F6FC"> {</span></span>
+<span class="line"><span style="color:#F0F6FC">  bucket</span><span style="color:#FF7B72"> =</span><span style="color:#A5D6FF"> "trailmug-site-test"</span></span>
+<span class="line"><span style="color:#F0F6FC">  tags</span><span style="color:#FF7B72"> =</span><span style="color:#F0F6FC"> {</span></span>
+<span class="line"><span style="color:#F0F6FC">    owner </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> "maya"</span></span>
+<span class="line"><span style="color:#F0F6FC">    issue </span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF"> "41"</span></span>
+<span class="line"><span style="color:#F0F6FC">  }</span></span>
+<span class="line"><span style="color:#F0F6FC">}</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FFA657">resource</span><span style="color:#79C0FF"> "aws_s3_bucket_public_access_block"</span><span style="color:#79C0FF"> "site"</span><span style="color:#E6EDF3"> {</span></span>
-<span class="line"><span style="color:#E6EDF3">  bucket</span><span style="color:#FF7B72">                  =</span><span style="color:#E6EDF3"> aws_s3_bucket</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">site</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">id</span></span>
-<span class="line"><span style="color:#E6EDF3">  block_public_acls</span><span style="color:#FF7B72">       =</span><span style="color:#79C0FF"> true</span></span>
-<span class="line"><span style="color:#E6EDF3">  block_public_policy</span><span style="color:#FF7B72">     =</span><span style="color:#79C0FF"> true</span></span>
-<span class="line"><span style="color:#E6EDF3">  ignore_public_acls</span><span style="color:#FF7B72">      =</span><span style="color:#79C0FF"> true</span></span>
-<span class="line"><span style="color:#E6EDF3">  restrict_public_buckets</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> true</span></span>
-<span class="line"><span style="color:#E6EDF3">}</span></span>
+<span class="line"><span style="color:#FFA657">resource</span><span style="color:#79C0FF"> "aws_s3_bucket_public_access_block"</span><span style="color:#79C0FF"> "site"</span><span style="color:#F0F6FC"> {</span></span>
+<span class="line"><span style="color:#F0F6FC">  bucket</span><span style="color:#FF7B72">                  =</span><span style="color:#F0F6FC"> aws_s3_bucket</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">site</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">id</span></span>
+<span class="line"><span style="color:#F0F6FC">  block_public_acls</span><span style="color:#FF7B72">       =</span><span style="color:#79C0FF"> true</span></span>
+<span class="line"><span style="color:#F0F6FC">  block_public_policy</span><span style="color:#FF7B72">     =</span><span style="color:#79C0FF"> true</span></span>
+<span class="line"><span style="color:#F0F6FC">  ignore_public_acls</span><span style="color:#FF7B72">      =</span><span style="color:#79C0FF"> true</span></span>
+<span class="line"><span style="color:#F0F6FC">  restrict_public_buckets</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> true</span></span>
+<span class="line"><span style="color:#F0F6FC">}</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FFA657">output</span><span style="color:#79C0FF"> "bucket_name"</span><span style="color:#E6EDF3"> {</span></span>
-<span class="line"><span style="color:#E6EDF3">  value</span><span style="color:#FF7B72"> =</span><span style="color:#E6EDF3"> aws_s3_bucket</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">site</span><span style="color:#FF7B72">.</span><span style="color:#E6EDF3">bucket</span></span>
-<span class="line"><span style="color:#E6EDF3">}</span></span></code></pre>
+<span class="line"><span style="color:#FFA657">output</span><span style="color:#79C0FF"> "bucket_name"</span><span style="color:#F0F6FC"> {</span></span>
+<span class="line"><span style="color:#F0F6FC">  value</span><span style="color:#FF7B72"> =</span><span style="color:#F0F6FC"> aws_s3_bucket</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">site</span><span style="color:#FF7B72">.</span><span style="color:#F0F6FC">bucket</span></span>
+<span class="line"><span style="color:#F0F6FC">}</span></span></code></pre>
 <p>How to read it:</p>
 <table>
 <thead>
@@ -210,7 +210,7 @@
 </ol>
 <h2 id="4-worked-example-trailmug">4. Worked example: TrailMug</h2>
 <p>Maya needs a test bucket for the site files. Her spec:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Issue 41: test site bucket</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Issue 41: test site bucket</span></span>
 <span class="line"><span>Acceptance criteria</span></span>
 <span class="line"><span>1. One storage bucket named trailmug-site-test, in the UK region from decision D-04.</span></span>
 <span class="line"><span>2. Public access fully blocked (the CDN will read it later, in a separate issue).</span></span>
@@ -226,7 +226,7 @@
 <p><strong>Delegate:</strong> writing the files, explaining each block, running validate and plan in a safe account, summarising a plan, drafting the tag convention.</p>
 <p><strong>Verify:</strong> the plan against the spec; that the second plan is empty; that the real resource matches the claim in the console; no <code>-</code> or <code>-/+</code> you did not expect.</p>
 <p><strong>Prompt to write infrastructure code:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write Terraform (OpenTofu compatible) files for the spec below, in the infra/test</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write Terraform (OpenTofu compatible) files for the spec below, in the infra/test</span></span>
 <span class="line"><span>folder. Use the provider and region in the spec, constrain provider and tool</span></span>
 <span class="line"><span>versions, tag every resource with owner and issue, and create nothing that the</span></span>
 <span class="line"><span>spec does not list. Do not run apply. Run init, validate and plan, and paste the</span></span>
@@ -234,7 +234,7 @@
 <span class="line"><span>anything you assumed.</span></span>
 <span class="line"><span>&lt;paste spec&gt;</span></span></code></pre>
 <p><strong>Prompt to explain a plan to a manager:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Here is a plan output. Summarise it for a product manager: how many resources are</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Here is a plan output. Summarise it for a product manager: how many resources are</span></span>
 <span class="line"><span>created, changed, destroyed and replaced. For every destroy or replace, say what</span></span>
 <span class="line"><span>is lost and whether it can be recovered. Flag anything public, any permission</span></span>
 <span class="line"><span>change and any cost driver. Mark anything you cannot tell. Do not edit the files.</span></span>

@@ -107,7 +107,7 @@
 <li><strong>Few.</strong> Five to ten for one issue. If you need thirty, the issue is too big.</li>
 </ul>
 <p>A useful format is <strong>given, when, then</strong>:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Given the sign-up form is open</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Given the sign-up form is open</span></span>
 <span class="line"><span>When I enter the phone number "07700 900123" and submit</span></span>
 <span class="line"><span>Then the form is accepted and the number is stored as 07700900123</span></span></code></pre>
 <p>Another is a plain checklist of observable facts. Pick one format and use it every time.</p>
@@ -156,7 +156,7 @@
 <p>The <a href="https://code.claude.com/docs/en/best-practices">Claude Code best practices</a> and OpenAI’s <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">practical guide to building agents</a> both stress giving agents clear instructions and a way to verify. A good spec is the best instruction you can write. Anthropic’s <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">prompt engineering overview</a> is a useful reference for the wording.</p>
 <h2 id="4-worked-example-trailmug">4. Worked example: TrailMug</h2>
 <p>Maya has talked to five café owners (invented for practice). Two in Canada said, “I tried to sign up on my phone and it would not accept my number.” She writes the problem in her own words in <code>specs/issue-14-phone.md</code>:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span># Issue 14: phone numbers in local formats</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span># Issue 14: phone numbers in local formats</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>## Problem</span></span>
 <span class="line"><span>Two of five café owners I interviewed could not sign up because the form rejects</span></span>
@@ -195,14 +195,14 @@
 <h2 id="5-working-with-ai-agents-on-this">5. Working with AI agents on this</h2>
 <p><strong>What the 2030 Product Development Manager decides:</strong> the problem, the goal, the scope, the criteria, the risks. <strong>Delegates:</strong> finding gaps, drafting edge cases, drafting test code from criteria, formatting the spec in the template. <strong>Verifies:</strong> each criterion with evidence. <strong>Other disciplines:</strong> design for the look and wording of messages, security and legal for the data rules, finance when cost is a criterion, support when failures would reach customers.</p>
 <p><strong>Prompt to find holes in your spec:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Read this spec. Do not rewrite it and do not add features.</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Read this spec. Do not rewrite it and do not add features.</span></span>
 <span class="line"><span>1. List up to six questions a builder would need answered before starting.</span></span>
 <span class="line"><span>2. Mark any acceptance criterion that could not be tested, and say why.</span></span>
 <span class="line"><span>3. List missing unhappy paths and non-functional criteria (security, privacy,</span></span>
 <span class="line"><span>   accessibility, performance, cost).</span></span>
 <span class="line"><span>4. Say what you assumed anywhere you had to guess.</span></span></code></pre>
 <p><strong>Prompt to turn the final spec into a brief:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Build the work described in specs/issue-14-phone.md on the current branch.</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Build the work described in specs/issue-14-phone.md on the current branch.</span></span>
 <span class="line"><span>Explore and plan first, and wait for my approval of the plan.</span></span>
 <span class="line"><span>Do not do anything listed under "Out of scope".</span></span>
 <span class="line"><span>Add tests for criteria 1 to 6 before changing the code.</span></span>

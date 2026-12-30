@@ -164,7 +164,7 @@
 <p><strong>Verify:</strong> the rules by trying to break them; which identity each job uses; that the applied plan equals the approved plan.</p>
 <p><strong>Never delegate:</strong> creating or widening write credentials, changing protected branch settings, approving production changes.</p>
 <p><strong>Prompt to build the pipeline:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write the pipeline file for infra/ following docs/infra-policy.md. Stages: format</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write the pipeline file for infra/ following docs/infra-policy.md. Stages: format</span></span>
 <span class="line"><span>check, validate, security scan, plan on merge requests with the read-only identity,</span></span>
 <span class="line"><span>apply only on the protected main branch with the write identity and only after the</span></span>
 <span class="line"><span>plan job succeeded, and a scheduled nightly plan that fails on any change. Do not</span></span>
@@ -172,7 +172,7 @@
 <span class="line"><span>identity it uses. List what a person must configure in the platform settings that</span></span>
 <span class="line"><span>you cannot.</span></span></code></pre>
 <p><strong>Prompt to review a plan on a merge request:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Read this plan and the merge request description. Does the plan do what the</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Read this plan and the merge request description. Does the plan do what the</span></span>
 <span class="line"><span>description says and nothing else? List every destroy or replace, every permission</span></span>
 <span class="line"><span>change, every public exposure and every cost driver. Say clearly "approve", or</span></span>
 <span class="line"><span>"do not approve and why". A person decides, not you.</span></span>

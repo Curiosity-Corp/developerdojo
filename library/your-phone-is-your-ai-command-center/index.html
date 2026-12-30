@@ -171,7 +171,7 @@ you walk away.</li>
 </ol>
 <p>This is the command that starts or rejoins a named session. Run it on the host, or from the phone over SSH.</p>
 <p><em>Not verified · stable · on the Linux host</em></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">tmux</span><span style="color:#A5D6FF"> new-session</span><span style="color:#79C0FF"> -A</span><span style="color:#79C0FF"> -s</span><span style="color:#A5D6FF"> work</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">tmux</span><span style="color:#A5D6FF"> new-session</span><span style="color:#79C0FF"> -A</span><span style="color:#79C0FF"> -s</span><span style="color:#A5D6FF"> work</span></span></code></pre>
 <h2 id="worked-example-with-trailmug">Worked example with TrailMug</h2>
 <p>Maya, TrailMug’s product owner, spends Tuesday at three cafés that are testing the cup-return machines. A
 customer reports that the return receipt shows the wrong café name.</p>
@@ -192,10 +192,10 @@ and a brief with a check in it.</p>
 may touch. What check proves it is done.</p>
 <p><strong>What do I delegate to agents, and with what exact brief?</strong> The task inside the session. On the agent ladder this
 is <strong>delegate</strong>. A brief you can adapt and dictate:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#E6EDF3">Goal: &lt;one sentence, the outcome a user would notice&gt;.</span></span>
-<span class="line"><span style="color:#E6EDF3">Limits: only &lt;files or folders&gt;. No new dependencies. Do not push.</span></span>
-<span class="line"><span style="color:#E6EDF3">Done when: &lt;the test or check that passes&gt;.</span></span>
-<span class="line"><span style="color:#E6EDF3">Report: one line, what changed and the command that proves it.</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#F0F6FC">Goal: &lt;one sentence, the outcome a user would notice&gt;.</span></span>
+<span class="line"><span style="color:#F0F6FC">Limits: only &lt;files or folders&gt;. No new dependencies. Do not push.</span></span>
+<span class="line"><span style="color:#F0F6FC">Done when: &lt;the test or check that passes&gt;.</span></span>
+<span class="line"><span style="color:#F0F6FC">Report: one line, what changed and the command that proves it.</span></span></code></pre>
 <p>For a task you hand over and walk away from, add a work order to the brief: reproduce the failure first and explain
 the suspected cause; make the smallest change; run the targeted tests, then the full suite if feasible; save a
 short test report; show the diff stat and the diff; do not push, merge, deploy or touch production; stop on doubt.</p>

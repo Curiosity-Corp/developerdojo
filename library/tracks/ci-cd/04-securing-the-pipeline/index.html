@@ -168,7 +168,7 @@
 <h2 id="4-worked-example-trailmug">4. Worked example: TrailMug</h2>
 <p>Maya reviews the <code>trailmug-site</code> pipeline. She writes the reach list: it can read the source, pull the Node and nginx images, hold a deploy token for the hosting service, and publish the site. She drafts a threat model with an agent’s help, then edits it: “Biggest risks: a leaked deploy token, a malicious package, an agent editing the pipeline to skip tests.”</p>
 <p>She finds the deploy token in a variable that is neither masked nor protected, so any branch pipeline can print it. She does not look for blame. She writes the spec:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Issue 34: harden the pipeline</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Issue 34: harden the pipeline</span></span>
 <span class="line"><span>Acceptance criteria</span></span>
 <span class="line"><span>1. The deploy token is protected and masked, and only the deploy job on the default branch can read it.</span></span>
 <span class="line"><span>2. Secret detection and dependency scanning are required jobs and run on every merge request.</span></span>
@@ -185,12 +185,12 @@
 <p><strong>Delegate:</strong> adding scan jobs, drafting the threat model, triaging findings into “fix now”, “fix later”, “not reachable” with reasons, drafting dependency update merge requests.</p>
 <p><strong>Verify:</strong> a fake secret fails the scan; the pipeline file has code owners; no <code>allow_failure</code> on security jobs; protected variables are only visible on protected branches; each accepted finding has an owner and date.</p>
 <p><strong>Prompt for scan setup:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Add secret detection and dependency scanning to .gitlab-ci.yml using the platform's</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Add secret detection and dependency scanning to .gitlab-ci.yml using the platform's</span></span>
 <span class="line"><span>own templates. They must run on merge requests and must not use allow_failure.</span></span>
 <span class="line"><span>Do not touch application code. Then list every variable the pipeline reads and</span></span>
 <span class="line"><span>whether it appears to be masked or protected. Do not print any values.</span></span></code></pre>
 <p><strong>Prompt to triage findings (you decide):</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Here is a scan report. Group findings into: fix now, fix soon, probably not reachable.</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Here is a scan report. Group findings into: fix now, fix soon, probably not reachable.</span></span>
 <span class="line"><span>For each, give the package, version, advisory id, whether our code calls the</span></span>
 <span class="line"><span>vulnerable function if you can tell, and the smallest fix. Mark where you are guessing.</span></span>
 <span class="line"><span>Do not edit any file and do not suppress any finding.</span></span></code></pre>

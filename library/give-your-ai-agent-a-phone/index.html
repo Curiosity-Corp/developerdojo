@@ -195,7 +195,7 @@ agent call any function: each has its own permission rules and requirements, and
 <h3 id="design-your-app-for-agents">Design your app for agents</h3>
 <p>A good tool is smaller and more reliable than a sequence of taps. If you build the app, give agents named
 actions:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>action: get_delivery_status</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>action: get_delivery_status</span></span>
 <span class="line"><span>input:  { order_id: string }</span></span>
 <span class="line"><span>output: { status: enum, updated_at: timestamp }</span></span>
 <span class="line"><span>policy: signed-in customer; read-only; result logged</span></span>
@@ -241,7 +241,7 @@ that picks “the first device” will one day drive the wrong one.</li>
 </ol>
 <p>This is how the first check looks. It lists every phone the host can see, with its state.</p>
 <p><em>Not verified · stable · on the Linux host</em></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">adb</span><span style="color:#A5D6FF"> devices</span><span style="color:#79C0FF"> -l</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">adb</span><span style="color:#A5D6FF"> devices</span><span style="color:#79C0FF"> -l</span></span></code></pre>
 <h2 id="worked-example-with-trailmug">Worked example with TrailMug</h2>
 <p>TrailMug’s member app lets customers order a mug and return a cup. Maya, the product owner, ships a change to the
 return flow. Before, she checked releases on her own phone at her desk. Now she says one sentence into her phone:
@@ -264,17 +264,17 @@ phone, and that it holds nothing personal. What counts as a pass.</p>
 <p><strong>What do I delegate to agents, and with what exact brief?</strong> The run itself. On the agent ladder this starts at
 <strong>delegate</strong>: one agent, one written brief. Write it as a task contract: goal, scope, actions, evidence and when
 to stop. A brief you can adapt:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#E6EDF3">Goal: prove that the cup-return flow works on the Android test phone.</span></span>
-<span class="line"><span style="color:#E6EDF3">Scope: the test build and synthetic data only. No real accounts.</span></span>
-<span class="line"><span style="color:#E6EDF3">Device: only the phone in $PHONE. Never use another device. Never run adb tcpip.</span></span>
-<span class="line"><span style="color:#E6EDF3">Method: read the screen as text before every action. Act once. Look again and check the</span></span>
-<span class="line"><span style="color:#E6EDF3">change. If nothing changed, stop and tell me what you saw. End on the Home screen.</span></span>
-<span class="line"><span style="color:#E6EDF3">Pass: the screen shows "Return started" and the cup count drops by one.</span></span>
-<span class="line"><span style="color:#E6EDF3">Evidence: before.png, after.png, expected against actual, and the logs.</span></span>
-<span class="line"><span style="color:#E6EDF3">Stop: an unexpected permission prompt, the wrong device, or an error.</span></span>
-<span class="line"><span style="color:#E6EDF3">Do not install, delete, publish or send data without my approval.</span></span>
-<span class="line"><span style="color:#E6EDF3">Output: one line (passed or failed, device, OS version) and a run record with each command,</span></span>
-<span class="line"><span style="color:#E6EDF3">its result and its status. No serials, addresses or account names in the record.</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#F0F6FC">Goal: prove that the cup-return flow works on the Android test phone.</span></span>
+<span class="line"><span style="color:#F0F6FC">Scope: the test build and synthetic data only. No real accounts.</span></span>
+<span class="line"><span style="color:#F0F6FC">Device: only the phone in $PHONE. Never use another device. Never run adb tcpip.</span></span>
+<span class="line"><span style="color:#F0F6FC">Method: read the screen as text before every action. Act once. Look again and check the</span></span>
+<span class="line"><span style="color:#F0F6FC">change. If nothing changed, stop and tell me what you saw. End on the Home screen.</span></span>
+<span class="line"><span style="color:#F0F6FC">Pass: the screen shows "Return started" and the cup count drops by one.</span></span>
+<span class="line"><span style="color:#F0F6FC">Evidence: before.png, after.png, expected against actual, and the logs.</span></span>
+<span class="line"><span style="color:#F0F6FC">Stop: an unexpected permission prompt, the wrong device, or an error.</span></span>
+<span class="line"><span style="color:#F0F6FC">Do not install, delete, publish or send data without my approval.</span></span>
+<span class="line"><span style="color:#F0F6FC">Output: one line (passed or failed, device, OS version) and a run record with each command,</span></span>
+<span class="line"><span style="color:#F0F6FC">its result and its status. No serials, addresses or account names in the record.</span></span></code></pre>
 <p>Before the first run, record the preflight: host system, agent version, device OS version, bridge version and the
 neutral alias of the device. Start every new setup with a read-only task, such as “open Settings and report the OS
 version with a screenshot”, and compare the answer with the phone yourself.</p>

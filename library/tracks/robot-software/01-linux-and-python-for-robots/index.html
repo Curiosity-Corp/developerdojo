@@ -97,10 +97,10 @@
 <p>A <strong>coordinate frame</strong> is a named origin and set of axes used to say where things are. “The cup is at 2 metres” means nothing until you say 2 metres from which frame. Lesson 3 and lesson 4 use frames all the time. For now, remember the rule: <strong>numbers inside your code are in REP 103 units. Convert at the edge, when a person types or reads a value.</strong></p>
 <h2 id="3-step-by-step">3. Step by step</h2>
 <h3 id="step-1-make-a-repository">Step 1: Make a repository</h3>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">mkdir</span><span style="color:#A5D6FF"> robot-software-practice</span><span style="color:#E6EDF3"> &amp;&amp; </span><span style="color:#79C0FF">cd</span><span style="color:#A5D6FF"> robot-software-practice</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">mkdir</span><span style="color:#A5D6FF"> robot-software-practice</span><span style="color:#F0F6FC"> &amp;&amp; </span><span style="color:#D2A8FF">cd</span><span style="color:#A5D6FF"> robot-software-practice</span></span>
 <span class="line"><span style="color:#FFA657">git</span><span style="color:#A5D6FF"> init</span></span></code></pre>
 <p>Add a <code>.gitignore</code> now. ROS builds write three folders that must never be committed:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>build/</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>build/</span></span>
 <span class="line"><span>install/</span></span>
 <span class="line"><span>log/</span></span>
 <span class="line"><span>__pycache__/</span></span>
@@ -110,97 +110,97 @@
 <p>The last two lines keep large recordings out of git. Lesson 6 explains why.</p>
 <h3 id="step-2-write-the-dockerfile">Step 2: Write the Dockerfile</h3>
 <p>A Dockerfile is a recipe for the image. This one starts from the official image and adds the packages the whole track uses. The package names were resolved against the <code>ros:lyrical</code> image; if one fails to install, the official docs are the authority.</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="dockerfile"><code><span class="line"><span style="color:#FF7B72">FROM</span><span style="color:#E6EDF3"> ros:lyrical</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="dockerfile"><code><span class="line"><span style="color:#FF7B72">FROM</span><span style="color:#F0F6FC"> ros:lyrical</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">RUN</span><span style="color:#E6EDF3"> apt-get update &amp;&amp; apt-get install -y --no-install-recommends \</span></span>
-<span class="line"><span style="color:#E6EDF3">    ros-lyrical-ros-gz \</span></span>
-<span class="line"><span style="color:#E6EDF3">    ros-lyrical-navigation2 \</span></span>
-<span class="line"><span style="color:#E6EDF3">    ros-lyrical-nav2-bringup \</span></span>
-<span class="line"><span style="color:#E6EDF3">    ros-lyrical-nav2-minimal-tb3-sim \</span></span>
-<span class="line"><span style="color:#E6EDF3">    ros-lyrical-slam-toolbox \</span></span>
-<span class="line"><span style="color:#E6EDF3">    ros-lyrical-xacro \</span></span>
-<span class="line"><span style="color:#E6EDF3">    ros-lyrical-robot-state-publisher \</span></span>
-<span class="line"><span style="color:#E6EDF3">    ros-lyrical-moveit \</span></span>
-<span class="line"><span style="color:#E6EDF3">    ros-lyrical-moveit-py \</span></span>
-<span class="line"><span style="color:#E6EDF3">    ros-lyrical-moveit-resources-panda-moveit-config \</span></span>
-<span class="line"><span style="color:#E6EDF3">    ros-lyrical-launch-pytest \</span></span>
-<span class="line"><span style="color:#E6EDF3">    ros-lyrical-rosbag2-storage-mcap \</span></span>
-<span class="line"><span style="color:#E6EDF3">    ros-lyrical-tf2-tools \</span></span>
-<span class="line"><span style="color:#E6EDF3">    ros-lyrical-demo-nodes-py \</span></span>
-<span class="line"><span style="color:#E6EDF3">    python3-pytest \</span></span>
-<span class="line"><span style="color:#E6EDF3">    python3-numpy \</span></span>
-<span class="line"><span style="color:#E6EDF3">    python3-pil \</span></span>
-<span class="line"><span style="color:#E6EDF3">    &amp;&amp; rm -rf /var/lib/apt/lists/*</span></span>
+<span class="line"><span style="color:#FF7B72">RUN</span><span style="color:#F0F6FC"> apt-get update &amp;&amp; apt-get install -y --no-install-recommends \</span></span>
+<span class="line"><span style="color:#F0F6FC">    ros-lyrical-ros-gz \</span></span>
+<span class="line"><span style="color:#F0F6FC">    ros-lyrical-navigation2 \</span></span>
+<span class="line"><span style="color:#F0F6FC">    ros-lyrical-nav2-bringup \</span></span>
+<span class="line"><span style="color:#F0F6FC">    ros-lyrical-nav2-minimal-tb3-sim \</span></span>
+<span class="line"><span style="color:#F0F6FC">    ros-lyrical-slam-toolbox \</span></span>
+<span class="line"><span style="color:#F0F6FC">    ros-lyrical-xacro \</span></span>
+<span class="line"><span style="color:#F0F6FC">    ros-lyrical-robot-state-publisher \</span></span>
+<span class="line"><span style="color:#F0F6FC">    ros-lyrical-moveit \</span></span>
+<span class="line"><span style="color:#F0F6FC">    ros-lyrical-moveit-py \</span></span>
+<span class="line"><span style="color:#F0F6FC">    ros-lyrical-moveit-resources-panda-moveit-config \</span></span>
+<span class="line"><span style="color:#F0F6FC">    ros-lyrical-launch-pytest \</span></span>
+<span class="line"><span style="color:#F0F6FC">    ros-lyrical-rosbag2-storage-mcap \</span></span>
+<span class="line"><span style="color:#F0F6FC">    ros-lyrical-tf2-tools \</span></span>
+<span class="line"><span style="color:#F0F6FC">    ros-lyrical-demo-nodes-py \</span></span>
+<span class="line"><span style="color:#F0F6FC">    python3-pytest \</span></span>
+<span class="line"><span style="color:#F0F6FC">    python3-numpy \</span></span>
+<span class="line"><span style="color:#F0F6FC">    python3-pil \</span></span>
+<span class="line"><span style="color:#F0F6FC">    &amp;&amp; rm -rf /var/lib/apt/lists/*</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">WORKDIR</span><span style="color:#E6EDF3"> /work</span></span></code></pre>
+<span class="line"><span style="color:#FF7B72">WORKDIR</span><span style="color:#F0F6FC"> /work</span></span></code></pre>
 <p>Expect a long first build. The packages add over a thousand dependencies and the image is several gigabytes. Build it once:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">docker</span><span style="color:#A5D6FF"> build</span><span style="color:#79C0FF"> -t</span><span style="color:#A5D6FF"> robot-software</span><span style="color:#A5D6FF"> .</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">docker</span><span style="color:#A5D6FF"> build</span><span style="color:#79C0FF"> -t</span><span style="color:#A5D6FF"> robot-software</span><span style="color:#A5D6FF"> .</span></span></code></pre>
 <p>Podman works the same way. Replace <code>docker</code> with <code>podman</code> in every command in this track.</p>
 <h3 id="step-3-run-the-container">Step 3: Run the container</h3>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">docker</span><span style="color:#A5D6FF"> run</span><span style="color:#79C0FF"> -it</span><span style="color:#79C0FF"> --rm</span><span style="color:#79C0FF"> --network=host</span><span style="color:#79C0FF"> -v</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$PWD</span><span style="color:#A5D6FF">":/work</span><span style="color:#A5D6FF"> robot-software</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">docker</span><span style="color:#A5D6FF"> run</span><span style="color:#79C0FF"> -it</span><span style="color:#79C0FF"> --rm</span><span style="color:#79C0FF"> --network=host</span><span style="color:#79C0FF"> -v</span><span style="color:#A5D6FF"> "</span><span style="color:#F0F6FC">$PWD</span><span style="color:#A5D6FF">":/work</span><span style="color:#A5D6FF"> robot-software</span></span></code></pre>
 <p>Each part matters. <code>--rm</code> deletes the container when you leave, so your files must live outside it. <code>-v "$PWD":/work</code> shares your repository into the container. <code>--network=host</code> lets ROS programs find each other. On Linux this is simple. On Docker Desktop for Windows or macOS it behaves differently, and this track was not tested there.</p>
 <p>One more point about files. With Docker, programs inside the container run as <code>root</code>, so files they create in your repository are owned by root. With rootless Podman they are owned by you. If this bothers you, add <code>--user "$(id -u):$(id -g)"</code> and expect some tools to complain about the home folder.</p>
 <h3 id="step-4-check-the-environment">Step 4: Check the environment</h3>
 <p>Inside the container:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">printenv</span><span style="color:#A5D6FF"> ROS_DISTRO</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">printenv</span><span style="color:#A5D6FF"> ROS_DISTRO</span></span>
 <span class="line"><span style="color:#FFA657">python3</span><span style="color:#79C0FF"> --version</span></span></code></pre>
 <p>You should see <code>lyrical</code> and a Python 3 version. The ROS image sets up the environment for you. Sourcing it again does no harm:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#79C0FF">source</span><span style="color:#A5D6FF"> /opt/ros/lyrical/setup.bash</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#D2A8FF">source</span><span style="color:#A5D6FF"> /opt/ros/lyrical/setup.bash</span></span></code></pre>
 <h3 id="step-5-the-two-program-test">Step 5: The two-program test</h3>
 <p>Prove that programs can talk. ROS 2 ships a demo talker and listener. Pick a domain number so you do not hear other people’s robots on a shared network. Then start the talker in the background and the listener in the foreground:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FF7B72">export</span><span style="color:#E6EDF3"> ROS_DOMAIN_ID</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">42</span></span>
-<span class="line"><span style="color:#FFA657">ros2</span><span style="color:#A5D6FF"> run</span><span style="color:#A5D6FF"> demo_nodes_py</span><span style="color:#A5D6FF"> talker</span><span style="color:#FF7B72"> &gt;</span><span style="color:#A5D6FF"> /dev/null</span><span style="color:#FF7B72"> 2&gt;&amp;1</span><span style="color:#E6EDF3"> &amp;</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FF7B72">export</span><span style="color:#F0F6FC"> ROS_DOMAIN_ID</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">42</span></span>
+<span class="line"><span style="color:#FFA657">ros2</span><span style="color:#A5D6FF"> run</span><span style="color:#A5D6FF"> demo_nodes_py</span><span style="color:#A5D6FF"> talker</span><span style="color:#FF7B72"> &gt;</span><span style="color:#A5D6FF"> /dev/null</span><span style="color:#FF7B72"> 2&gt;&amp;1</span><span style="color:#F0F6FC"> &amp;</span></span>
 <span class="line"><span style="color:#FFA657">timeout</span><span style="color:#79C0FF"> -s</span><span style="color:#A5D6FF"> INT</span><span style="color:#79C0FF"> 4</span><span style="color:#A5D6FF"> ros2</span><span style="color:#A5D6FF"> run</span><span style="color:#A5D6FF"> demo_nodes_py</span><span style="color:#A5D6FF"> listener</span></span></code></pre>
 <p>You should see lines such as <code>I heard: [Hello World: 2]</code>. Stop the talker with <code>kill %1</code>. Save what you saw in <code>docs/smoke-test.txt</code>. That file is your first piece of evidence.</p>
 <h3 id="step-6-write-a-function-and-a-test">Step 6: Write a function and a test</h3>
 <p>Create the folders and the first module:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">mkdir</span><span style="color:#79C0FF"> -p</span><span style="color:#A5D6FF"> src/cuprunner_tasks/cuprunner_tasks</span><span style="color:#A5D6FF"> src/cuprunner_tasks/test</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">mkdir</span><span style="color:#79C0FF"> -p</span><span style="color:#A5D6FF"> src/cuprunner_tasks/cuprunner_tasks</span><span style="color:#A5D6FF"> src/cuprunner_tasks/test</span></span>
 <span class="line"><span style="color:#FFA657">touch</span><span style="color:#A5D6FF"> src/cuprunner_tasks/cuprunner_tasks/__init__.py</span></span></code></pre>
 <p><code>src/cuprunner_tasks/cuprunner_tasks/frames.py</code>:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A5D6FF">"""Small helpers that follow REP 103: metres, radians, seconds, right-handed axes."""</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A5D6FF">"""Small helpers that follow REP 103: metres, radians, seconds, right-handed axes."""</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> math</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> math</span></span>
 <span class="line"></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> degrees_to_radians</span><span style="color:#E6EDF3">(degrees: </span><span style="color:#79C0FF">float</span><span style="color:#E6EDF3">) -&gt; </span><span style="color:#79C0FF">float</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> degrees_to_radians</span><span style="color:#F0F6FC">(degrees: </span><span style="color:#79C0FF">float</span><span style="color:#F0F6FC">) -&gt; </span><span style="color:#79C0FF">float</span><span style="color:#F0F6FC">:</span></span>
 <span class="line"><span style="color:#A5D6FF">    """Convert degrees to radians. Do this at the edge, then stay in radians."""</span></span>
-<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#E6EDF3"> math.radians(degrees)</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#F0F6FC"> math.radians(degrees)</span></span>
 <span class="line"></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> normalise_angle</span><span style="color:#E6EDF3">(angle: </span><span style="color:#79C0FF">float</span><span style="color:#E6EDF3">) -&gt; </span><span style="color:#79C0FF">float</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> normalise_angle</span><span style="color:#F0F6FC">(angle: </span><span style="color:#79C0FF">float</span><span style="color:#F0F6FC">) -&gt; </span><span style="color:#79C0FF">float</span><span style="color:#F0F6FC">:</span></span>
 <span class="line"><span style="color:#A5D6FF">    """Wrap an angle in radians into the range [-pi, pi)."""</span></span>
-<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#E6EDF3"> (angle </span><span style="color:#FF7B72">+</span><span style="color:#E6EDF3"> math.pi) </span><span style="color:#FF7B72">%</span><span style="color:#E6EDF3"> (</span><span style="color:#79C0FF">2.0</span><span style="color:#FF7B72"> *</span><span style="color:#E6EDF3"> math.pi) </span><span style="color:#FF7B72">-</span><span style="color:#E6EDF3"> math.pi</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#F0F6FC"> (angle </span><span style="color:#FF7B72">+</span><span style="color:#F0F6FC"> math.pi) </span><span style="color:#FF7B72">%</span><span style="color:#F0F6FC"> (</span><span style="color:#79C0FF">2.0</span><span style="color:#FF7B72"> *</span><span style="color:#F0F6FC"> math.pi) </span><span style="color:#FF7B72">-</span><span style="color:#F0F6FC"> math.pi</span></span>
 <span class="line"></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> yaw_to_quaternion</span><span style="color:#E6EDF3">(yaw: </span><span style="color:#79C0FF">float</span><span style="color:#E6EDF3">) -&gt; tuple[</span><span style="color:#79C0FF">float</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">float</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">float</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">float</span><span style="color:#E6EDF3">]:</span></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> yaw_to_quaternion</span><span style="color:#F0F6FC">(yaw: </span><span style="color:#79C0FF">float</span><span style="color:#F0F6FC">) -&gt; tuple[</span><span style="color:#79C0FF">float</span><span style="color:#F0F6FC">, </span><span style="color:#79C0FF">float</span><span style="color:#F0F6FC">, </span><span style="color:#79C0FF">float</span><span style="color:#F0F6FC">, </span><span style="color:#79C0FF">float</span><span style="color:#F0F6FC">]:</span></span>
 <span class="line"><span style="color:#A5D6FF">    """Turn a turn about the z axis (radians) into a quaternion (x, y, z, w)."""</span></span>
-<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#E6EDF3"> (</span><span style="color:#79C0FF">0.0</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">0.0</span><span style="color:#E6EDF3">, math.sin(yaw </span><span style="color:#FF7B72">/</span><span style="color:#79C0FF"> 2.0</span><span style="color:#E6EDF3">), math.cos(yaw </span><span style="color:#FF7B72">/</span><span style="color:#79C0FF"> 2.0</span><span style="color:#E6EDF3">))</span></span></code></pre>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#F0F6FC"> (</span><span style="color:#79C0FF">0.0</span><span style="color:#F0F6FC">, </span><span style="color:#79C0FF">0.0</span><span style="color:#F0F6FC">, math.sin(yaw </span><span style="color:#FF7B72">/</span><span style="color:#79C0FF"> 2.0</span><span style="color:#F0F6FC">), math.cos(yaw </span><span style="color:#FF7B72">/</span><span style="color:#79C0FF"> 2.0</span><span style="color:#F0F6FC">))</span></span></code></pre>
 <p>A <strong>quaternion</strong> is the four-number form ROS uses for a rotation. You need only the z-axis case for a robot that drives on a floor.</p>
 <p><code>src/cuprunner_tasks/test/test_frames.py</code>:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> math</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> math</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> pytest</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> pytest</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> cuprunner_tasks.frames </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> degrees_to_radians, normalise_angle, yaw_to_quaternion</span></span>
-<span class="line"></span>
-<span class="line"></span>
-<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> test_degrees_to_radians</span><span style="color:#E6EDF3">() -&gt; </span><span style="color:#79C0FF">None</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#FF7B72">    assert</span><span style="color:#E6EDF3"> degrees_to_radians(</span><span style="color:#79C0FF">180.0</span><span style="color:#E6EDF3">) </span><span style="color:#FF7B72">==</span><span style="color:#E6EDF3"> pytest.approx(math.pi)</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#F0F6FC"> cuprunner_tasks.frames </span><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> degrees_to_radians, normalise_angle, yaw_to_quaternion</span></span>
 <span class="line"></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> test_normalise_angle_wraps</span><span style="color:#E6EDF3">() -&gt; </span><span style="color:#79C0FF">None</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#FF7B72">    assert</span><span style="color:#E6EDF3"> normalise_angle(</span><span style="color:#79C0FF">3.0</span><span style="color:#FF7B72"> *</span><span style="color:#E6EDF3"> math.pi </span><span style="color:#FF7B72">/</span><span style="color:#79C0FF"> 2.0</span><span style="color:#E6EDF3">) </span><span style="color:#FF7B72">==</span><span style="color:#E6EDF3"> pytest.approx(</span><span style="color:#FF7B72">-</span><span style="color:#E6EDF3">math.pi </span><span style="color:#FF7B72">/</span><span style="color:#79C0FF"> 2.0</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#FF7B72">    assert</span><span style="color:#E6EDF3"> normalise_angle(</span><span style="color:#FF7B72">-</span><span style="color:#79C0FF">3.0</span><span style="color:#FF7B72"> *</span><span style="color:#E6EDF3"> math.pi </span><span style="color:#FF7B72">/</span><span style="color:#79C0FF"> 2.0</span><span style="color:#E6EDF3">) </span><span style="color:#FF7B72">==</span><span style="color:#E6EDF3"> pytest.approx(math.pi </span><span style="color:#FF7B72">/</span><span style="color:#79C0FF"> 2.0</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> test_degrees_to_radians</span><span style="color:#F0F6FC">() -&gt; </span><span style="color:#79C0FF">None</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#FF7B72">    assert</span><span style="color:#F0F6FC"> degrees_to_radians(</span><span style="color:#79C0FF">180.0</span><span style="color:#F0F6FC">) </span><span style="color:#FF7B72">==</span><span style="color:#F0F6FC"> pytest.approx(math.pi)</span></span>
 <span class="line"></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> test_quarter_turn_points_along_y</span><span style="color:#E6EDF3">() -&gt; </span><span style="color:#79C0FF">None</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#8B949E">    # REP 103: x forward, y left, z up. A positive quarter turn about z turns x into y.</span></span>
-<span class="line"><span style="color:#E6EDF3">    x, y, z, w </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> yaw_to_quaternion(math.pi </span><span style="color:#FF7B72">/</span><span style="color:#79C0FF"> 2.0</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#FF7B72">    assert</span><span style="color:#E6EDF3"> (x, y) </span><span style="color:#FF7B72">==</span><span style="color:#E6EDF3"> (</span><span style="color:#79C0FF">0.0</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">0.0</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#FF7B72">    assert</span><span style="color:#E6EDF3"> z </span><span style="color:#FF7B72">==</span><span style="color:#E6EDF3"> pytest.approx(math.sqrt(</span><span style="color:#79C0FF">0.5</span><span style="color:#E6EDF3">))</span></span>
-<span class="line"><span style="color:#FF7B72">    assert</span><span style="color:#E6EDF3"> w </span><span style="color:#FF7B72">==</span><span style="color:#E6EDF3"> pytest.approx(math.sqrt(</span><span style="color:#79C0FF">0.5</span><span style="color:#E6EDF3">))</span></span></code></pre>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> test_normalise_angle_wraps</span><span style="color:#F0F6FC">() -&gt; </span><span style="color:#79C0FF">None</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#FF7B72">    assert</span><span style="color:#F0F6FC"> normalise_angle(</span><span style="color:#79C0FF">3.0</span><span style="color:#FF7B72"> *</span><span style="color:#F0F6FC"> math.pi </span><span style="color:#FF7B72">/</span><span style="color:#79C0FF"> 2.0</span><span style="color:#F0F6FC">) </span><span style="color:#FF7B72">==</span><span style="color:#F0F6FC"> pytest.approx(</span><span style="color:#FF7B72">-</span><span style="color:#F0F6FC">math.pi </span><span style="color:#FF7B72">/</span><span style="color:#79C0FF"> 2.0</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#FF7B72">    assert</span><span style="color:#F0F6FC"> normalise_angle(</span><span style="color:#FF7B72">-</span><span style="color:#79C0FF">3.0</span><span style="color:#FF7B72"> *</span><span style="color:#F0F6FC"> math.pi </span><span style="color:#FF7B72">/</span><span style="color:#79C0FF"> 2.0</span><span style="color:#F0F6FC">) </span><span style="color:#FF7B72">==</span><span style="color:#F0F6FC"> pytest.approx(math.pi </span><span style="color:#FF7B72">/</span><span style="color:#79C0FF"> 2.0</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> test_quarter_turn_points_along_y</span><span style="color:#F0F6FC">() -&gt; </span><span style="color:#79C0FF">None</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#9198A1">    # REP 103: x forward, y left, z up. A positive quarter turn about z turns x into y.</span></span>
+<span class="line"><span style="color:#F0F6FC">    x, y, z, w </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> yaw_to_quaternion(math.pi </span><span style="color:#FF7B72">/</span><span style="color:#79C0FF"> 2.0</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#FF7B72">    assert</span><span style="color:#F0F6FC"> (x, y) </span><span style="color:#FF7B72">==</span><span style="color:#F0F6FC"> (</span><span style="color:#79C0FF">0.0</span><span style="color:#F0F6FC">, </span><span style="color:#79C0FF">0.0</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#FF7B72">    assert</span><span style="color:#F0F6FC"> z </span><span style="color:#FF7B72">==</span><span style="color:#F0F6FC"> pytest.approx(math.sqrt(</span><span style="color:#79C0FF">0.5</span><span style="color:#F0F6FC">))</span></span>
+<span class="line"><span style="color:#FF7B72">    assert</span><span style="color:#F0F6FC"> w </span><span style="color:#FF7B72">==</span><span style="color:#F0F6FC"> pytest.approx(math.sqrt(</span><span style="color:#79C0FF">0.5</span><span style="color:#F0F6FC">))</span></span></code></pre>
 <p>Run it from the package folder:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#79C0FF">cd</span><span style="color:#A5D6FF"> src/cuprunner_tasks</span><span style="color:#E6EDF3"> &amp;&amp; </span><span style="color:#FFA657">python3</span><span style="color:#79C0FF"> -m</span><span style="color:#A5D6FF"> pytest</span><span style="color:#79C0FF"> -q</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#D2A8FF">cd</span><span style="color:#A5D6FF"> src/cuprunner_tasks</span><span style="color:#F0F6FC"> &amp;&amp; </span><span style="color:#FFA657">python3</span><span style="color:#79C0FF"> -m</span><span style="color:#A5D6FF"> pytest</span><span style="color:#79C0FF"> -q</span></span></code></pre>
 <p>Three tests should pass. Then commit.</p>
 <h2 id="4-worked-example-trailmug">4. Worked example: TrailMug</h2>
 <p>TrailMug is fictional. It makes reusable cups for cafés. In this track the founder imagines a small robot, which the team calls <strong>CupRunner</strong>, that collects returned cups from a shelf and brings them to the counter. Nothing here is a real product. Every robot in this track is simulated, and every number in the example is invented for teaching.</p>
@@ -214,7 +214,7 @@
 <h2 id="5-working-with-ai-agents-on-this">5. Working with AI agents on this</h2>
 <p><strong>What the PDM decides.</strong> The distribution and version the team builds on, the unit rules, what the environment must contain and what must stay out of git.</p>
 <p><strong>What you delegate, and the exact brief.</strong> The Dockerfile, the <code>.gitignore</code> and the first tests are good first tasks for an agent. You use one agent, one step at a time, and read each result. Adapt this brief:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write a Dockerfile for a ROS 2 development image.</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write a Dockerfile for a ROS 2 development image.</span></span>
 <span class="line"><span>Base image: ros:lyrical (ROS 2 Lyrical Luth, Ubuntu). Do not use any other release.</span></span>
 <span class="line"><span>Install with apt only, from the ros-lyrical-* packages, the following: &lt;your list&gt;.</span></span>
 <span class="line"><span>Rules: one RUN layer for apt, remove /var/lib/apt/lists afterwards,</span></span>

@@ -167,7 +167,7 @@
 <h2 id="5-working-with-ai-agents-on-this">5. Working with AI agents on this</h2>
 <p>What to delegate: drafting the ladder table from your notes, finding where rules are missing, writing a first version of a rule in a format you specify, and checking your rules for vague words. What you must do yourself: decide the short list of human-only decisions, decide the reason behind each rule, and decide the budget.</p>
 <p>A prompt you can adapt:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Here is my list of current agent work (below). For each item, tell me which rung of</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Here is my list of current agent work (below). For each item, tell me which rung of</span></span>
 <span class="line"><span>this ladder it is on: use, delegate, orchestrate, govern. Quote the line that shows it.</span></span>
 <span class="line"><span>If you cannot tell, say "unclear" and ask one question. Do not suggest improvements yet.</span></span></code></pre>
 <p>How to check the output: compare each answer with the line it quotes. If the agent says an item is “governed”, ask where the rule is written and what stops a session from breaking it. An answer without a file name is not evidence.</p>
@@ -191,11 +191,11 @@
 <li><strong>Write your first rule</strong> in <code>README.md</code>, with a reason and the mechanism that enforces it.</li>
 <li><strong>Prove one rule is a switch, not a suggestion</strong> (needs a Claude Code account). Create a file <code>.env</code> containing the fake text <code>TRAILMUG_DEMO_KEY=not-a-real-secret</code>. Create <code>.claude/settings.json</code>:</li>
 </ol>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E6EDF3">{</span></span>
-<span class="line"><span style="color:#7EE787">  "permissions"</span><span style="color:#E6EDF3">: {</span></span>
-<span class="line"><span style="color:#7EE787">    "deny"</span><span style="color:#E6EDF3">: [</span><span style="color:#A5D6FF">"Read(./.env)"</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">"Read(./.env.*)"</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">"Read(./secrets/**)"</span><span style="color:#E6EDF3">]</span></span>
-<span class="line"><span style="color:#E6EDF3">  }</span></span>
-<span class="line"><span style="color:#E6EDF3">}</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#F0F6FC">{</span></span>
+<span class="line"><span style="color:#7EE787">  "permissions"</span><span style="color:#F0F6FC">: {</span></span>
+<span class="line"><span style="color:#7EE787">    "deny"</span><span style="color:#F0F6FC">: [</span><span style="color:#A5D6FF">"Read(./.env)"</span><span style="color:#F0F6FC">, </span><span style="color:#A5D6FF">"Read(./.env.*)"</span><span style="color:#F0F6FC">, </span><span style="color:#A5D6FF">"Read(./secrets/**)"</span><span style="color:#F0F6FC">]</span></span>
+<span class="line"><span style="color:#F0F6FC">  }</span></span>
+<span class="line"><span style="color:#F0F6FC">}</span></span></code></pre>
 <p>Start Claude Code in the folder and ask it to read <code>.env</code>. It cannot: the permission rule removes that action. Write in the log what happened. Never put a real secret in this file, then or later.
 6. <strong>Note the limit.</strong> The rule above covers Claude’s file tools, not every command that could print the file. Write one sentence on what else you would have to block. Lesson 4 closes this gap.
 7. <strong>Log one decision</strong> with the date and your name.</p>

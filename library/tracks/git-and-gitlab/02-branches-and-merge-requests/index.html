@@ -40,7 +40,7 @@
 </table>
 <h2 id="2-key-ideas-explained">2. Key ideas, explained</h2>
 <h3 id="the-flow">The flow</h3>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>issue -&gt; branch -&gt; commits -&gt; push -&gt; merge request -&gt; pipeline + review</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>issue -&gt; branch -&gt; commits -&gt; push -&gt; merge request -&gt; pipeline + review</span></span>
 <span class="line"><span>      -&gt; approval -&gt; merge -&gt; (deploy) -&gt; issue closes</span></span></code></pre>
 <p>One issue, one branch, one MR. The MR description says “Closes #14”, and when the MR is merged, the issue closes by itself.</p>
 <h3 id="what-a-good-merge-request-contains">What a good merge request contains</h3>
@@ -130,7 +130,7 @@
 <h2 id="4-worked-example-trailmug">4. Worked example: TrailMug</h2>
 <p>In the TrailMug repository, Maya has protected <code>master</code>: no direct pushes, no force pushes, merge only through an MR. She wrote <code>CONTRIBUTING.md</code> and an MR template.</p>
 <p>Her coding agent finished issue 14 on <code>issue-14-phone-check</code>. The agent opened a draft MR with this description, which Maya then edited:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Closes #14</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Closes #14</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>What and why</span></span>
 <span class="line"><span>The phone check rejected numbers typed with spaces or brackets, which blocked two</span></span>
@@ -156,12 +156,12 @@
 <p><strong>Delegate:</strong> opening a draft MR, drafting the description from the diff and the spec, running the pipeline, a hint-only first review, resolving simple conflicts.</p>
 <p><strong>Verify:</strong> you rewrite or confirm the “what and why”, “AI use” and “not checked” lines. The agent does not know what you decided or checked, so it must not write those lines from its own guess.</p>
 <p><strong>Prompt to draft an MR description:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Draft a merge request description from this diff and spec, using the headings:</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Draft a merge request description from this diff and spec, using the headings:</span></span>
 <span class="line"><span>What and why, How checked, AI use, Risk and recovery, Not checked.</span></span>
 <span class="line"><span>Use only facts in the diff, the test output and the spec. For AI use, write only</span></span>
 <span class="line"><span>"&lt;fill in by owner&gt;". Do not claim anything was tested unless the output below shows it.</span></span></code></pre>
 <p><strong>Prompt for a hint-only first review</strong> (you still review):</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Review this diff against the spec. List up to eight possible problems by risk:</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Review this diff against the spec. List up to eight possible problems by risk:</span></span>
 <span class="line"><span>wrong behaviour, missing edge cases, weakened or removed tests, new dependencies,</span></span>
 <span class="line"><span>silent error handling, secrets, changes outside the spec. Name file and line.</span></span>
 <span class="line"><span>You may not edit anything.</span></span></code></pre>

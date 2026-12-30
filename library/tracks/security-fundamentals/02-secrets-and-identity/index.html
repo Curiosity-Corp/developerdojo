@@ -184,13 +184,13 @@
 <p><strong>Verify:</strong> the old secret fails; provider logs reviewed; the scanner is clean on the branch and on history; the agent did not copy the secret elsewhere.</p>
 <p><strong>Never delegate:</strong> deciding whether a leak must be reported to customers or authorities, or the act of generating long-lived production keys.</p>
 <p><strong>Prompt to remove a secret:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>This file contains a hard-coded credential. Replace it with a read from the</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>This file contains a hard-coded credential. Replace it with a read from the</span></span>
 <span class="line"><span>environment variable named in the spec. Add a startup check that fails with a clear</span></span>
 <span class="line"><span>message if the variable is missing, without printing its value. Do not print, copy,</span></span>
 <span class="line"><span>log or send the value anywhere, including in your summary. Do not rewrite git</span></span>
 <span class="line"><span>history. Tell me the file and line of every other place you find a similar value.</span></span></code></pre>
 <p><strong>Prompt to write a leak note:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write a blameless incident note from these facts: how the secret leaked, how long</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write a blameless incident note from these facts: how the secret leaked, how long</span></span>
 <span class="line"><span>it was exposed, what it could do, what was rotated and when, and what log review</span></span>
 <span class="line"><span>showed. End with the one gate that would have prevented it. Do not include the</span></span>
 <span class="line"><span>secret or any part of it. Mark anything you are unsure about.</span></span>

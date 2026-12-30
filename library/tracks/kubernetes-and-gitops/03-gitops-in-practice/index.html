@@ -119,7 +119,7 @@
 <p>Separating code from configuration keeps the cluster’s history clean: every line of its history is a deployment decision.</p>
 <h3 id="repository-layout">Repository layout</h3>
 <p>A simple layout that reads well:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>config-repo/</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>config-repo/</span></span>
 <span class="line"><span>  apps/</span></span>
 <span class="line"><span>    signup/</span></span>
 <span class="line"><span>      base/            # manifests common to all environments</span></span>
@@ -200,13 +200,13 @@
 <p><strong>Delegate:</strong> writing the manifest change, opening the merge request, writing the promotion request, explaining what the tool shows, drafting the change record from the diff.</p>
 <p><strong>Verify:</strong> the diff against the spec; the live state read-only; that git and live agree; that no human or agent applied anything by hand.</p>
 <p><strong>Prompt for a GitOps change:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>In the configuration repository, on a new branch, change only the image digest of</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>In the configuration repository, on a new branch, change only the image digest of</span></span>
 <span class="line"><span>the signup deployment in overlays/test to &lt;digest&gt;. Do not change replicas,</span></span>
 <span class="line"><span>resources or any other file. Open a merge request with: what and why, how it will be</span></span>
 <span class="line"><span>checked (ready pods, digest), and rollback by a forward-fix merge request. Do not</span></span>
 <span class="line"><span>apply anything to the cluster and do not hold cluster credentials. Show the diff first.</span></span></code></pre>
 <p><strong>Prompt for read-only verification:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Using read-only access only, report for the signup deployment in the test</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Using read-only access only, report for the signup deployment in the test</span></span>
 <span class="line"><span>namespace: the image digest running, desired and ready replica counts, the last</span></span>
 <span class="line"><span>sync status from the GitOps tool, and whether any live setting differs from git.</span></span>
 <span class="line"><span>Do not change anything. If you cannot tell, say so.</span></span></code></pre>

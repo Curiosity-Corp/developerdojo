@@ -215,7 +215,7 @@
 <h2 id="4-worked-example-trailmug">4. Worked example: TrailMug</h2>
 <p>TrailMug’s site has a preview per merge request and a production site. Maya decides: no staging yet, because the site is small and previews give her what she needs. Production is deployed automatically from the default branch after the pipeline passes, because the site holds no payments and a bad release costs a bad afternoon, not a lost customer. The subscription service, when it exists, will get a human approval, because it will hold payments.</p>
 <p>She writes the spec:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Issue 31: previews and production deploy</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Issue 31: previews and production deploy</span></span>
 <span class="line"><span>Acceptance criteria</span></span>
 <span class="line"><span>1. Each merge request gets a preview address, removed when the MR closes.</span></span>
 <span class="line"><span>2. Production deploys only from the default branch, only after lint, unit tests and build pass.</span></span>
@@ -231,12 +231,12 @@
 <p><strong>Delegate:</strong> writing deploy jobs and environment config, drafting release notes from merged issues, summarising pipeline history, proposing which gates are missing.</p>
 <p><strong>Verify:</strong> you push a bad change and watch the gate stop it; you compare digests; you rehearse the switch-off; you read the pipeline for <code>when: manual</code>, <code>allow_failure</code>, and skipped rules.</p>
 <p><strong>Prompt for a deploy design review:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Read .gitlab-ci.yml and describe, in a table, every gate before production: the</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Read .gitlab-ci.yml and describe, in a table, every gate before production: the</span></span>
 <span class="line"><span>job, what it checks, whether it can be bypassed, and who decides. List anything</span></span>
 <span class="line"><span>that deploys without passing tests, any job with allow_failure, and any step that</span></span>
 <span class="line"><span>rebuilds an artifact after the test stage. Do not edit the file.</span></span></code></pre>
 <p><strong>Prompt for release notes:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>From these merged merge requests, write release notes for customers in plain</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>From these merged merge requests, write release notes for customers in plain</span></span>
 <span class="line"><span>words: what changed, what to do if anything. Use only the titles and</span></span>
 <span class="line"><span>descriptions below. Do not promise anything that is not stated. Mark any change</span></span>
 <span class="line"><span>that you cannot describe from the text.</span></span></code></pre>

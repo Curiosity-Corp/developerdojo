@@ -187,7 +187,7 @@
 <p><strong>Verify:</strong> each finding against the actual plan lines; the agent’s summary against the plan; scanner exceptions, each with a reason and an owner.</p>
 <p><strong>Never delegate:</strong> accepting a risk, removing a protection, approving production.</p>
 <p><strong>Prompt for a review:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Review this plan for the spec below. Answer four questions with quoted plan lines:</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Review this plan for the spec below. Answer four questions with quoted plan lines:</span></span>
 <span class="line"><span>1) every destroy and replace, what data is at stake and what forces it;</span></span>
 <span class="line"><span>2) anything public, open to 0.0.0.0/0, unencrypted or unlogged;</span></span>
 <span class="line"><span>3) every permission created or widened, compared with the spec;</span></span>
@@ -196,7 +196,7 @@
 <span class="line"><span>decides. Mark anything you cannot tell from the plan.</span></span>
 <span class="line"><span>&lt;paste spec and plan&gt;</span></span></code></pre>
 <p><strong>Prompt to write a policy check:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write a policy check for plan output in JSON form that fails if: any resource with</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write a policy check for plan output in JSON form that fails if: any resource with</span></span>
 <span class="line"><span>tag environment=production would be destroyed or replaced; any storage is public;</span></span>
 <span class="line"><span>any resource lacks owner and issue tags; any firewall rule allows 0.0.0.0/0. Include</span></span>
 <span class="line"><span>two passing and two failing example plans as tests. Do not weaken existing checks.</span></span>

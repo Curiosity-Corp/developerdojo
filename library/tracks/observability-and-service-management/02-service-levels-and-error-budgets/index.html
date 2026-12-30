@@ -154,10 +154,10 @@
 <p>Service levels tell you how the product behaves for customers. A different set of measures tells you how well the team delivers change. The <a href="https://dora.dev/">DORA research</a> identifies four, described in its <a href="https://dora.dev/guides/dora-metrics/">software delivery performance metrics</a>: how often you deploy, how long a change takes to reach production, how often a change causes a failure, and how long you take to recover. They are measures of the team and the pipeline, not of one service, and they should be used to find bottlenecks, not to rank people. Watch the pair: speed without stability, or stability without speed, is a signal.</p>
 <h3 id="where-slos-live">Where SLOs live</h3>
 <p>An SLO that exists only in a slide is forgotten. Put it in the service’s <strong>catalogue entry</strong> as a file in git, next to the owner and the runbook, in the fields for service levels and support response:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">service_levels</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  availability</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"99.5% per month"</span></span>
-<span class="line"><span style="color:#7EE787">  latency_p95_ms</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">800</span></span>
-<span class="line"><span style="color:#7EE787">  support_response</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"next business day"</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">service_levels</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  availability</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">"99.5% per month"</span></span>
+<span class="line"><span style="color:#7EE787">  latency_p95_ms</span><span style="color:#F0F6FC">: </span><span style="color:#79C0FF">800</span></span>
+<span class="line"><span style="color:#7EE787">  support_response</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">"next business day"</span></span></code></pre>
 <p>Then the objective is reviewable, the owner is named, and the monitoring can be checked against it. Keep the <strong>budget policy</strong> in git too.</p>
 <h3 id="a-word-on-honesty">A word on honesty</h3>
 <p>Only promise what you can measure. If a number cannot be computed from real data, write “not yet measured” rather than inventing one. An unmeasured objective is a hope.</p>
@@ -191,14 +191,14 @@
 <p><strong>Verify:</strong> recompute the number from raw data; check what was included and excluded; check the arithmetic; check each alert against an objective.</p>
 <p><strong>Never delegate:</strong> choosing the level, signing a customer-facing agreement, or deciding to ship while the budget is spent.</p>
 <p><strong>Prompt to compute an indicator:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>From this export, compute the success rate of the checkout journey for the last 30</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>From this export, compute the success rate of the checkout journey for the last 30</span></span>
 <span class="line"><span>days, counting every valid request. Show the formula, the number of good and total</span></span>
 <span class="line"><span>events, and every exclusion you made and why. Do not exclude any outage. Then</span></span>
 <span class="line"><span>compute what that means in minutes of full outage per 30 days. Mark anything you are</span></span>
 <span class="line"><span>unsure of.</span></span>
 <span class="line"><span>&lt;attach export&gt;</span></span></code></pre>
 <p><strong>Prompt to draft a policy:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Draft a one-page error budget policy for objective &lt;X&gt; over 30 days. Include the</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Draft a one-page error budget policy for objective &lt;X&gt; over 30 days. Include the</span></span>
 <span class="line"><span>budget in requests and in minutes, three states (plenty, low, spent) with the</span></span>
 <span class="line"><span>actions at each, who decides to change the objective, and how often it is reviewed.</span></span>
 <span class="line"><span>Use plain words. Do not invent customer commitments. Mark every number I must</span></span>

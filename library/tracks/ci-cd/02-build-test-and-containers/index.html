@@ -87,16 +87,16 @@
 <h3 id="containers-and-images">Containers and images</h3>
 <p>A <strong>container</strong> is a lightweight, isolated box that holds an application and everything it needs to run: the runtime, libraries, settings. An <strong>image</strong> is the saved, read-only template from which containers start. The promise is “it runs the same everywhere”, from your laptop to the pipeline to production. Docker’s <a href="https://docs.docker.com/get-started/">Get started guide</a> and the video <a href="https://www.youtube.com/watch?v=3c-iBn73dDE">Docker Tutorial for Beginners</a> are good introductions.</p>
 <p>A <strong>Dockerfile</strong> is the recipe. A small one:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="dockerfile"><code><span class="line"><span style="color:#FF7B72">FROM</span><span style="color:#E6EDF3"> node:22-slim </span><span style="color:#FF7B72">AS</span><span style="color:#E6EDF3"> build</span></span>
-<span class="line"><span style="color:#FF7B72">WORKDIR</span><span style="color:#E6EDF3"> /app</span></span>
-<span class="line"><span style="color:#FF7B72">COPY</span><span style="color:#E6EDF3"> package*.json ./</span></span>
-<span class="line"><span style="color:#FF7B72">RUN</span><span style="color:#E6EDF3"> npm ci</span></span>
-<span class="line"><span style="color:#FF7B72">COPY</span><span style="color:#E6EDF3"> . .</span></span>
-<span class="line"><span style="color:#FF7B72">RUN</span><span style="color:#E6EDF3"> npm run build</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="dockerfile"><code><span class="line"><span style="color:#FF7B72">FROM</span><span style="color:#F0F6FC"> node:22-slim </span><span style="color:#FF7B72">AS</span><span style="color:#F0F6FC"> build</span></span>
+<span class="line"><span style="color:#FF7B72">WORKDIR</span><span style="color:#F0F6FC"> /app</span></span>
+<span class="line"><span style="color:#FF7B72">COPY</span><span style="color:#F0F6FC"> package*.json ./</span></span>
+<span class="line"><span style="color:#FF7B72">RUN</span><span style="color:#F0F6FC"> npm ci</span></span>
+<span class="line"><span style="color:#FF7B72">COPY</span><span style="color:#F0F6FC"> . .</span></span>
+<span class="line"><span style="color:#FF7B72">RUN</span><span style="color:#F0F6FC"> npm run build</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">FROM</span><span style="color:#E6EDF3"> nginx:1.27-alpine</span></span>
-<span class="line"><span style="color:#FF7B72">COPY</span><span style="color:#E6EDF3"> --from=build /app/dist /usr/share/nginx/html</span></span>
-<span class="line"><span style="color:#FF7B72">USER</span><span style="color:#E6EDF3"> nginx</span></span></code></pre>
+<span class="line"><span style="color:#FF7B72">FROM</span><span style="color:#F0F6FC"> nginx:1.27-alpine</span></span>
+<span class="line"><span style="color:#FF7B72">COPY</span><span style="color:#F0F6FC"> --from=build /app/dist /usr/share/nginx/html</span></span>
+<span class="line"><span style="color:#FF7B72">USER</span><span style="color:#F0F6FC"> nginx</span></span></code></pre>
 <p>Reading it:</p>
 <ul>
 <li><code>FROM node:22-slim</code> picks a <strong>base image</strong>. Ask: who publishes it? Is the version pinned? Is it small?</li>
@@ -198,13 +198,13 @@
 <p><strong>Delegate:</strong> writing tests, the Dockerfile, the build job, the cache configuration, explaining a failing build.</p>
 <p><strong>Verify:</strong> break the code and watch the test fail; read the Dockerfile with the question table; empty the cache and rerun; read the image digest.</p>
 <p><strong>Prompt for tests:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write tests for the three journeys below, one per journey, using &lt;test tool&gt;.</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write tests for the three journeys below, one per journey, using &lt;test tool&gt;.</span></span>
 <span class="line"><span>Each test must assert a specific visible result and must fail if the feature</span></span>
 <span class="line"><span>breaks. Do not edit existing tests. Use fake data from test/fixtures only.</span></span>
 <span class="line"><span>After writing, list for each test what would make it fail.</span></span>
 <span class="line"><span>Journeys: &lt;list&gt;</span></span></code></pre>
 <p><strong>Prompt for a Dockerfile:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write a multi-stage Dockerfile for this project. Pin both base images to a</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write a multi-stage Dockerfile for this project. Pin both base images to a</span></span>
 <span class="line"><span>specific version, run as a non-root user, copy only the build output into the</span></span>
 <span class="line"><span>final image, and include no secrets. Also write a .dockerignore. Then list,</span></span>
 <span class="line"><span>as a table, each choice and why you made it, and anything you assumed.</span></span></code></pre>

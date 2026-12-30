@@ -42,9 +42,9 @@
 <h3 id="worktrees-one-repository-many-working-copies">Worktrees: one repository, many working copies</h3>
 <p>Normally a repository has one working tree, the folder where files sit. If you change branches, all your files change. That is a problem when two agents need to work at once: they would overwrite each other’s files.</p>
 <p>A <strong>worktree</strong> is an extra working folder linked to the same repository, with its own branch checked out. Create one with:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>git worktree add ../trailmug-issue-14 -b issue-14-phone-check</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>git worktree add ../trailmug-issue-14 -b issue-14-phone-check</span></span></code></pre>
 <p>Each agent gets its own worktree and branch. They share one history but not one set of files. When the branch has merged, remove the worktree:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>git worktree remove ../trailmug-issue-14</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>git worktree remove ../trailmug-issue-14</span></span></code></pre>
 <p>Rules that keep it tidy: one worktree per branch, named after the issue; created in a known place, not scattered; removed when the branch is merged. This is how the Dojo’s own repositories are managed: no ad-hoc extra clones, and worktrees go away after merge. The Git manual page for <a href="https://git-scm.com/docs/git-worktree">git worktree</a> explains every option.</p>
 <h3 id="the-history-is-a-record-not-a-draft">The history is a record, not a draft</h3>
 <p>On your own private branch, you may tidy history freely. On a <strong>shared</strong> branch, history is a record that others rely on. <strong>Rewriting</strong> it (with commands like <code>git rebase</code> on pushed work, <code>git reset --hard</code> followed by a force push, or <code>git commit --amend</code> after pushing) makes other people’s copies disagree with yours.</p>
@@ -136,14 +136,14 @@
 <p><strong>Delegate:</strong> creating and removing worktrees, finding commits in the reflog, drafting the issue and test for a forward fix, drafting the incident note from facts you give.</p>
 <p><strong>Verify:</strong> you read what is in the history after the fix, you confirm the old secret is revoked (not only removed from code), and you check that a new test fails before the fix and passes after.</p>
 <p><strong>Prompt to give an agent safe git rules:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Git rules for this session. Work only in this worktree and branch. Never run</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Git rules for this session. Work only in this worktree and branch. Never run</span></span>
 <span class="line"><span>git push --force, git reset --hard, git rebase on pushed commits, or git clean -fd.</span></span>
 <span class="line"><span>Never commit to the default branch. Never create or read .env files or any file</span></span>
 <span class="line"><span>that may contain secrets. If you think history needs rewriting, stop and ask me.</span></span>
 <span class="line"><span>If something goes wrong, do not try to hide it with a revert; tell me, and</span></span>
 <span class="line"><span>propose a forward fix with a test.</span></span></code></pre>
 <p><strong>Prompt for a forward-fix issue draft (you review it):</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Here is a bug report and the commit that introduced it. Draft an issue with:</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Here is a bug report and the commit that introduced it. Draft an issue with:</span></span>
 <span class="line"><span>the failing example, expected behaviour, acceptance criteria, a failing test to</span></span>
 <span class="line"><span>write first, and one gate (test or check) that would prevent this class of bug.</span></span>
 <span class="line"><span>Do not propose reverting. Use only facts below.</span></span></code></pre>

@@ -43,7 +43,7 @@
 <p>A <strong>repository</strong> (repo) is a folder of files plus a complete record of every earlier version. The record lives in a hidden folder called <code>.git</code>. Because it keeps every version, you can compare any two points in time and go back to either.</p>
 <h3 id="a-commit-is-a-labelled-snapshot">A commit is a labelled snapshot</h3>
 <p>A <strong>commit</strong> is a snapshot of all the files at one moment, with a message, an author and a date. Commits form a chain. Each commit points to the one before it. The chain is the <strong>history</strong>.</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>A --- B --- C --- D      (each letter is a commit; D is the newest)</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>A --- B --- C --- D      (each letter is a commit; D is the newest)</span></span></code></pre>
 <p>Each commit has a long ID, a hash such as <code>3f9c2ab...</code>. Usually the first seven characters are enough to name it.</p>
 <p>A good commit is small, has one purpose, and has a message that says what and why: “Fix phone check to accept spaces”. Small commits make review easy and mistakes easy to find.</p>
 <h3 id="the-three-places-a-change-lives">The three places a change lives</h3>
@@ -77,7 +77,7 @@
 <p>You edit files, then <strong>stage</strong> the ones you want (<code>git add</code>), then <strong>commit</strong> (<code>git commit</code>). Staging lets you choose which edits belong together.</p>
 <h3 id="a-branch-is-a-movable-label">A branch is a movable label</h3>
 <p>A <strong>branch</strong> is a name that points to a commit. When you commit on a branch, the name moves forward. The default branch is usually called <code>main</code> or <code>master</code>. It should always hold work that is good enough to ship.</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>A --- B --- C            master</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>A --- B --- C            master</span></span>
 <span class="line"><span>             \</span></span>
 <span class="line"><span>              D --- E    issue-14-phone-check</span></span></code></pre>
 <p>Branches are cheap. You create one for each task. Work on it freely. If it goes wrong, throw the branch away. The default branch was never touched. That is why every agent works on a branch.</p>
@@ -88,15 +88,15 @@
 <p>The remote is where review, pipelines and sign-off happen. Your laptop is a working copy. The remote is the place of record.</p>
 <h3 id="how-to-read-a-diff">How to read a diff</h3>
 <p>A <strong>diff</strong> shows the difference between two versions. This is the most useful reading skill you will learn in this track. A diff looks like this:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="diff"><code><span class="line"><span style="color:#79C0FF">diff --git a/src/forms/signup.js b/src/forms/signup.js</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="diff"><code><span class="line"><span style="color:#79C0FF">diff --git a/src/forms/signup.js b/src/forms/signup.js</span></span>
 <span class="line"><span style="color:#FFA198"><span style="user-select: none;">-</span>-- a/src/forms/signup.js</span></span>
 <span class="line"><span style="color:#7EE787"><span style="user-select: none;">+</span>++ b/src/forms/signup.js</span></span>
-<span class="line"><span style="color:#D2A8FF;font-weight:bold">@@ -12,6 +12,8 @@</span><span style="color:#E6EDF3"> export function isValidPhone(value) {</span></span>
+<span class="line"><span style="color:#D2A8FF;font-weight:bold">@@ -12,6 +12,8 @@</span><span style="color:#F0F6FC"> export function isValidPhone(value) {</span></span>
 <span class="line"><span style="color:#FFA198"><span style="user-select: none;">-</span>  return /^\+[0-9]{8,15}$/.test(value);</span></span>
 <span class="line"><span style="color:#7EE787"><span style="user-select: none;">+</span>  const cleaned = value.replace(/[\s()\-]/g, '');</span></span>
 <span class="line"><span style="color:#7EE787"><span style="user-select: none;">+</span>  if (cleaned.length &gt; 20) return false;</span></span>
 <span class="line"><span style="color:#7EE787"><span style="user-select: none;">+</span>  return /^\+?[0-9]{8,15}$/.test(cleaned);</span></span>
-<span class="line"><span style="color:#E6EDF3"> }</span></span></code></pre>
+<span class="line"><span style="color:#F0F6FC"> }</span></span></code></pre>
 <p>How to read it:</p>
 <ul>
 <li>The file name is at the top. Check that the file is one you expected.</li>
@@ -156,7 +156,7 @@
 <h2 id="4-worked-example-trailmug">4. Worked example: TrailMug</h2>
 <p>Maya has cloned <code>trailmug-site</code>. Before she lets an agent change anything, she looks around. <code>git log --oneline</code> shows twenty commits. The messages range from “Fix phone check” to “stuff”. She notes that “stuff” tells her nothing, and she makes a rule for the repo’s instruction file: one-line messages in the imperative, saying what and why.</p>
 <p>She directs an agent: “Create a branch <code>issue-14-phone-check</code>. Make the change from specs/issue-14.md. Commit in small steps with clear messages.” Afterwards she runs three commands.</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>git log --oneline master..issue-14-phone-check</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>git log --oneline master..issue-14-phone-check</span></span>
 <span class="line"><span>git diff --stat master...issue-14-phone-check</span></span>
 <span class="line"><span>git diff master...issue-14-phone-check</span></span></code></pre>
 <p>The first lists only the new commits: three, with clear messages. The second lists files changed: <code>signup.js</code>, <code>signup.test.js</code>. Two files, as expected. The third shows the diff. She reads the removed lines (the old single pattern), then the added lines. She checks the new test file first, as lesson 7 of the AI track teaches.</p>
@@ -166,13 +166,13 @@
 <p><strong>Delegate:</strong> running git commands, creating branches, writing commit messages, summarising a long history, explaining a diff.</p>
 <p><strong>Verify:</strong> read the list of changed files and the diff yourself. The agent’s summary is a guide, not proof.</p>
 <p><strong>Prompt to direct an agent safely:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Work on a new branch named issue-&lt;n&gt;-&lt;short-name&gt;, created from the current</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Work on a new branch named issue-&lt;n&gt;-&lt;short-name&gt;, created from the current</span></span>
 <span class="line"><span>default branch. Never commit to the default branch. Make small commits, each with</span></span>
 <span class="line"><span>a one-line imperative message that says what and why. Do not use force push.</span></span>
 <span class="line"><span>Do not change files outside &lt;paths&gt;. When finished, run: git log --oneline and</span></span>
 <span class="line"><span>git diff --stat against the default branch, and show me the output.</span></span></code></pre>
 <p><strong>Prompt to understand a diff you do not follow:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Explain this diff line by line for a non-programmer. For each hunk say what</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Explain this diff line by line for a non-programmer. For each hunk say what</span></span>
 <span class="line"><span>changed, why it might have been done, and what could go wrong. Say what you</span></span>
 <span class="line"><span>are unsure about.</span></span>
 <span class="line"><span>&lt;paste diff&gt;</span></span></code></pre>

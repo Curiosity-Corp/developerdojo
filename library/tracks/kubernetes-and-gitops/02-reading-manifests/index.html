@@ -69,48 +69,48 @@
 </table>
 <p>You write <code>spec</code>. Kubernetes fills <code>status</code>. The <a href="https://kubernetes.io/docs/concepts/workloads/">Workloads</a> documentation explains the main kinds.</p>
 <h3 id="a-deployment-read-line-by-line">A deployment, read line by line</h3>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apps/v1</span></span>
-<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Deployment</span></span>
-<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">signup</span></span>
-<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">trailmug</span></span>
-<span class="line"><span style="color:#7EE787">  labels</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">    app</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">signup</span></span>
-<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  replicas</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">3</span></span>
-<span class="line"><span style="color:#7EE787">  selector</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">    matchLabels</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">      app</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">signup</span></span>
-<span class="line"><span style="color:#7EE787">  template</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">    metadata</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">      labels</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">        app</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">signup</span></span>
-<span class="line"><span style="color:#7EE787">    spec</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">      containers</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">signup</span></span>
-<span class="line"><span style="color:#7EE787">          image</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">registry.example.org/trailmug/signup@sha256:ab12...</span></span>
-<span class="line"><span style="color:#7EE787">          ports</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">            - </span><span style="color:#7EE787">containerPort</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">8080</span></span>
-<span class="line"><span style="color:#7EE787">          resources</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">            requests</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">              cpu</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"100m"</span></span>
-<span class="line"><span style="color:#7EE787">              memory</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"128Mi"</span></span>
-<span class="line"><span style="color:#7EE787">            limits</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">              memory</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"256Mi"</span></span>
-<span class="line"><span style="color:#7EE787">          readinessProbe</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">            httpGet</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">              path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/ready</span></span>
-<span class="line"><span style="color:#7EE787">              port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">8080</span></span>
-<span class="line"><span style="color:#7EE787">          livenessProbe</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">            httpGet</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">              path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/healthy</span></span>
-<span class="line"><span style="color:#7EE787">              port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">8080</span></span>
-<span class="line"><span style="color:#7EE787">          envFrom</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">            - </span><span style="color:#7EE787">configMapRef</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">                name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">signup-config</span></span>
-<span class="line"><span style="color:#7EE787">          securityContext</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">            runAsNonRoot</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
-<span class="line"><span style="color:#7EE787">            allowPrivilegeEscalation</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">false</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">apps/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">Deployment</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">signup</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">trailmug</span></span>
+<span class="line"><span style="color:#7EE787">  labels</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">    app</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">signup</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  replicas</span><span style="color:#F0F6FC">: </span><span style="color:#79C0FF">3</span></span>
+<span class="line"><span style="color:#7EE787">  selector</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">    matchLabels</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">      app</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">signup</span></span>
+<span class="line"><span style="color:#7EE787">  template</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">    metadata</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">      labels</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">        app</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">signup</span></span>
+<span class="line"><span style="color:#7EE787">    spec</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">      containers</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">        - </span><span style="color:#7EE787">name</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">signup</span></span>
+<span class="line"><span style="color:#7EE787">          image</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">registry.example.org/trailmug/signup@sha256:ab12...</span></span>
+<span class="line"><span style="color:#7EE787">          ports</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">            - </span><span style="color:#7EE787">containerPort</span><span style="color:#F0F6FC">: </span><span style="color:#79C0FF">8080</span></span>
+<span class="line"><span style="color:#7EE787">          resources</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">            requests</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">              cpu</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">"100m"</span></span>
+<span class="line"><span style="color:#7EE787">              memory</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">"128Mi"</span></span>
+<span class="line"><span style="color:#7EE787">            limits</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">              memory</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">"256Mi"</span></span>
+<span class="line"><span style="color:#7EE787">          readinessProbe</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">            httpGet</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">              path</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">/ready</span></span>
+<span class="line"><span style="color:#7EE787">              port</span><span style="color:#F0F6FC">: </span><span style="color:#79C0FF">8080</span></span>
+<span class="line"><span style="color:#7EE787">          livenessProbe</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">            httpGet</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">              path</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">/healthy</span></span>
+<span class="line"><span style="color:#7EE787">              port</span><span style="color:#F0F6FC">: </span><span style="color:#79C0FF">8080</span></span>
+<span class="line"><span style="color:#7EE787">          envFrom</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">            - </span><span style="color:#7EE787">configMapRef</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">                name</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">signup-config</span></span>
+<span class="line"><span style="color:#7EE787">          securityContext</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">            runAsNonRoot</span><span style="color:#F0F6FC">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#7EE787">            allowPrivilegeEscalation</span><span style="color:#F0F6FC">: </span><span style="color:#79C0FF">false</span></span></code></pre>
 <p>Reading it, as questions and answers:</p>
 <ul>
 <li><strong>What runs?</strong> The container image named under <code>image</code>. Is it pinned by digest (<code>@sha256:</code>) as CI/CD lesson 2 taught, not a floating tag like <code>latest</code>?</li>
@@ -121,17 +121,17 @@
 <li><strong>Does it run safely?</strong> <code>runAsNonRoot</code> and <code>allowPrivilegeEscalation: false</code> are the two lines to look for. They limit damage if the software is compromised.</li>
 </ul>
 <h3 id="the-service-that-goes-with-it">The service that goes with it</h3>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">v1</span></span>
-<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Service</span></span>
-<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">signup</span></span>
-<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">trailmug</span></span>
-<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  selector</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">    app</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">signup</span></span>
-<span class="line"><span style="color:#7EE787">  ports</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span>
-<span class="line"><span style="color:#7EE787">      targetPort</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">8080</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">Service</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">signup</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">trailmug</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  selector</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">    app</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">signup</span></span>
+<span class="line"><span style="color:#7EE787">  ports</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    - </span><span style="color:#7EE787">port</span><span style="color:#F0F6FC">: </span><span style="color:#79C0FF">80</span></span>
+<span class="line"><span style="color:#7EE787">      targetPort</span><span style="color:#F0F6FC">: </span><span style="color:#79C0FF">8080</span></span></code></pre>
 <p>The service finds pods whose labels match <code>app: signup</code> and sends traffic to the healthy ones. If the labels in the service and the deployment do not match, the service has no pods and the product is silently down. That mismatch is one of the most common simple faults.</p>
 <p>The type of service matters for exposure. The default keeps it inside the cluster. A <code>LoadBalancer</code> type asks the cloud for a public address. An <strong>Ingress</strong> routes web traffic by name. Always ask: <strong>which of these are reachable from the internet, and should they be?</strong></p>
 <h3 id="requests-and-limits">Requests and limits</h3>
@@ -231,14 +231,14 @@
 <p><strong>Delegate:</strong> writing manifests from a spec, rendering templates, running a linter, explaining a diff line by line.</p>
 <p><strong>Verify:</strong> the checklist; rendered output; a secret scan; a failure story; and a check that the cluster state matches after sync (lesson 3).</p>
 <p><strong>Prompt to write a manifest:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write Kubernetes manifests for &lt;service&gt; to this spec: &lt;paste spec&gt;. Rules: pin the</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write Kubernetes manifests for &lt;service&gt; to this spec: &lt;paste spec&gt;. Rules: pin the</span></span>
 <span class="line"><span>image by digest &lt;digest&gt;, set requests and a memory limit, add readiness and a</span></span>
 <span class="line"><span>simple liveness probe that does not call other services, run as non-root with</span></span>
 <span class="line"><span>no privilege escalation, expose only inside the cluster, put settings in a ConfigMap,</span></span>
 <span class="line"><span>and put no secret values in any file. Add namespace and labels app, owner, issue.</span></span>
 <span class="line"><span>After the files, list each rule and where it is satisfied, and anything you assumed.</span></span></code></pre>
 <p><strong>Prompt for a review pass (you still review):</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Review these manifests against this checklist: image pinned, replicas, requests and</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Review these manifests against this checklist: image pinned, replicas, requests and</span></span>
 <span class="line"><span>limits, probes, security context, config outside the image, no secret values,</span></span>
 <span class="line"><span>exposure, namespace and labels, selector matches labels. Output a table of</span></span>
 <span class="line"><span>check, result, file and line. Do not edit anything. Mark what you cannot tell.</span></span></code></pre>

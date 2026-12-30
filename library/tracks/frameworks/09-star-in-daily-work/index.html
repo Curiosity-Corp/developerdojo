@@ -98,12 +98,12 @@
 <p>Notice that <strong>Assist at task size is the most concrete part</strong>: today’s actions. The source describes it as “the specific, tangible changes and actions made immediately”: the API endpoint you update, the tests you run, the review you request.</p>
 <h3 id="the-task-card">The task card</h3>
 <p>Put them together in a short card that can live in an issue:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#E6EDF3;font-weight:bold">**Task:**</span><span style="color:#E6EDF3"> &lt;one line, SMART&gt;</span></span>
-<span class="line"><span style="color:#E6EDF3;font-weight:bold">**Space:**</span><span style="color:#E6EDF3"> &lt;project / epic / who is affected&gt;</span></span>
-<span class="line"><span style="color:#E6EDF3;font-weight:bold">**Track:**</span><span style="color:#E6EDF3"> &lt;before / now / next&gt;</span></span>
-<span class="line"><span style="color:#E6EDF3;font-weight:bold">**Assist:**</span><span style="color:#E6EDF3"> &lt;what I do today, with which systems, who I need, why&gt;</span></span>
-<span class="line"><span style="color:#E6EDF3;font-weight:bold">**Reach:**</span><span style="color:#E6EDF3"> &lt;what will be true; what number changes; how I will check&gt;</span></span>
-<span class="line"><span style="color:#E6EDF3;font-weight:bold">**Done when:**</span><span style="color:#E6EDF3"> &lt;testable line(s)&gt;  </span><span style="color:#E6EDF3;font-weight:bold">**Due:**</span><span style="color:#E6EDF3"> &lt;date&gt;</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#F0F6FC;font-weight:bold">**Task:**</span><span style="color:#F0F6FC"> &lt;one line, SMART&gt;</span></span>
+<span class="line"><span style="color:#F0F6FC;font-weight:bold">**Space:**</span><span style="color:#F0F6FC"> &lt;project / epic / who is affected&gt;</span></span>
+<span class="line"><span style="color:#F0F6FC;font-weight:bold">**Track:**</span><span style="color:#F0F6FC"> &lt;before / now / next&gt;</span></span>
+<span class="line"><span style="color:#F0F6FC;font-weight:bold">**Assist:**</span><span style="color:#F0F6FC"> &lt;what I do today, with which systems, who I need, why&gt;</span></span>
+<span class="line"><span style="color:#F0F6FC;font-weight:bold">**Reach:**</span><span style="color:#F0F6FC"> &lt;what will be true; what number changes; how I will check&gt;</span></span>
+<span class="line"><span style="color:#F0F6FC;font-weight:bold">**Done when:**</span><span style="color:#F0F6FC"> &lt;testable line(s)&gt;  </span><span style="color:#F0F6FC;font-weight:bold">**Due:**</span><span style="color:#F0F6FC"> &lt;date&gt;</span></span></code></pre>
 <h3 id="where-each-part-flows">Where each part flows</h3>
 <p>The point of STAR is that the answers do not die in a chat window. Each one <em>feeds</em> a document that people use.</p>
 <table>
@@ -152,34 +152,34 @@
 <h2 id="4-worked-example-trailmug">4. Worked example: TrailMug</h2>
 <p>Here are two task cards from TrailMug’s pilot (fictional).</p>
 <p><strong>Card 1: a task for Maya</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#E6EDF3;font-weight:bold">**Task:**</span><span style="color:#E6EDF3"> Reject a return that has no café id, and tell the tablet page why.</span></span>
-<span class="line"><span style="color:#E6EDF3;font-weight:bold">**Space:**</span><span style="color:#E6EDF3"> trailmug-svc-returns, epic "Customers can join, get a cup and</span></span>
-<span class="line"><span style="color:#E6EDF3">return it at any partner café". Affects the eight pilot cafés' tablet page.</span></span>
-<span class="line"><span style="color:#E6EDF3;font-weight:bold">**Track:**</span><span style="color:#E6EDF3"> Before: the returns call accepts any body. Now: validation is</span></span>
-<span class="line"><span style="color:#E6EDF3">missing. Next: the café sees a clear message; then returns appear on the</span></span>
-<span class="line"><span style="color:#E6EDF3">café's page.</span></span>
-<span class="line"><span style="color:#E6EDF3;font-weight:bold">**Assist:**</span><span style="color:#E6EDF3"> Today I add a check in the returns service and four tests</span></span>
-<span class="line"><span style="color:#E6EDF3">(missing id, wrong id, right id, wrong type). I update docs/api/returns.yaml</span></span>
-<span class="line"><span style="color:#E6EDF3">so the error is part of the contract. I need nothing from other people.</span></span>
-<span class="line"><span style="color:#E6EDF3">Why: a bad return today silently loses a cup.</span></span>
-<span class="line"><span style="color:#E6EDF3;font-weight:bold">**Reach:**</span><span style="color:#E6EDF3"> Every bad request gets a clear 4xx reply; no cup is lost without</span></span>
-<span class="line"><span style="color:#E6EDF3">a record. Measured by the four tests and by the count of rejected calls in</span></span>
-<span class="line"><span style="color:#E6EDF3">the pilot week.</span></span>
-<span class="line"><span style="color:#E6EDF3;font-weight:bold">**Done when:**</span><span style="color:#E6EDF3"> four tests pass; the API file shows the error; Maya has read</span></span>
-<span class="line"><span style="color:#E6EDF3">the diff. </span><span style="color:#E6EDF3;font-weight:bold">**Due:**</span><span style="color:#E6EDF3"> Thursday noon</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#F0F6FC;font-weight:bold">**Task:**</span><span style="color:#F0F6FC"> Reject a return that has no café id, and tell the tablet page why.</span></span>
+<span class="line"><span style="color:#F0F6FC;font-weight:bold">**Space:**</span><span style="color:#F0F6FC"> trailmug-svc-returns, epic "Customers can join, get a cup and</span></span>
+<span class="line"><span style="color:#F0F6FC">return it at any partner café". Affects the eight pilot cafés' tablet page.</span></span>
+<span class="line"><span style="color:#F0F6FC;font-weight:bold">**Track:**</span><span style="color:#F0F6FC"> Before: the returns call accepts any body. Now: validation is</span></span>
+<span class="line"><span style="color:#F0F6FC">missing. Next: the café sees a clear message; then returns appear on the</span></span>
+<span class="line"><span style="color:#F0F6FC">café's page.</span></span>
+<span class="line"><span style="color:#F0F6FC;font-weight:bold">**Assist:**</span><span style="color:#F0F6FC"> Today I add a check in the returns service and four tests</span></span>
+<span class="line"><span style="color:#F0F6FC">(missing id, wrong id, right id, wrong type). I update docs/api/returns.yaml</span></span>
+<span class="line"><span style="color:#F0F6FC">so the error is part of the contract. I need nothing from other people.</span></span>
+<span class="line"><span style="color:#F0F6FC">Why: a bad return today silently loses a cup.</span></span>
+<span class="line"><span style="color:#F0F6FC;font-weight:bold">**Reach:**</span><span style="color:#F0F6FC"> Every bad request gets a clear 4xx reply; no cup is lost without</span></span>
+<span class="line"><span style="color:#F0F6FC">a record. Measured by the four tests and by the count of rejected calls in</span></span>
+<span class="line"><span style="color:#F0F6FC">the pilot week.</span></span>
+<span class="line"><span style="color:#F0F6FC;font-weight:bold">**Done when:**</span><span style="color:#F0F6FC"> four tests pass; the API file shows the error; Maya has read</span></span>
+<span class="line"><span style="color:#F0F6FC">the diff. </span><span style="color:#F0F6FC;font-weight:bold">**Due:**</span><span style="color:#F0F6FC"> Thursday noon</span></span></code></pre>
 <p><strong>Card 2: a task for an AI agent</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#E6EDF3;font-weight:bold">**Task:**</span><span style="color:#E6EDF3"> (agent) Add the payment provider to the integrations register.</span></span>
-<span class="line"><span style="color:#E6EDF3;font-weight:bold">**Space:**</span><span style="color:#E6EDF3"> trailmug-planning, integrations register. Affects finance.</span></span>
-<span class="line"><span style="color:#E6EDF3;font-weight:bold">**Track:**</span><span style="color:#E6EDF3"> Before: the provider is not listed. Now: we use its test mode.</span></span>
-<span class="line"><span style="color:#E6EDF3">Next: Maya reviews the register before the pilot opens.</span></span>
-<span class="line"><span style="color:#E6EDF3;font-weight:bold">**Assist:**</span><span style="color:#E6EDF3"> Today the agent adds one row: name, serves (finance), config</span></span>
-<span class="line"><span style="color:#E6EDF3">location, owner (Maya), data that flows (prices, invoices), data that must</span></span>
-<span class="line"><span style="color:#E6EDF3">not flow (card numbers), status (planned). The agent must not touch any</span></span>
-<span class="line"><span style="color:#E6EDF3">secret and must not read any real keys.</span></span>
-<span class="line"><span style="color:#E6EDF3;font-weight:bold">**Reach:**</span><span style="color:#E6EDF3"> The register lists every tool in use. Measured by a diff that</span></span>
-<span class="line"><span style="color:#E6EDF3">adds one row and no other file.</span></span>
-<span class="line"><span style="color:#E6EDF3;font-weight:bold">**Done when:**</span><span style="color:#E6EDF3"> the merge request changes only the register; Maya has</span></span>
-<span class="line"><span style="color:#E6EDF3">approved it. </span><span style="color:#E6EDF3;font-weight:bold">**Due:**</span><span style="color:#E6EDF3"> Friday</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#F0F6FC;font-weight:bold">**Task:**</span><span style="color:#F0F6FC"> (agent) Add the payment provider to the integrations register.</span></span>
+<span class="line"><span style="color:#F0F6FC;font-weight:bold">**Space:**</span><span style="color:#F0F6FC"> trailmug-planning, integrations register. Affects finance.</span></span>
+<span class="line"><span style="color:#F0F6FC;font-weight:bold">**Track:**</span><span style="color:#F0F6FC"> Before: the provider is not listed. Now: we use its test mode.</span></span>
+<span class="line"><span style="color:#F0F6FC">Next: Maya reviews the register before the pilot opens.</span></span>
+<span class="line"><span style="color:#F0F6FC;font-weight:bold">**Assist:**</span><span style="color:#F0F6FC"> Today the agent adds one row: name, serves (finance), config</span></span>
+<span class="line"><span style="color:#F0F6FC">location, owner (Maya), data that flows (prices, invoices), data that must</span></span>
+<span class="line"><span style="color:#F0F6FC">not flow (card numbers), status (planned). The agent must not touch any</span></span>
+<span class="line"><span style="color:#F0F6FC">secret and must not read any real keys.</span></span>
+<span class="line"><span style="color:#F0F6FC;font-weight:bold">**Reach:**</span><span style="color:#F0F6FC"> The register lists every tool in use. Measured by a diff that</span></span>
+<span class="line"><span style="color:#F0F6FC">adds one row and no other file.</span></span>
+<span class="line"><span style="color:#F0F6FC;font-weight:bold">**Done when:**</span><span style="color:#F0F6FC"> the merge request changes only the register; Maya has</span></span>
+<span class="line"><span style="color:#F0F6FC">approved it. </span><span style="color:#F0F6FC;font-weight:bold">**Due:**</span><span style="color:#F0F6FC"> Friday</span></span></code></pre>
 <p>Maya’s weekly summary (five lines) to the finance adviser:</p>
 <blockquote>
 <p><em>Track:</em> returns validation done; returns page started. <em>Assist:</em> one new interface contract (errors in the returns API); payment provider added to the register. <em>Reach:</em> pilot week had a small number of rejected calls (counted in the table); no lost cups recorded. <em>Blocked:</em> the washing partner has not given a price. <em>Need:</em> a decision on the deposit amount from finance.</p>
@@ -213,7 +213,7 @@
 </tbody>
 </table>
 <p><strong>An agent’s task card is the best protection you have.</strong> The card tells the agent its limits: which files, which systems, what not to touch. It tells the reviewer what to check. And it tells the next agent what happened.</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Task: read the merged merge requests of this week (list below) and write</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Task: read the merged merge requests of this week (list below) and write</span></span>
 <span class="line"><span>one STAR card per merge request, using .gitlab/issue_templates/star-task.md.</span></span>
 <span class="line"><span>Rules: Reach must say MEASURED only if a test, a count or a log shows it;</span></span>
 <span class="line"><span>otherwise write EXPECTED. Do not round or invent numbers.</span></span>

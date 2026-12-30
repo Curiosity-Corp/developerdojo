@@ -104,7 +104,7 @@
 </ol>
 <h3 id="step-1-run-the-starter-before-you-change-anything">Step 1: Run the starter before you change anything</h3>
 <p>Follow <code>docs/getting-started.md</code> exactly:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#FFA657">bun</span><span style="color:#A5D6FF"> install</span><span style="color:#79C0FF"> --frozen-lockfile</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#FFA657">bun</span><span style="color:#A5D6FF"> install</span><span style="color:#79C0FF"> --frozen-lockfile</span></span>
 <span class="line"><span style="color:#FFA657">cp</span><span style="color:#A5D6FF"> .env.example</span><span style="color:#A5D6FF"> .env</span></span>
 <span class="line"><span style="color:#FFA657">docker</span><span style="color:#A5D6FF"> compose</span><span style="color:#A5D6FF"> up</span><span style="color:#79C0FF"> -d</span><span style="color:#A5D6FF"> postgres</span></span>
 <span class="line"><span style="color:#FFA657">bun</span><span style="color:#A5D6FF"> run</span><span style="color:#A5D6FF"> db:migrate</span></span>
@@ -132,7 +132,7 @@
 <p><strong>Prove they work.</strong> On a throwaway branch, make a session edit a forbidden folder and add a fake secret. Show the hook and the gate stopping each. Save the evidence. A control you have not seen block something is not a control.</p>
 <h3 id="step-4-write-four-briefs-one-per-session">Step 4: Write four briefs, one per session</h3>
 <p>Create <code>docs/briefs/01-data.md</code> to <code>04-pipeline.md</code>, one per session, and an empty <code>docs/orchestration/log.md</code> and <code>questions.md</code>. Use this shape:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Goal: &lt;one sentence&gt;</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Goal: &lt;one sentence&gt;</span></span>
 <span class="line"><span>Read first: README.md, AGENTS.md, docs/spec/order-tracker.md, &lt;relevant guide&gt;</span></span>
 <span class="line"><span>Rules: &lt;the rules that matter for this agent&gt;</span></span>
 <span class="line"><span>You may change: &lt;folders&gt;</span></span>
@@ -146,7 +146,7 @@
 <p>Start the data, API and web sessions together, each on its own branch with its own brief. Keep a <strong>log</strong> in <code>docs/orchestration/log.md</code>: time, session, what it was told, what it handed back, and any conflict. Answer questions in <code>questions.md</code> the moment you can: this is your <strong>decision queue</strong>, and a stuck session is waiting for you. When the API session needs a field the data session has not made yet, you decide the order and write it down. That is commanding, not coding.</p>
 <p>Review each branch before merge with the earlier checklists: lessons 3, 4, 5, 7 and, if a package was added, 8.</p>
 <p>Write a review note for each agent in <code>docs/reviews/</code>, using this shape:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Agent and brief:</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Agent and brief:</span></span>
 <span class="line"><span>What I asked:</span></span>
 <span class="line"><span>What I received (files changed, dependencies added):</span></span>
 <span class="line"><span>What I ran myself, and the output:</span></span>

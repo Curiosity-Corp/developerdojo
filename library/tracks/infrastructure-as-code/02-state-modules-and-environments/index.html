@@ -76,11 +76,11 @@
 <p>The <strong>blast radius</strong> is how much can go wrong if one change goes wrong. A single huge state for the whole company means a mistake can affect everything. Many tiny states mean lots of coordination. A good rule: <strong>separate states for separate lifecycles and separate risks.</strong> Network foundations change rarely and hurt a lot. A test website changes often and hurts little. Keep them apart. Production and test always have separate states.</p>
 <h3 id="modules-reusable-packages">Modules: reusable packages</h3>
 <p>A <strong>module</strong> is a folder of infrastructure code that you call with inputs, like a function. A module called <code>static-site</code> might create a bucket, a CDN and the right permissions, and take a name and a region. The <a href="https://developer.hashicorp.com/terraform/language/modules">modules overview</a> explains the idea.</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="hcl"><code><span class="line"><span style="color:#FFA657">module</span><span style="color:#79C0FF"> "site_test"</span><span style="color:#E6EDF3"> {</span></span>
-<span class="line"><span style="color:#E6EDF3">  source</span><span style="color:#FF7B72"> =</span><span style="color:#A5D6FF"> "./modules/static-site"</span></span>
-<span class="line"><span style="color:#E6EDF3">  name</span><span style="color:#FF7B72">   =</span><span style="color:#A5D6FF"> "trailmug-test"</span></span>
-<span class="line"><span style="color:#E6EDF3">  region</span><span style="color:#FF7B72"> =</span><span style="color:#A5D6FF"> "eu-west-2"</span></span>
-<span class="line"><span style="color:#E6EDF3">}</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="hcl"><code><span class="line"><span style="color:#FFA657">module</span><span style="color:#79C0FF"> "site_test"</span><span style="color:#F0F6FC"> {</span></span>
+<span class="line"><span style="color:#F0F6FC">  source</span><span style="color:#FF7B72"> =</span><span style="color:#A5D6FF"> "./modules/static-site"</span></span>
+<span class="line"><span style="color:#F0F6FC">  name</span><span style="color:#FF7B72">   =</span><span style="color:#A5D6FF"> "trailmug-test"</span></span>
+<span class="line"><span style="color:#F0F6FC">  region</span><span style="color:#FF7B72"> =</span><span style="color:#A5D6FF"> "eu-west-2"</span></span>
+<span class="line"><span style="color:#F0F6FC">}</span></span></code></pre>
 <p>Modules help because they remove copy and paste, and because a good module bakes in safe choices: private by default, tagged, encrypted. They also carry risks you must ask about.</p>
 <table>
 <thead>
@@ -116,7 +116,7 @@
 <h3 id="environments-separate-and-alike">Environments: separate, and alike</h3>
 <p>An <strong>environment</strong> is one complete copy of your infrastructure for a purpose: test, staging, production. They should be <strong>separate</strong> (different state, ideally different accounts, different credentials) and <strong>alike</strong> (built from the same code with different inputs). When they differ in structure, a successful change in test tells you nothing about production.</p>
 <p>Two common layouts:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>infra/</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>infra/</span></span>
 <span class="line"><span>  modules/</span></span>
 <span class="line"><span>    static-site/</span></span>
 <span class="line"><span>  environments/</span></span>
@@ -155,14 +155,14 @@
 <p><strong>Verify:</strong> the plan after a refactor shows no real changes; module contents; state access list; environment differences.</p>
 <p><strong>Never delegate:</strong> running state commands, editing state, changing who can read state, changing a shared module without the owner.</p>
 <p><strong>Prompt for a refactor:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Restructure infra/ into modules/static-site and environments/test and</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Restructure infra/ into modules/static-site and environments/test and</span></span>
 <span class="line"><span>environments/production, each with its own state key. Do not run any state command</span></span>
 <span class="line"><span>and do not run apply. Use moved declarations if a resource changes address. After</span></span>
 <span class="line"><span>the change, run plan in each environment and paste the output: test must show no</span></span>
 <span class="line"><span>changes. List every resource the module creates. List every difference between</span></span>
 <span class="line"><span>the two environments' inputs and why it exists.</span></span></code></pre>
 <p><strong>Prompt to audit a module:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Read this module. List every resource it can create, every input, every default, and</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Read this module. List every resource it can create, every input, every default, and</span></span>
 <span class="line"><span>anything created beyond the inputs. Flag public exposure, permissions, anything</span></span>
 <span class="line"><span>that costs money while idle, and anything that would destroy data if an input</span></span>
 <span class="line"><span>changed. Do not edit. Mark what you cannot tell.</span></span>

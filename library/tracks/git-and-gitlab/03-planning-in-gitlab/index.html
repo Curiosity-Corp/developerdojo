@@ -74,7 +74,7 @@
 </table>
 <h3 id="issues">Issues</h3>
 <p>An <strong>issue</strong> is one piece of work, small enough for one agent to finish in one change. Read the <a href="https://docs.gitlab.com/user/project/issues/">issues documentation</a> for the fields GitLab offers: title, description, assignee, milestone, labels, due date, linked issues. A well-formed issue is also a <strong>spec</strong> (see the AI track lesson on <a href="/library/tracks/working-with-ai-agents/04-specs-and-acceptance-criteria">specs and acceptance criteria</a>):</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Title: Phone check accepts local formats (UK, IE, CA)</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Title: Phone check accepts local formats (UK, IE, CA)</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>Problem: &lt;for whom, what goes wrong, with evidence&gt;</span></span>
 <span class="line"><span>Goal: &lt;what will be true&gt;</span></span>
@@ -164,12 +164,12 @@
 <p><strong>Verify:</strong> you read every issue as the builder would, and ask “could I build this from the page alone?”. You compare the milestone with the epic to see that nothing has drifted.</p>
 <p><strong>Never delegate:</strong> the epic and the roadmap. See <a href="/library/people-write-epics">People write epics</a>. The allowed use is checking and questions.</p>
 <p><strong>Prompt to check issue quality:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>For each issue below, check it against this list: problem, goal, out of scope,</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>For each issue below, check it against this list: problem, goal, out of scope,</span></span>
 <span class="line"><span>acceptance criteria (each testable), owner, milestone. Output a table: issue,</span></span>
 <span class="line"><span>missing items, untestable criteria. Do not rewrite the issues and do not add scope.</span></span>
 <span class="line"><span>&lt;paste issues&gt;</span></span></code></pre>
 <p><strong>Prompt to summarise status for your own read:</strong></p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>From this list of issues and merge requests with their labels, write five lines:</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>From this list of issues and merge requests with their labels, write five lines:</span></span>
 <span class="line"><span>what is done, what is in review, what is blocked and why, what looks late, and</span></span>
 <span class="line"><span>what you cannot tell from the data.</span></span></code></pre>
 <p><strong>Disclose:</strong> note in the milestone’s closing note which parts agents drafted.</p>

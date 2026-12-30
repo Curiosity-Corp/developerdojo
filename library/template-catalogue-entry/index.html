@@ -208,25 +208,25 @@
 </tbody>
 </table>
 <h2 id="a-filled-example-in-short">A filled example in short</h2>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">id</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">trailmug-svc-returns</span></span>
-<span class="line"><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">TrailMug returns service</span></span>
-<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">service</span></span>
-<span class="line"><span style="color:#7EE787">owner</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">operations-lead</span></span>
-<span class="line"><span style="color:#7EE787">tier</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">2</span><span style="color:#8B949E">                      # extension; interim tag tier-2</span></span>
-<span class="line"><span style="color:#7EE787">lifecycle</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">active</span><span style="color:#8B949E">            # extension</span></span>
-<span class="line"><span style="color:#7EE787">description</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Records each cup return and starts the deposit refund.</span></span>
-<span class="line"><span style="color:#7EE787">repos</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#A5D6FF">trailmug/trailmug-svc-returns</span></span>
-<span class="line"><span style="color:#7EE787">dependencies</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#A5D6FF">trailmug-pay</span></span>
-<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#A5D6FF">trailmug-int-email</span></span>
-<span class="line"><span style="color:#7EE787">slt</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#7EE787">  availability</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"99.5 percent (simulated)"</span></span>
-<span class="line"><span style="color:#7EE787">  latency_p95_ms</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"800 (simulated)"</span></span>
-<span class="line"><span style="color:#7EE787">  support_response</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"first reply in 1 working day"</span></span>
-<span class="line"><span style="color:#7EE787">runbook</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">docs/runbooks/trailmug-svc-returns.md</span></span>
-<span class="line"><span style="color:#7EE787">data_classification</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">confidential</span></span>
-<span class="line"><span style="color:#7EE787">tags</span><span style="color:#E6EDF3">: [</span><span style="color:#A5D6FF">tier-2</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">data-confidential</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">returns</span><span style="color:#E6EDF3">]</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">id</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">trailmug-svc-returns</span></span>
+<span class="line"><span style="color:#7EE787">name</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">TrailMug returns service</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">service</span></span>
+<span class="line"><span style="color:#7EE787">owner</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">operations-lead</span></span>
+<span class="line"><span style="color:#7EE787">tier</span><span style="color:#F0F6FC">: </span><span style="color:#79C0FF">2</span><span style="color:#9198A1">                      # extension; interim tag tier-2</span></span>
+<span class="line"><span style="color:#7EE787">lifecycle</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">active</span><span style="color:#9198A1">            # extension</span></span>
+<span class="line"><span style="color:#7EE787">description</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">Records each cup return and starts the deposit refund.</span></span>
+<span class="line"><span style="color:#7EE787">repos</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">  - </span><span style="color:#A5D6FF">trailmug/trailmug-svc-returns</span></span>
+<span class="line"><span style="color:#7EE787">dependencies</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">  - </span><span style="color:#A5D6FF">trailmug-pay</span></span>
+<span class="line"><span style="color:#F0F6FC">  - </span><span style="color:#A5D6FF">trailmug-int-email</span></span>
+<span class="line"><span style="color:#7EE787">slt</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#7EE787">  availability</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">"99.5 percent (simulated)"</span></span>
+<span class="line"><span style="color:#7EE787">  latency_p95_ms</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">"800 (simulated)"</span></span>
+<span class="line"><span style="color:#7EE787">  support_response</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">"first reply in 1 working day"</span></span>
+<span class="line"><span style="color:#7EE787">runbook</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">docs/runbooks/trailmug-svc-returns.md</span></span>
+<span class="line"><span style="color:#7EE787">data_classification</span><span style="color:#F0F6FC">: </span><span style="color:#A5D6FF">confidential</span></span>
+<span class="line"><span style="color:#7EE787">tags</span><span style="color:#F0F6FC">: [</span><span style="color:#A5D6FF">tier-2</span><span style="color:#F0F6FC">, </span><span style="color:#A5D6FF">data-confidential</span><span style="color:#F0F6FC">, </span><span style="color:#A5D6FF">returns</span><span style="color:#F0F6FC">]</span></span></code></pre>
 <p>Relationships for this entry:</p>
 <table>
 <thead>

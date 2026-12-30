@@ -88,7 +88,7 @@
 <h3 id="step-1-the-interfaces-package">Step 1: The interfaces package</h3>
 <p>Create <code>src/cuprunner_interfaces/</code> with these files.</p>
 <p><code>action/FetchCup.action</code>, with three parts separated by <code>---</code>:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span># Goal: which cup to fetch</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span># Goal: which cup to fetch</span></span>
 <span class="line"><span>string cup_id</span></span>
 <span class="line"><span>---</span></span>
 <span class="line"><span># Result</span></span>
@@ -99,81 +99,81 @@
 <span class="line"><span>string stage</span></span>
 <span class="line"><span>float32 progress</span></span></code></pre>
 <p><code>CMakeLists.txt</code>:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="cmake"><code><span class="line"><span style="color:#FF7B72">cmake_minimum_required</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">VERSION</span><span style="color:#E6EDF3"> 3.22)</span></span>
-<span class="line"><span style="color:#FF7B72">project</span><span style="color:#E6EDF3">(cuprunner_interfaces)</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="cmake"><code><span class="line"><span style="color:#FF7B72">cmake_minimum_required</span><span style="color:#F0F6FC">(</span><span style="color:#79C0FF">VERSION</span><span style="color:#F0F6FC"> 3.22)</span></span>
+<span class="line"><span style="color:#FF7B72">project</span><span style="color:#F0F6FC">(cuprunner_interfaces)</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">find_package</span><span style="color:#E6EDF3">(ament_cmake REQUIRED)</span></span>
-<span class="line"><span style="color:#FF7B72">find_package</span><span style="color:#E6EDF3">(rosidl_default_generators REQUIRED)</span></span>
+<span class="line"><span style="color:#FF7B72">find_package</span><span style="color:#F0F6FC">(ament_cmake REQUIRED)</span></span>
+<span class="line"><span style="color:#FF7B72">find_package</span><span style="color:#F0F6FC">(rosidl_default_generators REQUIRED)</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#E6EDF3">rosidl_generate_interfaces(</span><span style="color:#FF7B72">${PROJECT_NAME}</span></span>
+<span class="line"><span style="color:#F0F6FC">rosidl_generate_interfaces(</span><span style="color:#FF7B72">${PROJECT_NAME}</span></span>
 <span class="line"><span style="color:#A5D6FF">  "action/FetchCup.action"</span></span>
-<span class="line"><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#F0F6FC">)</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#E6EDF3">ament_export_dependencies(rosidl_default_runtime)</span></span>
-<span class="line"><span style="color:#E6EDF3">ament_package()</span></span></code></pre>
+<span class="line"><span style="color:#F0F6FC">ament_export_dependencies(rosidl_default_runtime)</span></span>
+<span class="line"><span style="color:#F0F6FC">ament_package()</span></span></code></pre>
 <p><code>package.xml</code> needs three special lines: <code>rosidl_default_generators</code> as a build tool dependency, <code>rosidl_default_runtime</code> as an exec dependency, and <code>&lt;member_of_group&gt;rosidl_interface_packages&lt;/member_of_group&gt;</code>. Take the rest of the file from the official action tutorial in the resources below.</p>
 <h3 id="step-2-the-python-package">Step 2: The Python package</h3>
 <p>Create <code>src/cuprunner_tasks/</code> as an <code>ament_python</code> package. You already have the <code>frames.py</code> file there. Add <code>setup.py</code>, <code>setup.cfg</code>, <code>package.xml</code>, a <code>resource/cuprunner_tasks</code> marker file (empty) and the entry points. The important parts of <code>setup.py</code> are the test extra and the console scripts:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#E6EDF3">extras_require</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">{</span><span style="color:#A5D6FF">'test'</span><span style="color:#E6EDF3">: [</span><span style="color:#A5D6FF">'pytest'</span><span style="color:#E6EDF3">]},</span></span>
-<span class="line"><span style="color:#E6EDF3">entry_points</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">{</span></span>
-<span class="line"><span style="color:#A5D6FF">    'console_scripts'</span><span style="color:#E6EDF3">: [</span></span>
-<span class="line"><span style="color:#A5D6FF">        'cup_counter = cuprunner_tasks.cup_counter:main'</span><span style="color:#E6EDF3">,</span></span>
-<span class="line"><span style="color:#A5D6FF">        'fetch_server = cuprunner_tasks.fetch_server:main'</span><span style="color:#E6EDF3">,</span></span>
-<span class="line"><span style="color:#E6EDF3">    ],</span></span>
-<span class="line"><span style="color:#E6EDF3">},</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#F0F6FC">extras_require</span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC">{</span><span style="color:#A5D6FF">'test'</span><span style="color:#F0F6FC">: [</span><span style="color:#A5D6FF">'pytest'</span><span style="color:#F0F6FC">]},</span></span>
+<span class="line"><span style="color:#F0F6FC">entry_points</span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC">{</span></span>
+<span class="line"><span style="color:#A5D6FF">    'console_scripts'</span><span style="color:#F0F6FC">: [</span></span>
+<span class="line"><span style="color:#A5D6FF">        'cup_counter = cuprunner_tasks.cup_counter:main'</span><span style="color:#F0F6FC">,</span></span>
+<span class="line"><span style="color:#A5D6FF">        'fetch_server = cuprunner_tasks.fetch_server:main'</span><span style="color:#F0F6FC">,</span></span>
+<span class="line"><span style="color:#F0F6FC">    ],</span></span>
+<span class="line"><span style="color:#F0F6FC">},</span></span></code></pre>
 <p>Without <code>extras_require</code>, <code>colcon test</code> finds no tests. Without a console script, <code>ros2 run</code> cannot find your node. In <code>package.xml</code>, list <code>rclpy</code>, <code>std_msgs</code> and <code>cuprunner_interfaces</code> as dependencies, and <code>python3-pytest</code> for tests.</p>
 <h3 id="step-3-a-publishing-node">Step 3: A publishing node</h3>
 <p><code>cuprunner_tasks/cup_counter.py</code> counts up once per second and publishes the total:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A5D6FF">"""Publish how many TrailMug cups the robot has collected. A first rclpy node."""</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A5D6FF">"""Publish how many TrailMug cups the robot has collected. A first rclpy node."""</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> rclpy</span></span>
-<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> rclpy.executors </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> ExternalShutdownException</span></span>
-<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> rclpy.node </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> Node</span></span>
-<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> std_msgs.msg </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> Int32</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> rclpy</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#F0F6FC"> rclpy.executors </span><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> ExternalShutdownException</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#F0F6FC"> rclpy.node </span><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> Node</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#F0F6FC"> std_msgs.msg </span><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> Int32</span></span>
 <span class="line"></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">class</span><span style="color:#FFA657"> CupCounter</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">Node</span><span style="color:#E6EDF3">):</span></span>
+<span class="line"><span style="color:#FF7B72">class</span><span style="color:#FFA657"> CupCounter</span><span style="color:#F0F6FC">(</span><span style="color:#79C0FF">Node</span><span style="color:#F0F6FC">):</span></span>
 <span class="line"><span style="color:#A5D6FF">    """Counts up once per second and publishes the total on /cafe/returned_cups."""</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#79C0FF"> __init__</span><span style="color:#E6EDF3">(self) -&gt; </span><span style="color:#79C0FF">None</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#79C0FF">        super</span><span style="color:#E6EDF3">().</span><span style="color:#79C0FF">__init__</span><span style="color:#E6EDF3">(</span><span style="color:#A5D6FF">'cup_counter'</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">.declare_parameter(</span><span style="color:#A5D6FF">'start'</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">0</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">._count </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.get_parameter(</span><span style="color:#A5D6FF">'start'</span><span style="color:#E6EDF3">).get_parameter_value().integer_value</span></span>
-<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">._publisher </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.create_publisher(Int32, </span><span style="color:#A5D6FF">'/cafe/returned_cups'</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">10</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">._timer </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.create_timer(</span><span style="color:#79C0FF">1.0</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">._tick)</span></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#D2A8FF"> __init__</span><span style="color:#F0F6FC">(self) -&gt; </span><span style="color:#79C0FF">None</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#79C0FF">        super</span><span style="color:#F0F6FC">().</span><span style="color:#D2A8FF">__init__</span><span style="color:#F0F6FC">(</span><span style="color:#A5D6FF">'cup_counter'</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#F0F6FC">.declare_parameter(</span><span style="color:#A5D6FF">'start'</span><span style="color:#F0F6FC">, </span><span style="color:#79C0FF">0</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#F0F6FC">._count </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#F0F6FC">.get_parameter(</span><span style="color:#A5D6FF">'start'</span><span style="color:#F0F6FC">).get_parameter_value().integer_value</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#F0F6FC">._publisher </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#F0F6FC">.create_publisher(Int32, </span><span style="color:#A5D6FF">'/cafe/returned_cups'</span><span style="color:#F0F6FC">, </span><span style="color:#79C0FF">10</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#F0F6FC">._timer </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#F0F6FC">.create_timer(</span><span style="color:#79C0FF">1.0</span><span style="color:#F0F6FC">, </span><span style="color:#79C0FF">self</span><span style="color:#F0F6FC">._tick)</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#D2A8FF"> _tick</span><span style="color:#E6EDF3">(self) -&gt; </span><span style="color:#79C0FF">None</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">._count </span><span style="color:#FF7B72">+=</span><span style="color:#79C0FF"> 1</span></span>
-<span class="line"><span style="color:#E6EDF3">        message </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> Int32()</span></span>
-<span class="line"><span style="color:#E6EDF3">        message.data </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">._count</span></span>
-<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">._publisher.publish(message)</span></span>
-<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">.get_logger().info(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">'returned cups: </span><span style="color:#FF7B72">{</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">._count</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">'</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#D2A8FF"> _tick</span><span style="color:#F0F6FC">(self) -&gt; </span><span style="color:#79C0FF">None</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#F0F6FC">._count </span><span style="color:#FF7B72">+=</span><span style="color:#79C0FF"> 1</span></span>
+<span class="line"><span style="color:#F0F6FC">        message </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> Int32()</span></span>
+<span class="line"><span style="color:#F0F6FC">        message.data </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#F0F6FC">._count</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#F0F6FC">._publisher.publish(message)</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#F0F6FC">.get_logger().info(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">'returned cups: </span><span style="color:#FF7B72">{</span><span style="color:#79C0FF">self</span><span style="color:#F0F6FC">._count</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">'</span><span style="color:#F0F6FC">)</span></span>
 <span class="line"></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> main</span><span style="color:#E6EDF3">(args: list[</span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">] </span><span style="color:#FF7B72">|</span><span style="color:#79C0FF"> None</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> None</span><span style="color:#E6EDF3">) -&gt; </span><span style="color:#79C0FF">None</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    rclpy.init(</span><span style="color:#FFA657">args</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">args)</span></span>
-<span class="line"><span style="color:#E6EDF3">    node </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> CupCounter()</span></span>
-<span class="line"><span style="color:#FF7B72">    try</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">        rclpy.spin(node)</span></span>
-<span class="line"><span style="color:#FF7B72">    except</span><span style="color:#E6EDF3"> (</span><span style="color:#79C0FF">KeyboardInterrupt</span><span style="color:#E6EDF3">, ExternalShutdownException):</span></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> main</span><span style="color:#F0F6FC">(args: list[</span><span style="color:#79C0FF">str</span><span style="color:#F0F6FC">] </span><span style="color:#FF7B72">|</span><span style="color:#79C0FF"> None</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> None</span><span style="color:#F0F6FC">) -&gt; </span><span style="color:#79C0FF">None</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    rclpy.init(</span><span style="color:#FFA657">args</span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC">args)</span></span>
+<span class="line"><span style="color:#F0F6FC">    node </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> CupCounter()</span></span>
+<span class="line"><span style="color:#FF7B72">    try</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">        rclpy.spin(node)</span></span>
+<span class="line"><span style="color:#FF7B72">    except</span><span style="color:#F0F6FC"> (</span><span style="color:#79C0FF">KeyboardInterrupt</span><span style="color:#F0F6FC">, ExternalShutdownException):</span></span>
 <span class="line"><span style="color:#FF7B72">        pass</span></span>
-<span class="line"><span style="color:#FF7B72">    finally</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">        node.destroy_node()</span></span>
-<span class="line"><span style="color:#FF7B72">        if</span><span style="color:#E6EDF3"> rclpy.ok():</span></span>
-<span class="line"><span style="color:#E6EDF3">            rclpy.shutdown()</span></span>
+<span class="line"><span style="color:#FF7B72">    finally</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">        node.destroy_node()</span></span>
+<span class="line"><span style="color:#FF7B72">        if</span><span style="color:#F0F6FC"> rclpy.ok():</span></span>
+<span class="line"><span style="color:#F0F6FC">            rclpy.shutdown()</span></span>
 <span class="line"></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">if</span><span style="color:#79C0FF"> __name__</span><span style="color:#FF7B72"> ==</span><span style="color:#A5D6FF"> '__main__'</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#E6EDF3">    main()</span></span></code></pre>
+<span class="line"><span style="color:#FF7B72">if</span><span style="color:#79C0FF"> __name__</span><span style="color:#FF7B72"> ==</span><span style="color:#A5D6FF"> '__main__'</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#F0F6FC">    main()</span></span></code></pre>
 <p>Read the <code>main</code> function closely. It has a shutdown path. When you press Ctrl+C or the system asks the process to stop, <code>spin</code> raises an exception. The code catches those two on purpose and cleans up. Agents often leave this out, and then every stop prints a stack trace that hides real errors.</p>
 <h3 id="step-4-build-and-run">Step 4: Build and run</h3>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">colcon</span><span style="color:#A5D6FF"> build</span></span>
-<span class="line"><span style="color:#79C0FF">source</span><span style="color:#A5D6FF"> install/setup.bash</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">colcon</span><span style="color:#A5D6FF"> build</span></span>
+<span class="line"><span style="color:#D2A8FF">source</span><span style="color:#A5D6FF"> install/setup.bash</span></span>
 <span class="line"><span style="color:#FFA657">ros2</span><span style="color:#A5D6FF"> run</span><span style="color:#A5D6FF"> cuprunner_tasks</span><span style="color:#A5D6FF"> cup_counter</span></span></code></pre>
 <p>You should see <code>returned cups: 1</code>, then 2, once a second. Stop it with Ctrl+C.</p>
 <h3 id="step-5-inspect-from-a-second-terminal">Step 5: Inspect from a second terminal</h3>
 <p>Start the node in the background and use the tools. Discovery takes a moment, so if a command says the topic is not published yet, wait two seconds and run it again.</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">ros2</span><span style="color:#A5D6FF"> node</span><span style="color:#A5D6FF"> list</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">ros2</span><span style="color:#A5D6FF"> node</span><span style="color:#A5D6FF"> list</span></span>
 <span class="line"><span style="color:#FFA657">ros2</span><span style="color:#A5D6FF"> topic</span><span style="color:#A5D6FF"> list</span><span style="color:#79C0FF"> -t</span></span>
 <span class="line"><span style="color:#FFA657">ros2</span><span style="color:#A5D6FF"> topic</span><span style="color:#A5D6FF"> echo</span><span style="color:#79C0FF"> --once</span><span style="color:#A5D6FF"> /cafe/returned_cups</span></span>
 <span class="line"><span style="color:#FFA657">ros2</span><span style="color:#A5D6FF"> topic</span><span style="color:#A5D6FF"> info</span><span style="color:#A5D6FF"> /cafe/returned_cups</span><span style="color:#79C0FF"> --verbose</span></span>
@@ -182,81 +182,81 @@
 <p>Do not pipe <code>ros2</code> commands into <code>head</code>: the tool prints a broken-pipe error when the reader leaves early.</p>
 <h3 id="step-6-an-action-server">Step 6: An action server</h3>
 <p><code>cuprunner_tasks/fetch_server.py</code> accepts <code>FetchCup</code> goals, walks through four stages, reports feedback and honours cancel. For now it is a fake: it only reports stages. The real robot arrives in later lessons.</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A5D6FF">"""An action server that walks through the stages of a cup fetch (no real robot yet)."""</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A5D6FF">"""An action server that walks through the stages of a cup fetch (no real robot yet)."""</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> time</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> time</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> rclpy</span></span>
-<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> cuprunner_interfaces.action </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> FetchCup</span></span>
-<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> rclpy.action </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> ActionServer, CancelResponse, GoalResponse</span></span>
-<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> rclpy.action.server </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> ServerGoalHandle</span></span>
-<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> rclpy.executors </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> ExternalShutdownException</span></span>
-<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> rclpy.node </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> Node</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> rclpy</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#F0F6FC"> cuprunner_interfaces.action </span><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> FetchCup</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#F0F6FC"> rclpy.action </span><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> ActionServer, CancelResponse, GoalResponse</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#F0F6FC"> rclpy.action.server </span><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> ServerGoalHandle</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#F0F6FC"> rclpy.executors </span><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> ExternalShutdownException</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#F0F6FC"> rclpy.node </span><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> Node</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#79C0FF">STAGES</span><span style="color:#FF7B72"> =</span><span style="color:#E6EDF3"> (</span><span style="color:#A5D6FF">'search'</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">'approach'</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">'grasp'</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">'return'</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#79C0FF">STAGES</span><span style="color:#FF7B72"> =</span><span style="color:#F0F6FC"> (</span><span style="color:#A5D6FF">'search'</span><span style="color:#F0F6FC">, </span><span style="color:#A5D6FF">'approach'</span><span style="color:#F0F6FC">, </span><span style="color:#A5D6FF">'grasp'</span><span style="color:#F0F6FC">, </span><span style="color:#A5D6FF">'return'</span><span style="color:#F0F6FC">)</span></span>
 <span class="line"></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">class</span><span style="color:#FFA657"> FetchServer</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">Node</span><span style="color:#E6EDF3">):</span></span>
+<span class="line"><span style="color:#FF7B72">class</span><span style="color:#FFA657"> FetchServer</span><span style="color:#F0F6FC">(</span><span style="color:#79C0FF">Node</span><span style="color:#F0F6FC">):</span></span>
 <span class="line"><span style="color:#A5D6FF">    """Accepts FetchCup goals, reports one stage at a time, and honours cancel."""</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#79C0FF"> __init__</span><span style="color:#E6EDF3">(self) -&gt; </span><span style="color:#79C0FF">None</span><span style="color:#E6EDF3">:</span></span>
-<span class="line"><span style="color:#79C0FF">        super</span><span style="color:#E6EDF3">().</span><span style="color:#79C0FF">__init__</span><span style="color:#E6EDF3">(</span><span style="color:#A5D6FF">'fetch_server'</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">.declare_parameter(</span><span style="color:#A5D6FF">'stage_seconds'</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">0.5</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">._server </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> ActionServer(</span></span>
-<span class="line"><span style="color:#79C0FF">            self</span><span style="color:#E6EDF3">, FetchCup, </span><span style="color:#A5D6FF">'fetch_cup'</span><span style="color:#E6EDF3">,</span></span>
-<span class="line"><span style="color:#FFA657">            execute_callback</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">._execute,</span></span>
-<span class="line"><span style="color:#FFA657">            goal_callback</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">._on_goal,</span></span>
-<span class="line"><span style="color:#FFA657">            cancel_callback</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">._on_cancel,</span></span>
-<span class="line"><span style="color:#E6EDF3">        )</span></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#D2A8FF"> __init__</span><span style="color:#F0F6FC">(self) -&gt; </span><span style="color:#79C0FF">None</span><span style="color:#F0F6FC">:</span></span>
+<span class="line"><span style="color:#79C0FF">        super</span><span style="color:#F0F6FC">().</span><span style="color:#D2A8FF">__init__</span><span style="color:#F0F6FC">(</span><span style="color:#A5D6FF">'fetch_server'</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#F0F6FC">.declare_parameter(</span><span style="color:#A5D6FF">'stage_seconds'</span><span style="color:#F0F6FC">, </span><span style="color:#79C0FF">0.5</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#F0F6FC">._server </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> ActionServer(</span></span>
+<span class="line"><span style="color:#79C0FF">            self</span><span style="color:#F0F6FC">, FetchCup, </span><span style="color:#A5D6FF">'fetch_cup'</span><span style="color:#F0F6FC">,</span></span>
+<span class="line"><span style="color:#FFA657">            execute_callback</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">self</span><span style="color:#F0F6FC">._execute,</span></span>
+<span class="line"><span style="color:#FFA657">            goal_callback</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">self</span><span style="color:#F0F6FC">._on_goal,</span></span>
+<span class="line"><span style="color:#FFA657">            cancel_callback</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">self</span><span style="color:#F0F6FC">._on_cancel,</span></span>
+<span class="line"><span style="color:#F0F6FC">        )</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#D2A8FF"> _on_goal</span><span style="color:#E6EDF3">(self, goal_request: FetchCup.Goal) -&gt; GoalResponse:</span></span>
-<span class="line"><span style="color:#FF7B72">        if</span><span style="color:#FF7B72"> not</span><span style="color:#E6EDF3"> goal_request.cup_id:</span></span>
-<span class="line"><span style="color:#79C0FF">            self</span><span style="color:#E6EDF3">.get_logger().warning(</span><span style="color:#A5D6FF">'rejecting a goal with an empty cup_id'</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#FF7B72">            return</span><span style="color:#E6EDF3"> GoalResponse.</span><span style="color:#79C0FF">REJECT</span></span>
-<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#E6EDF3"> GoalResponse.</span><span style="color:#79C0FF">ACCEPT</span></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#D2A8FF"> _on_goal</span><span style="color:#F0F6FC">(self, goal_request: FetchCup.Goal) -&gt; GoalResponse:</span></span>
+<span class="line"><span style="color:#FF7B72">        if</span><span style="color:#FF7B72"> not</span><span style="color:#F0F6FC"> goal_request.cup_id:</span></span>
+<span class="line"><span style="color:#79C0FF">            self</span><span style="color:#F0F6FC">.get_logger().warning(</span><span style="color:#A5D6FF">'rejecting a goal with an empty cup_id'</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#FF7B72">            return</span><span style="color:#F0F6FC"> GoalResponse.</span><span style="color:#79C0FF">REJECT</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#F0F6FC"> GoalResponse.</span><span style="color:#79C0FF">ACCEPT</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#D2A8FF"> _on_cancel</span><span style="color:#E6EDF3">(self, goal_handle: ServerGoalHandle) -&gt; CancelResponse:</span></span>
-<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">.get_logger().info(</span><span style="color:#A5D6FF">'cancel requested'</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#E6EDF3"> CancelResponse.</span><span style="color:#79C0FF">ACCEPT</span></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#D2A8FF"> _on_cancel</span><span style="color:#F0F6FC">(self, goal_handle: ServerGoalHandle) -&gt; CancelResponse:</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#F0F6FC">.get_logger().info(</span><span style="color:#A5D6FF">'cancel requested'</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#F0F6FC"> CancelResponse.</span><span style="color:#79C0FF">ACCEPT</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#D2A8FF"> _execute</span><span style="color:#E6EDF3">(self, goal_handle: ServerGoalHandle) -&gt; FetchCup.Result:</span></span>
-<span class="line"><span style="color:#E6EDF3">        stage_seconds </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.get_parameter(</span><span style="color:#A5D6FF">'stage_seconds'</span><span style="color:#E6EDF3">).get_parameter_value().double_value</span></span>
-<span class="line"><span style="color:#E6EDF3">        feedback </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> FetchCup.Feedback()</span></span>
-<span class="line"><span style="color:#FF7B72">        for</span><span style="color:#E6EDF3"> index, stage </span><span style="color:#FF7B72">in</span><span style="color:#79C0FF"> enumerate</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">STAGES</span><span style="color:#E6EDF3">):</span></span>
-<span class="line"><span style="color:#FF7B72">            if</span><span style="color:#E6EDF3"> goal_handle.is_cancel_requested:</span></span>
-<span class="line"><span style="color:#E6EDF3">                goal_handle.canceled()</span></span>
-<span class="line"><span style="color:#FF7B72">                return</span><span style="color:#E6EDF3"> FetchCup.Result(</span><span style="color:#FFA657">success</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">False</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">message</span><span style="color:#FF7B72">=</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">'cancelled during </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">stage</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">'</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#E6EDF3">            feedback.stage </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> stage</span></span>
-<span class="line"><span style="color:#E6EDF3">            feedback.progress </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> index </span><span style="color:#FF7B72">/</span><span style="color:#79C0FF"> len</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">STAGES</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#E6EDF3">            goal_handle.publish_feedback(feedback)</span></span>
-<span class="line"><span style="color:#E6EDF3">            time.sleep(stage_seconds)</span></span>
-<span class="line"><span style="color:#E6EDF3">        goal_handle.succeed()</span></span>
-<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#E6EDF3"> FetchCup.Result(</span><span style="color:#FFA657">success</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">True</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">message</span><span style="color:#FF7B72">=</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">'fetched </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">goal_handle.request.cup_id</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">'</span><span style="color:#E6EDF3">)</span></span></code></pre>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#D2A8FF"> _execute</span><span style="color:#F0F6FC">(self, goal_handle: ServerGoalHandle) -&gt; FetchCup.Result:</span></span>
+<span class="line"><span style="color:#F0F6FC">        stage_seconds </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#F0F6FC">.get_parameter(</span><span style="color:#A5D6FF">'stage_seconds'</span><span style="color:#F0F6FC">).get_parameter_value().double_value</span></span>
+<span class="line"><span style="color:#F0F6FC">        feedback </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> FetchCup.Feedback()</span></span>
+<span class="line"><span style="color:#FF7B72">        for</span><span style="color:#F0F6FC"> index, stage </span><span style="color:#FF7B72">in</span><span style="color:#D2A8FF"> enumerate</span><span style="color:#F0F6FC">(</span><span style="color:#79C0FF">STAGES</span><span style="color:#F0F6FC">):</span></span>
+<span class="line"><span style="color:#FF7B72">            if</span><span style="color:#F0F6FC"> goal_handle.is_cancel_requested:</span></span>
+<span class="line"><span style="color:#F0F6FC">                goal_handle.canceled()</span></span>
+<span class="line"><span style="color:#FF7B72">                return</span><span style="color:#F0F6FC"> FetchCup.Result(</span><span style="color:#FFA657">success</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">False</span><span style="color:#F0F6FC">, </span><span style="color:#FFA657">message</span><span style="color:#FF7B72">=</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">'cancelled during </span><span style="color:#FF7B72">{</span><span style="color:#F0F6FC">stage</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">'</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#F0F6FC">            feedback.stage </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> stage</span></span>
+<span class="line"><span style="color:#F0F6FC">            feedback.progress </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> index </span><span style="color:#FF7B72">/</span><span style="color:#D2A8FF"> len</span><span style="color:#F0F6FC">(</span><span style="color:#79C0FF">STAGES</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#F0F6FC">            goal_handle.publish_feedback(feedback)</span></span>
+<span class="line"><span style="color:#F0F6FC">            time.sleep(stage_seconds)</span></span>
+<span class="line"><span style="color:#F0F6FC">        goal_handle.succeed()</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#F0F6FC"> FetchCup.Result(</span><span style="color:#FFA657">success</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">True</span><span style="color:#F0F6FC">, </span><span style="color:#FFA657">message</span><span style="color:#FF7B72">=</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">'fetched </span><span style="color:#FF7B72">{</span><span style="color:#F0F6FC">goal_handle.request.cup_id</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">'</span><span style="color:#F0F6FC">)</span></span></code></pre>
 <p>Add the same <code>main</code> function as in the counter, with <code>FetchServer</code> in place of <code>CupCounter</code>. Note the two guards. The goal callback rejects an empty <code>cup_id</code>, so a bad request is refused at once. The execute loop checks for cancel before every stage.</p>
 <p>Test it with the command line:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">ros2</span><span style="color:#A5D6FF"> run</span><span style="color:#A5D6FF"> cuprunner_tasks</span><span style="color:#A5D6FF"> fetch_server</span><span style="color:#E6EDF3"> &amp;</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">ros2</span><span style="color:#A5D6FF"> run</span><span style="color:#A5D6FF"> cuprunner_tasks</span><span style="color:#A5D6FF"> fetch_server</span><span style="color:#F0F6FC"> &amp;</span></span>
 <span class="line"><span style="color:#FFA657">ros2</span><span style="color:#A5D6FF"> action</span><span style="color:#A5D6FF"> list</span><span style="color:#79C0FF"> -t</span></span>
 <span class="line"><span style="color:#FFA657">ros2</span><span style="color:#A5D6FF"> action</span><span style="color:#A5D6FF"> send_goal</span><span style="color:#A5D6FF"> /fetch_cup</span><span style="color:#A5D6FF"> cuprunner_interfaces/action/FetchCup</span><span style="color:#A5D6FF"> "{cup_id: cup-001}"</span><span style="color:#79C0FF"> --feedback</span></span>
 <span class="line"><span style="color:#FFA657">ros2</span><span style="color:#A5D6FF"> action</span><span style="color:#A5D6FF"> send_goal</span><span style="color:#A5D6FF"> /fetch_cup</span><span style="color:#A5D6FF"> cuprunner_interfaces/action/FetchCup</span><span style="color:#A5D6FF"> "{cup_id: ''}"</span></span></code></pre>
 <p>The action list shows <code>/fetch_cup [cuprunner_interfaces/action/FetchCup]</code>. The first goal prints feedback for <code>search</code> (0.0), <code>approach</code> (0.25), <code>grasp</code> (0.5) and <code>return</code> (0.75), then <code>success: true</code>, <code>message: fetched cup-001</code> and <code>Goal finished with status: SUCCEEDED</code>. The empty goal prints <code>Goal was rejected.</code></p>
 <h3 id="step-7-a-launch-file">Step 7: A launch file</h3>
 <p><code>launch/tasks.launch.py</code> starts both nodes and exposes the stage time as a launch argument:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> launch </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> LaunchDescription</span></span>
-<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> launch.actions </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> DeclareLaunchArgument</span></span>
-<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> launch.substitutions </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> LaunchConfiguration</span></span>
-<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> launch_ros.actions </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> Node</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#FF7B72">from</span><span style="color:#F0F6FC"> launch </span><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> LaunchDescription</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#F0F6FC"> launch.actions </span><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> DeclareLaunchArgument</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#F0F6FC"> launch.substitutions </span><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> LaunchConfiguration</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#F0F6FC"> launch_ros.actions </span><span style="color:#FF7B72">import</span><span style="color:#F0F6FC"> Node</span></span>
 <span class="line"></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> generate_launch_description</span><span style="color:#E6EDF3">() -&gt; LaunchDescription:</span></span>
-<span class="line"><span style="color:#E6EDF3">    stage_seconds </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> LaunchConfiguration(</span><span style="color:#A5D6FF">'stage_seconds'</span><span style="color:#E6EDF3">)</span></span>
-<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#E6EDF3"> LaunchDescription([</span></span>
-<span class="line"><span style="color:#E6EDF3">        DeclareLaunchArgument(</span><span style="color:#A5D6FF">'stage_seconds'</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">default_value</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'0.5'</span><span style="color:#E6EDF3">,</span></span>
-<span class="line"><span style="color:#FFA657">                              description</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'Seconds the fake fetch spends in each stage'</span><span style="color:#E6EDF3">),</span></span>
-<span class="line"><span style="color:#E6EDF3">        Node(</span><span style="color:#FFA657">package</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'cuprunner_tasks'</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">executable</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'fetch_server'</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">name</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'fetch_server'</span><span style="color:#E6EDF3">,</span></span>
-<span class="line"><span style="color:#FFA657">             parameters</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">[{</span><span style="color:#A5D6FF">'stage_seconds'</span><span style="color:#E6EDF3">: stage_seconds}], </span><span style="color:#FFA657">output</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'screen'</span><span style="color:#E6EDF3">),</span></span>
-<span class="line"><span style="color:#E6EDF3">        Node(</span><span style="color:#FFA657">package</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'cuprunner_tasks'</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">executable</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'cup_counter'</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">name</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'cup_counter'</span><span style="color:#E6EDF3">,</span></span>
-<span class="line"><span style="color:#FFA657">             parameters</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">[{</span><span style="color:#A5D6FF">'start'</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">0</span><span style="color:#E6EDF3">}], </span><span style="color:#FFA657">output</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'screen'</span><span style="color:#E6EDF3">),</span></span>
-<span class="line"><span style="color:#E6EDF3">    ])</span></span></code></pre>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> generate_launch_description</span><span style="color:#F0F6FC">() -&gt; LaunchDescription:</span></span>
+<span class="line"><span style="color:#F0F6FC">    stage_seconds </span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC"> LaunchConfiguration(</span><span style="color:#A5D6FF">'stage_seconds'</span><span style="color:#F0F6FC">)</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#F0F6FC"> LaunchDescription([</span></span>
+<span class="line"><span style="color:#F0F6FC">        DeclareLaunchArgument(</span><span style="color:#A5D6FF">'stage_seconds'</span><span style="color:#F0F6FC">, </span><span style="color:#FFA657">default_value</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'0.5'</span><span style="color:#F0F6FC">,</span></span>
+<span class="line"><span style="color:#FFA657">                              description</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'Seconds the fake fetch spends in each stage'</span><span style="color:#F0F6FC">),</span></span>
+<span class="line"><span style="color:#F0F6FC">        Node(</span><span style="color:#FFA657">package</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'cuprunner_tasks'</span><span style="color:#F0F6FC">, </span><span style="color:#FFA657">executable</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'fetch_server'</span><span style="color:#F0F6FC">, </span><span style="color:#FFA657">name</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'fetch_server'</span><span style="color:#F0F6FC">,</span></span>
+<span class="line"><span style="color:#FFA657">             parameters</span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC">[{</span><span style="color:#A5D6FF">'stage_seconds'</span><span style="color:#F0F6FC">: stage_seconds}], </span><span style="color:#FFA657">output</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'screen'</span><span style="color:#F0F6FC">),</span></span>
+<span class="line"><span style="color:#F0F6FC">        Node(</span><span style="color:#FFA657">package</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'cuprunner_tasks'</span><span style="color:#F0F6FC">, </span><span style="color:#FFA657">executable</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'cup_counter'</span><span style="color:#F0F6FC">, </span><span style="color:#FFA657">name</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'cup_counter'</span><span style="color:#F0F6FC">,</span></span>
+<span class="line"><span style="color:#FFA657">             parameters</span><span style="color:#FF7B72">=</span><span style="color:#F0F6FC">[{</span><span style="color:#A5D6FF">'start'</span><span style="color:#F0F6FC">: </span><span style="color:#79C0FF">0</span><span style="color:#F0F6FC">}], </span><span style="color:#FFA657">output</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'screen'</span><span style="color:#F0F6FC">),</span></span>
+<span class="line"><span style="color:#F0F6FC">    ])</span></span></code></pre>
 <p>Add the launch folder to <code>data_files</code> in <code>setup.py</code> with <code>('share/' + package_name + '/launch', glob('launch/*.launch.py'))</code>, rebuild, then run <code>ros2 launch cuprunner_tasks tasks.launch.py stage_seconds:=1.0</code>.</p>
 <h3 id="a-note-on-stopping-nodes">A note on stopping nodes</h3>
 <p>Ctrl+C stops all of these cleanly. When a process is stopped with a plain terminate signal, an action server can still print a context error as it exits, because shutdown races with the thread that waits for goals. In a checked run this happened once in three. It is noise at exit, not a fault in your logic, but note it so that you do not chase it.</p>
@@ -268,7 +268,7 @@
 <h2 id="5-working-with-ai-agents-on-this">5. Working with AI agents on this</h2>
 <p><strong>What the PDM decides.</strong> The contract: topic, service or action; the field names; what happens on bad input, cancel and failure. These are your decisions because they decide how the robot behaves when something goes wrong.</p>
 <p><strong>What you delegate, and the exact brief.</strong> The nodes, interface files, launch file and tests. Delegation works best when the contract is in the brief. Adapt this:</p>
-<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write a ROS 2 Python package for ROS 2 Lyrical Luth. Use rclpy only.</span></span>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Write a ROS 2 Python package for ROS 2 Lyrical Luth. Use rclpy only.</span></span>
 <span class="line"><span>Contract: an action server named fetch_cup of type</span></span>
 <span class="line"><span>cuprunner_interfaces/action/FetchCup. Goal: string cup_id.</span></span>
 <span class="line"><span>Result: bool success, string message. Feedback: string stage, float32 progress.</span></span>
