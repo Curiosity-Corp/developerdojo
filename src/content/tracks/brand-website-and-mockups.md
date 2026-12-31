@@ -51,13 +51,14 @@ An agent can build a website from a brand sheet in an hour. That is the reason t
 - **Accessibility is checked, not assumed.** Agents often produce pages that look fine and fail for people using screen readers or keyboards. You write checks and you run them.
 - **Names carry legal and market risk.** An agent cannot tell you whether a name is free to use in your country. Search yourself, and ask an adviser before launch.
 
-## The five lessons
+## The six lessons
 
 1. **Name and promise.** Choose a name with evidence, and write one sentence you can keep.
 2. **Voice, colour and type, and the brand sheet.** Plain words, two colours, one font and a single page that agents can follow.
 3. **Mockups that link to epics.** Wireframes and mockups, and how to draw the three screens that matter.
 4. **Build and publish the website.** A small site from git, with a free static host, brief for an agent and checks you run.
 5. **Test accessibility and usability.** Check the basics, watch one person and fix what you see.
+6. **Penpot for beginners.** Tool practice: draw a login screen and a dashboard, make them clickable and hand them over.
 
 Each lesson follows the same shape as the rest of the Dojo: why it matters, key ideas, steps, a worked example with the fictional product **TrailMug**, working with AI agents, common mistakes, a practice exercise ending in a file in your repo, a checklist and links to free outside learning.
 
@@ -71,7 +72,7 @@ Each lesson places its work on the agent ladder: **use** one agent, **delegate**
 
 ## How it maps to the Dojo
 
-- **Developer, week 5: Brand, website and mockups.** The five lessons are the long form of week 5.
+- **Developer, week 5: Brand, website and mockups.** Lessons 1 to 5 are the long form of week 5. Lesson 6 teaches a free design tool you can use for the mockups.
 - **Developer, week 6.** Your site and mockups feed the product catalogue entry, the demo and the package.
 - **Master Developer.** The brand sheet, the site and the usability test notes are part of the product package, and you will be asked to explain your choices.
 
