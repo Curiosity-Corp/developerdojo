@@ -57,6 +57,11 @@ Most of your time is spent in the workspace. Learn these parts first:
 - **Toolbar:** the tools for boards, shapes, text, images and drawing.
 - **Layers and Assets panels:** a list of everything on the page, and the parts you can reuse.
 - **Right sidebar:** the settings of the thing you selected. Its tabs switch between Design, Prototype and Inspect.
+- **Play button:** opens View mode. It is at the top right.
+
+![Simplified drawing of the Penpot workspace. 1: the Layers and Assets panels on the left. 2: the toolbar at the top. 3: the viewport in the middle, with a board called Login. 4: the play button at the top right. 5: the right sidebar with the tabs Design, Prototype and Inspect.](/examples/penpot-for-beginners/workspace.svg)
+
+*A simplified drawing, not a screenshot. The real screen has more buttons, and they can move between versions.*
 
 ### Boards, which other tools call frames
 
@@ -90,7 +95,11 @@ On a Mac, use `Cmd` where Penpot's guide shows the `⌘` sign.
 
 ## 3. Step by step
 
-You will draw a login screen, make its parts reusable and connect it to a second screen.
+You will draw a login screen, make its parts reusable and connect it to a second screen. This is the result:
+
+![Two phone screens. The Login screen has the heading Sign in, an Email field, a Password field, a green Sign in button and the text Forgot your password. An arrow labelled On click, Navigate to goes from the button to the Home screen, which says Welcome back.](/examples/penpot-for-beginners/login.svg)
+
+You can [download the finished screens as a Penpot file](/examples/penpot-for-beginners/penpot-for-beginners.penpot). Draw your own first, then compare. To open the file, import it into a project from the Penpot dashboard.
 
 ### Step 1: Open a new file
 
@@ -107,9 +116,9 @@ Press `T`, click inside the board and type the heading `Sign in`. Set the size t
 ### Step 4: Add the fields and the button
 
 1. Press `R` and draw a rectangle under the `Email` label. Make it 342 wide and 48 high.
-2. Give it a white fill and a grey stroke. Round the corners a little.
+2. Give it a white fill and a grey stroke, `#6B7280`. Set the corner radius to 8.
 3. Duplicate it and place the second one under `Password`.
-4. Draw a third rectangle for the button. Give it a dark fill.
+4. Draw a third rectangle for the button. Give it a dark green fill, `#1F5C4A`.
 5. Add the text `Sign in` on top of the button, in white.
 6. Add a small text under the button: `Forgot your password?`
 
@@ -117,7 +126,7 @@ Leave the same space between each group. Equal spacing makes a simple screen loo
 
 ### Step 5: Check the contrast
 
-**Contrast** is the difference in brightness between text and its background. For normal text, the web accessibility standard (WCAG, level AA) asks for a ratio of at least 4.5 to 1. Copy both colour values into a contrast checker and write down the result.
+**Contrast** is the difference in brightness between text and its background. For normal text, the web accessibility standard (WCAG, level AA) asks for a ratio of at least 4.5 to 1. Copy both colour values into a contrast checker and write down the result. White text on `#1F5C4A` gives about 7.8 to 1, so this button passes.
 
 ### Step 6: Make components
 
@@ -169,22 +178,30 @@ TrailMug is fictional. The numbers below are invented examples.
 
 A café owner wants to know how the returned cups are going. The team designs a small dashboard for her. They begin with one sentence: "A café owner can see today's returns and spot a problem in 10 seconds."
 
-They use one board, 1440 wide and 900 high, with four areas:
+They use one board, 1440 wide and 900 high:
+
+![Dashboard for a café. A side menu lists Overview, Returns, Reports and Settings. Under the heading Today are three cards: Cups late 2, marked Needs a look; Cups returned 14; Cups out 30. Below them, a table lists the latest returns with time, cup and status.](/examples/penpot-for-beginners/dashboard.svg)
+
+The board has four areas:
 
 | Area | What it holds | Why |
 |---|---|---|
 | Side menu | Overview, Returns, Reports, Settings | She can move between pages |
 | Heading | "Today" and the café's name | She knows what she is looking at |
-| Three cards | Cups returned: 14. Cups out: 30. Cups late: 2 | The numbers she asked for |
+| Three cards | Cups late: 2. Cups returned: 14. Cups out: 30 | The numbers she asked for |
 | Table | The latest returns, with time and status | She can check a detail |
 
 **Components.** They draw one card with a label and a number and save it as `Card/Number`. The other two cards are copies with different text. When they change the corner of the main card, all three change.
 
 **States.** They draw a second board for a new café with no returns yet. It says: "No cups returned yet. The first one will show here." Many designs forget this empty state.
 
+![The same dashboard with no data. The three cards show 0, and the table area says: No cups returned yet. The first one will show here.](/examples/penpot-for-beginners/dashboard-empty.svg)
+
 **Prototype.** They connect **Reports** in the side menu to a simple reports board.
 
-**Test.** They ask one person: "Is anything wrong today?" The person looks at the biggest card first and misses the late cups. The team moves "Cups late" to the first position and adds a small warning icon beside the number. They use an icon and words as well as colour, because some people cannot see the colour difference.
+**Test.** They ask one person: "Is anything wrong today?" The person looks at the biggest card first and misses the late cups. The team moves "Cups late" to the first position and adds the words "Needs a look" with an exclamation mark. They do not use colour alone, because some people cannot see the difference. The picture above shows the design after this change.
+
+The practice file has these boards on its second page.
 
 ## 5. Working with AI agents on this
 
@@ -266,4 +283,4 @@ Design a dashboard for your own product, or for TrailMug.
 
 ## 9. Further learning
 
-The links below are all official Penpot guides. Start with the interface tour and keep it open while you practise. Then read about layers, components and prototyping. Read the design tokens guide last: tokens are named values, such as a brand colour, that design and code can share. To see a full example, download the Penpot file in the [UX pathway](/katas/ux-pathway) and look at how its screens are built.
+The links below are all official Penpot guides. Start with the interface tour and keep it open while you practise. Then read about layers, components and prototyping. Read the design tokens guide last: tokens are named values, such as a brand colour, that design and code can share. For a larger example, download the Penpot file in the [UX pathway](/katas/ux-pathway) and look at how its screens are built.
